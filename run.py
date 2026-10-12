@@ -141,6 +141,115 @@ def cmd_scan_cluster(args):
                      include_system=args.include_system, falco_path=args.falco)
 
 
+def cmd_whatif(args):
+    """
+    Show how one finding's verdict changes with where the software runs.
+
+    A triage report can only ever show one context -- the one you actually have -- so
+    the central claim of this work, that the same vulnerability deserves different
+    answers in different places, is invisible in it. This re-runs the decision for one
+    CVE across the deployment states an operator can actually be in, which is also the
+    question they ask before changing a Service or a securityContext: "if I expose
+    this, what happens to my queue?"
+    """
+    import json as _json
+    from src import config
+    from src.triage import ssvc
+
+    report = Path(args.report) if args.report else None
+    if report is None:
+        candidates = sorted(config.RESULTS_DIR.glob("triage_run*.json"),
+                            key=lambda p: p.stat().st_mtime, reverse=True)
+        if not candidates:
+            print("[!] No triage report found. Run `run.py pipeline <image>` first,")
+            print("    or pass one with --report.")
+            return 1
+        report = candidates[0]
+
+    data = _json.loads(report.read_text(encoding="utf-8"))
+    findings = {f["cve_id"]: f for f in data.get("findings", [])}
+
+    if not findings:
+        print(f"[!] {report} contains no findings.")
+        return 1
+
+    def as_cve(f: dict) -> dict:
+        return {
+            "cve_id": f["cve_id"],
+            "epss_score": float(f.get("epss_score") or 0.0),
+            "cvss_score": float(f.get("cvss_score") or 0.0),
+            "severity": f.get("cvss_severity") or "UNKNOWN",
+            "in_kev": bool(f.get("kev_status")),
+            "affected_packages": f.get("affected_packages") or [],
+        }
+
+    scenarios = [
+        ("Open to the internet", {"available": True, "deployed": True,
+                                  "exposed": True, "privileged": False}),
+        ("Internal only", {"available": True, "deployed": True,
+                           "exposed": False, "privileged": False}),
+        ("Internal + privileged", {"available": True, "deployed": True,
+                                   "exposed": False, "privileged": True}),
+        ("Not running at all", {"available": True, "deployed": False}),
+    ]
+
+    def verdicts(cve: dict) -> list[dict]:
+        return [ssvc.analyze(cve, cve["in_kev"], context=ctx, mode=ssvc.MODE_CLUSTER)
+                for _, ctx in scenarios]
+
+    # How often context matters at all, over the whole report. Printed alongside the
+    # single example so one illustrative finding cannot be mistaken for a cherry-picked
+    # one -- the reader can see what share of the report behaves this way.
+    spread = {f["cve_id"]: len({v["decision"] for v in verdicts(as_cve(f))})
+              for f in findings.values()}
+    movers = sum(1 for n in spread.values() if n > 1)
+
+    cve_id = args.cve
+    if cve_id is None:
+        # Default to the finding that demonstrates the mechanism most fully -- the most
+        # distinct verdicts -- rather than the highest EPSS, which is usually KEV-pinned
+        # and therefore deliberately immovable.
+        # Tie-break on CVSS before EPSS: a record scoring 0.0 is a missing score rather
+        # than a harmless finding, and it makes a poor illustration of anything.
+        cve_id = max(findings.values(),
+                     key=lambda f: (spread[f["cve_id"]],
+                                    float(f.get("cvss_score") or 0),
+                                    float(f.get("epss_score") or 0)))["cve_id"]
+    if cve_id not in findings:
+        print(f"[!] {cve_id} is not in {report.name}.")
+        return 1
+
+    src = findings[cve_id]
+    cve = as_cve(src)
+    in_kev = cve["in_kev"]
+    results = verdicts(cve)
+
+    print(f"\n{cve_id}   EPSS {cve['epss_score']:.3f}   CVSS {cve['cvss_score']}   "
+          f"{cve['severity']}   KEV {'yes' if in_kev else 'no'}")
+    print(f"image: {data.get('container_image', '-')}   source: {report.name}")
+    print()
+    print(f"  {'WHERE IT RUNS':<24}{'DECISION':<11}{'PRIORITY':<11}WHY")
+    print("  " + "-" * 94)
+    for (label, _), r in zip(scenarios, results):
+        why = r["notes"][0] if r["notes"] else "base classification"
+        print(f"  {label:<24}{r['decision']:<11}{r['priority']:<11}{why[:52]}")
+    print()
+
+    distinct = {r["decision"] for r in results}
+    if len(distinct) == 1:
+        # Not a failure: a confirmed-exploited finding is meant to be immovable, and
+        # saying so is more useful than printing a flat table with no comment.
+        note = ("held by the KEV carve-out: confirmed live exploitation is never lowered"
+                if in_kev else "this finding sits at a bound context cannot move it past")
+        print(f"[*] Same answer everywhere - {note}.")
+    else:
+        print(f"[+] One vulnerability, {len(distinct)} different answers, "
+              f"decided by where it runs.")
+    print(f"[+] {movers} of {len(findings)} findings in this report change verdict "
+          f"with deployment context.")
+    return 0
+
+
 def cmd_discover(args):
     import json as _json
     from src import config
@@ -260,6 +369,14 @@ def build_parser() -> argparse.ArgumentParser:
     fc.add_argument("--namespace", default="falco",
                     help="Falco namespace for --live (default: falco)")
     fc.set_defaults(func=cmd_falco_capture)
+
+    wi = sub.add_parser("whatif",
+                        help="Show how one CVE's verdict changes with where it runs")
+    wi.add_argument("--cve", default=None,
+                    help="CVE id; defaults to the highest-EPSS finding in the report")
+    wi.add_argument("--report", default=None,
+                    help="triage report JSON; defaults to the most recent one")
+    wi.set_defaults(func=cmd_whatif)
 
     dc = sub.add_parser("discover", help="Discover pods in the cluster (image, status, exposure, privilege)")
     dc.add_argument("--namespace", default=None, help="limit to a single namespace")
