@@ -2,12 +2,13 @@
 #
 # demo_video.sh - a paced, self-explaining run for screen recording.
 #
-# Written for a video with NO narration: every step prints a banner saying what is about
-# to happen and why, so the recording explains itself and a voice-over can be added later
-# without re-cutting. Pauses are deliberate - a viewer needs ~2 seconds to read a line
+# Every step prints a banner saying what is about to happen and why, so the recording
+# stands on its own and a voice-over can be added later without re-cutting. Narrate it
+# live if you can -- the reviewer asked for the system to be explained as it runs. Pauses are deliberate - a viewer needs ~2 seconds to read a line
 # that took the machine 50 ms to produce.
 #
-#   bash scripts/demo_video.sh          # full run, about 2 minutes
+#   bash scripts/demo_video.sh          # full run, about 2 minutes 15
+#   bash scripts/demo_video.sh --brisk  # about 1 minute 40, for a narrated recording
 #   bash scripts/demo_video.sh --fast   # no pauses, for rehearsal
 #   bash scripts/demo_video.sh --check  # verify everything is ready, record nothing
 #
@@ -27,6 +28,7 @@ MODE="run"
 
 for arg in "$@"; do
   case "$arg" in
+    --brisk) PAUSE_SHORT=1; PAUSE_LONG=2 ;;
     --fast)  PAUSE_SHORT=0; PAUSE_LONG=0 ;;
     --check) MODE="check" ;;
   esac
@@ -101,9 +103,28 @@ cat <<'HEADER'
 HEADER
 hold "$PAUSE_LONG"
 
-# ------------------------------------------------------------------ 1. problem
+# ------------------------------------------------------------------ 1. cluster
 
-banner "STEP 1  The problem: a scanner finds too much" \
+banner "STEP 1  This is a real Kubernetes cluster" \
+       "Not a mock-up. Live nodes, and workloads running on them right now."
+
+if kubectl get nodes >/dev/null 2>&1; then
+  kubectl get nodes 2>/dev/null | head -4
+  echo
+  kubectl get pods --all-namespaces 2>/dev/null \
+    | awk 'NR==1 || $4=="Running"' | head -7
+  echo
+  note "Every context decision below is read from this cluster, live."
+else
+  echo
+  echo "   ${C_W}No cluster reachable.${C_0}"
+  note "Connect the VPN and re-run: the context step is the point of the demo."
+fi
+hold "$PAUSE_LONG"
+
+# ------------------------------------------------------------------ 2. problem
+
+banner "STEP 2  The problem: a scanner finds too much" \
        "Scanning one ordinary web-server image with Trivy."
 
 trivy image --severity LOW,MEDIUM,HIGH,CRITICAL --quiet --format json nginx:1.21 \
@@ -123,9 +144,9 @@ echo
 note "No team can work through a list this long, so in practice none of it gets done."
 hold "$PAUSE_LONG"
 
-# ------------------------------------------------------------------ 2. decide
+# ------------------------------------------------------------------ 3. decide
 
-banner "STEP 2  Our tool decides what to actually do" \
+banner "STEP 3  Our tool decides what to actually do" \
        "Same findings, now scored against exploit data and the live cluster."
 
 python -u run.py pipeline nginx:1.21 2>&1 \
@@ -133,9 +154,9 @@ python -u run.py pipeline nginx:1.21 2>&1 \
   | tail -32
 hold "$PAUSE_LONG"
 
-# ------------------------------------------------------------------ 3. reasons
+# ------------------------------------------------------------------ 4. reasons
 
-banner "STEP 3  Every decision carries its reason" \
+banner "STEP 4  Every decision carries its reason" \
        "Nothing here is a black box - each verdict says why."
 
 python - <<'PY'
@@ -155,9 +176,9 @@ for f in acts[:3]:
 PY
 hold "$PAUSE_LONG"
 
-# ------------------------------------------------------------------ 4. context
+# ------------------------------------------------------------------ 5. context
 
-banner "STEP 4  The same CVE, judged by where it actually runs" \
+banner "STEP 5  The same CVE, judged by where it actually runs" \
        "Deployment context changes the answer - this is what makes it different."
 
 python - <<'PY'
@@ -179,15 +200,6 @@ for label, ctx in rows:
 print()
 PY
 note "One vulnerability. Three places. Three different answers."
-hold "$PAUSE_LONG"
-
-# ------------------------------------------------------------------ 5. evidence
-
-banner "STEP 5  Does it hold up at scale?" \
-       "Replaying 933,252 real CVE records with the outcome hidden."
-
-python -u scripts/run_evaluation.py --experiment noise-ladder \
-  --run-id demo-run 2>&1 | sed -n '/Progressive noise reduction/,/single-signal/p'
 hold "$PAUSE_LONG"
 
 # ---------------------------------------------------------------------- close
