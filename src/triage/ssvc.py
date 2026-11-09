@@ -99,7 +99,14 @@ def _step(priority: str, delta: int) -> str:
 def classify_priority(cve: dict, in_kev: bool,
                       thresholds: Thresholds | None = None) -> tuple[str, str]:
     """
-    Apply the base CISA SSVC decision tree. Returns (priority, ssvc_decision).
+    Apply K-CAVP's own base classifier. Returns (priority, ssvc_decision).
+
+    This is NOT the official SSVC Deployer decision table. It borrows SSVC's output
+    vocabulary (Act / Attend / Track* / Track) and its spirit -- a decision rather than a
+    score -- but the rules below are ours: four EPSS/CVSS/KEV thresholds applied in order.
+    The official table is implemented separately, unmodified, as a baseline in
+    `src/baselines/official_ssvc.py`, and the two must not be conflated: a reader who
+    mistakes this for official SSVC would also mistake our results for SSVC's.
 
     Base thresholds (values and provenance in src/triage/thresholds.py):
         CRITICAL / Act    — EPSS >= epss_act OR in CISA KEV

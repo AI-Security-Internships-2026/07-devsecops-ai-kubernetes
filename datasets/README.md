@@ -70,7 +70,7 @@ questions and are deliberately kept separate rather than merged into one corpus.
 | Question | Would a method have flagged vulnerabilities that later acquired exploitation evidence? | Does deployment context and runtime attribution change decisions correctly? |
 | Scale | ~937k rows, 3 snapshots | small, factorial scenarios |
 | Ground truth | CISA KEV additions after the snapshot | recorded directly from the controlled setup |
-| Status | ✅ built | ⏳ not yet built |
+| Status | ✅ built | ✅ built — 7 of 10 scenarios executed |
 
 ---
 
@@ -179,10 +179,34 @@ inputs the paper used.
 
 ## Dataset B — controlled Kubernetes context & runtime benchmark
 
-Not yet built. Will record ground truth directly from the controlled setup — whether an
-image is deployed, exposed, privileged, which package was intentionally executed, and
-which Falco event was intentionally triggered — rather than deriving it from the
-prioritization rules under test, which would be circular.
+Built and scored. Ground truth is recorded from the controlled setup — whether an image is
+deployed, exposed, privileged, which package was intentionally executed, and which Falco
+event was intentionally triggered — rather than derived from the prioritization rules
+under test, which would be circular.
+
+Committed artifacts live under `experiments/dataset-b/`, not under `datasets/`, because
+they are experiment outputs rather than a redistributable corpus:
+
+| Path | What it holds |
+|---|---|
+| `experiments/dataset-b/scenarios.yaml` | the scenario matrix: 10 scenarios with pre-registered expected directions, `compare_to` reference, exemptions and provoking commands |
+| `experiments/dataset-b/manifests.yaml` | the rendered Kubernetes manifests the scenarios deploy |
+| `experiments/dataset-b/results.json` | scored results, 7 scenarios executed against a live cluster |
+| `experiments/dataset-b/bound-sweep/` | the same scoring under escalation bounds 0, +1, +2 and unbounded (experiment 6B) |
+
+**Scope actually executed.** 10 scenarios are defined; **7** were deployed and scored. The
+scored set covers exposure (NodePort and LoadBalancer), privilege, non-deployment,
+attributable and unattributable runtime evidence, and language-level packages.
+
+**Known gaps, stated rather than implied.** The combined exposed-and-privileged case (C4)
+is defined but not yet executed. The `runtime-attributable` scenario scored **0 of 540**
+movable findings because the Falco alert it provokes arrives at `Warning` while the
+escalation tier is `Error` — the mechanism is sound but inert under Falco's default
+configuration. That is a measured result, not a missing one, but it is *not* evidence of a
+successful live escalation.
+
+Scenario-level reconciliation of expected against observed attribution is tracked in
+issue #21 and is not yet committed.
 
 ---
 
@@ -195,5 +219,10 @@ datasets/
   historical/
     manifest.json                   provenance, hashes, statistics  (committed)
     historical_<snapshot>.csv.gz    one file per snapshot           (committed)
-  kubernetes-controlled/            Dataset B (pending)
+
+experiments/dataset-b/                Dataset B (committed; experiment outputs)
+  scenarios.yaml                      scenario matrix, pre-registered expectations
+  manifests.yaml                      rendered Kubernetes manifests
+  results.json                        scored results, 7 scenarios
+  bound-sweep/                        experiment 6B: bounds 0, +1, +2, unbounded
 ```

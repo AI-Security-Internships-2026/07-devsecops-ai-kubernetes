@@ -96,9 +96,44 @@ bulk upstream sources are cached locally rather than redistributed.
 
 ---
 
-## Dataset B — `kubernetes-controlled/`
+## Dataset B — `experiments/dataset-b/`
 
-Pending. Ground truth will be recorded directly from the controlled setup (deployed /
-exposed / privileged state, the package intentionally executed, the Falco event
-intentionally triggered) rather than derived from the prioritization rules under
-evaluation, which would be circular.
+Built and scored. Ground truth is recorded from the controlled setup (deployed / exposed /
+privileged state, the package intentionally executed, the Falco event intentionally
+triggered) rather than derived from the prioritization rules under evaluation, which would
+be circular.
+
+It lives under `experiments/dataset-b/` rather than `datasets/`: the scenarios are
+constructed, so the artifacts are experiment outputs tied to a cluster run, not a corpus
+another group could download and reuse.
+
+### `scenarios.yaml` — one record per scenario
+
+| Field | Type | Meaning |
+|---|---|---|
+| `name` | string | scenario id, e.g. `exposed-nodeport` |
+| `image` | string | container image deployed |
+| `expected_direction` | enum | **pre-registered** expectation: `escalate`, `de-escalate`, `unchanged` |
+| `compare_to` | string | the reference scenario this one is scored against |
+| `exempt_cves` | list | CVEs scored in a separate bucket |
+| `exempt_when_kev` | bool | treat KEV-positive findings as exempt rather than naming ids |
+| `command` | string | the action provoking runtime evidence, where applicable |
+
+`expected_direction` is fixed before the run and never updated from the observed result.
+
+### `results.json` — one record per scored scenario
+
+| Field | Type | Meaning |
+|---|---|---|
+| `findings_compared` | int | findings present in both this scenario and its reference |
+| `movable` | int | of those, the ones the ordinal bound leaves room to move — the denominator |
+| `moved_as_expected` | int | moved in the pre-registered direction |
+| `wrong_direction` | int | moved against it; **0 in every scored scenario** |
+| `unchanged` | int | did not move |
+| `movable_agreement_rate` | float | `moved_as_expected / movable` |
+| `exempt_*` | — | the same fields for the exempt bucket, scored separately |
+| `per_cve` | list | per-finding reference priority, observed priority, direction, expected, agreement |
+
+`movable` is rule-agnostic: it excludes findings already at the ordinal bound for the
+direction under test, so a method cannot be credited or penalised for a movement that was
+never available to it.
