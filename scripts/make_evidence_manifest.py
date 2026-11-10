@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""
+Build the evidence manifest issue #26 asks for, and check it.
+
+    python scripts/make_evidence_manifest.py            # write the manifest
+    python scripts/make_evidence_manifest.py --check    # verify only, non-zero on drift
+
+What it does
+------------
+`experiments/paper-artifacts.yaml` declares every manuscript table, figure and reported
+number alongside the command, configuration and result file behind it. This script turns
+that declaration into `experiments/EVIDENCE-MANIFEST.md` and, more importantly, verifies
+it: a declared source that does not exist is an error, not a line of plausible-looking
+prose.
+
+Why a generator rather than a written document
+----------------------------------------------
+A manifest maintained by hand is correct on the day it is written and silently wrong
+afterwards. Artifacts get renamed, runs get re-run under a different id, a figure is
+regenerated from a different script. The failure is invisible precisely because the
+manifest still reads correctly. Deriving it from a declaration that is checked against
+the filesystem makes that failure loud.
+
+What a row's commit means
+-------------------------
+The commit recorded against a source is the last commit that touched that path, not the
+commit the run was executed at. The run's own commit is in its `environment.json`, which
+is what to cite when the question is "which code produced this number". Both are
+reported, and where they differ the manifest says so: a result file older than the code
+that generates it is a result that has not been regenerated since.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DECLARATION = ROOT / "experiments" / "paper-artifacts.yaml"
+OUTPUT = ROOT / "experiments" / "EVIDENCE-MANIFEST.md"
+
+STATUS_ORDER = {"committed": 0, "generated": 1, "missing": 2, "external": 3}
+STATUS_MARK = {"committed": "committed", "generated": "generated, not yet in the paper",
+               "missing": "MISSING", "external": "measured outside this repository"}
+
+
+def git(*args) -> str:
+    try:
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                             timeout=15)
+        return (out.stdout or "").strip()
+    except Exception:
+        return ""
+
+
+def last_commit_for(path: str) -> str:
+    sha = git("log", "-1", "--format=%h", "--", path)
+    return sha or "-"
+
+
+def run_commit_for(config_path: str | None) -> str:
+    """The commit a run recorded for itself, read from its environment.json."""
+    if not config_path:
+        return ""
+    env = (ROOT / config_path).parent / "environment.json"
+    if not env.exists():
+        return ""
+    try:
+        data = json.loads(env.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return ""
+    commit = (data.get("git_commit") or "")[:7]
+    return f"{commit}{'+dirty' if data.get('git_dirty') else ''}" if commit else ""
+
+
+def load_declaration(path: Path = DECLARATION) -> dict:
+    import yaml
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is the manifest's declaration; it is not "
+                                f"generated and must be committed")
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def check(items: list[dict]) -> list[str]:
+    """
+    Problems a reader could not see for themselves.
+
+    A `missing` or `external` item is a declared gap, not a problem: the file says so and
+    that is the honest state. A `committed` or `generated` item whose source is absent is
+    a problem, because the manifest would be citing something that is not there.
+    """
+    problems = []
+    for item in items:
+        status, source = item.get("status"), item.get("source")
+        if status not in STATUS_MARK:
+            problems.append(f"{item['id']}: unknown status {status!r}")
+            continue
+        if status in ("missing", "external"):
+            continue
+        if not source:
+            problems.append(f"{item['id']}: status {status} but no source declared")
+            continue
+        if not (ROOT / source).exists():
+            problems.append(
+                f"{item['id']}: declared source does not exist -- {source}")
+        config = item.get("config")
+        if config and not (ROOT / config).exists():
+            problems.append(f"{item['id']}: declared config does not exist -- {config}")
+    return problems
+
+
+def render(declaration: dict) -> str:
+    items = declaration.get("items", [])
+    paper = declaration.get("paper", {})
+    by_status: dict[str, list] = {}
+    for item in items:
+        by_status.setdefault(item.get("status", "unknown"), []).append(item)
+
+    counts = {s: len(v) for s, v in sorted(by_status.items(),
+                                           key=lambda kv: STATUS_ORDER.get(kv[0], 9))}
+    lines = [
+        "# Evidence manifest",
+        "",
+        "> Generated by `python scripts/make_evidence_manifest.py` from",
+        "> `experiments/paper-artifacts.yaml`. Do not edit this file; edit the",
+        "> declaration and regenerate. `--check` fails if a declared source is missing,",
+        "> so a citation to an artifact that is not there cannot sit here reading",
+        "> plausibly.",
+        "",
+        f"Built {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} · "
+        f"repository at `{git('rev-parse', '--short', 'HEAD') or 'unknown'}` on branch "
+        f"`{git('rev-parse', '--abbrev-ref', 'HEAD') or 'unknown'}`",
+        "",
+        f"Manuscript: `{paper.get('file', 'unknown')}` — {paper.get('location', '')}",
+        "",
+        "| Status | Count | Meaning |",
+        "|---|---:|---|",
+    ]
+    for status, count in counts.items():
+        lines.append(f"| `{status}` | {count} | {STATUS_MARK.get(status, '?')} |")
+
+    lines += [
+        "",
+        "**Read the `missing` and `external` rows first.** They are the ones a reviewer",
+        "cannot check, and listing them is the only thing that distinguishes this from a",
+        "reading list.",
+        "",
+    ]
+
+    headings = {
+        "committed": "## Committed — artifact present, item in the manuscript",
+        "generated": "## Generated — artifact present, not yet written into the manuscript",
+        "missing": "## Missing — requested, and not yet produced",
+        "external": "## External — measured outside this repository",
+    }
+
+    for status in sorted(by_status, key=lambda s: STATUS_ORDER.get(s, 9)):
+        lines += ["", headings.get(status, f"## {status}"), ""]
+        if status == "external":
+            lines += ["| Item | Also known as | What it is | How it was obtained |",
+                      "|---|---|---|---|"]
+            for item in by_status[status]:
+                lines.append(
+                    f"| `{item['id']}` | {item.get('alias', '—')} | {item['title']} | "
+                    f"{item.get('produced_by', '—')} |")
+        else:
+            lines += ["| Item | Also known as | Kind | Produced by | Source | Last "
+                      "commit | Run at |",
+                      "|---|---|---|---|---|---|---|"]
+            for item in by_status[status]:
+                source = item.get("source", "—")
+                exists = source != "—" and (ROOT / source).exists()
+                shown = f"`{source}`" if exists else f"`{source}` **(absent)**"
+                lines.append(
+                    f"| `{item['id']}` | {item.get('alias', '—')} | {item.get('kind','—')} "
+                    f"| `{item.get('produced_by','—')}` | {shown} | "
+                    f"{last_commit_for(source) if exists else '—'} | "
+                    f"{run_commit_for(item.get('config')) or '—'} |")
+        notes = [i for i in by_status[status] if i.get("note")]
+        if notes:
+            lines += ["", "Notes:", ""]
+            for item in notes:
+                note = " ".join(str(item["note"]).split())
+                lines.append(f"- **`{item['id']}`** — {note}")
+
+    problems = check(items)
+    lines += ["", "## Verification", ""]
+    if problems:
+        lines += [f"`--check` currently reports **{len(problems)} problem(s)**:", ""]
+        lines += [f"- {p}" for p in problems]
+    else:
+        lines += ["`--check` passes: every source declared `committed` or `generated` "
+                  "exists on disk."]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true",
+                    help="verify the declaration without writing the manifest")
+    ap.add_argument("--out", default=str(OUTPUT))
+    args = ap.parse_args()
+
+    declaration = load_declaration()
+    items = declaration.get("items", [])
+    problems = check(items)
+
+    for problem in problems:
+        print(f"[!] {problem}")
+
+    if args.check:
+        print(f"\n[{'!' if problems else '+'}] {len(items)} declared item(s), "
+              f"{len(problems)} problem(s)")
+        return 1 if problems else 0
+
+    Path(args.out).write_text(render(declaration), encoding="utf-8")
+    gaps = sum(1 for i in items if i.get("status") in ("missing", "external"))
+    print(f"[+] {args.out}")
+    print(f"[*] {len(items)} items; {gaps} of them are declared gaps "
+          f"(missing or measured outside the repository)")
+    if problems:
+        print(f"[!] {len(problems)} declared source(s) are absent; the manifest records "
+              f"this rather than hiding it")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

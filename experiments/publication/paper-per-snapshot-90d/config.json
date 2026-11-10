@@ -1,0 +1,11 @@
+{
+  "experiment": "historical-per-snapshot",
+  "issue": "#23 (Table R3)",
+  "label_field": "later_kev_90d",
+  "snapshots": [
+    "2025-09-01",
+    "2026-01-01",
+    "2026-06-01"
+  ],
+  "confidence_intervals": "omitted by design; see the docstring"
+}

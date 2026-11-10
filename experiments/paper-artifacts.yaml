@@ -1,0 +1,436 @@
+# Every manuscript table, figure and reported number, mapped to what produced it (#26).
+#
+# WHAT THIS FILE IS
+# -----------------
+# Issue #26 asks for a manifest tying each number in the paper to its generation script,
+# configuration, source result and exact commit. Writing that by hand would produce a
+# document that is correct on the day it is written. This file is the declaration, and
+# `scripts/make_evidence_manifest.py` checks it: every `source` must exist, and the
+# generated manifest reports the commit that last touched it. A citation to an artifact
+# that has been deleted or never existed fails the check instead of reading plausibly.
+#
+# The manuscript is not in this repository -- it is maintained on Overleaf -- so items are
+# keyed by their LaTeX label.
+#
+# REVIEWER IDENTIFIERS
+# --------------------
+# `alias` carries the identifier used in the issue threads (Table B1, Figure C2, ...).
+# Those names were never adopted in the manuscript, so a reviewer looking for "Table D1"
+# found nothing even where the artifact existed. The alias column exists so the two
+# naming schemes resolve against each other instead of being reconciled by hand each time.
+#
+# STATUS VALUES
+# -------------
+#   committed     the source artifact is in this repository and the item is in the paper
+#   generated     the artifact exists; the item is not yet written into the manuscript
+#   missing       requested, and neither the artifact nor the manuscript item exists
+#   external      measured outside this repository; the manifest records where and how
+#
+# `missing` and `external` rows are the point of the file as much as the others. An
+# evidence manifest that only lists what exists is a reading list, not an audit.
+
+paper:
+  file: Final-Documents/05-paper-draft-v2.tex
+  location: maintained on Overleaf, outside this repository
+  note: >-
+    Items are keyed by LaTeX label. Figure files are referenced by basename as the
+    manuscript includes them.
+
+items:
+
+  # ------------------------------------------------------------------ method
+  - id: tab:signals
+    alias: M1
+    kind: table
+    title: Signals consumed by K-CAVP
+    produced_by: hand-written from src/triage/ssvc.py
+    source: src/triage/ssvc.py
+    status: committed
+    note: >-
+      Maintained by hand against the implementation. The consistency check is
+      `python scripts/export_spec.py --check`, which fails if the rules in the engine
+      stop matching the specification this table states.
+
+  - id: tab:thresholds
+    alias: M2
+    kind: table
+    title: Decision thresholds and their basis
+    produced_by: python run.py thresholds
+    source: src/triage/thresholds.py
+    status: committed
+    note: >-
+      Generated from PROVENANCE in the module, so a threshold cannot appear in the paper
+      without its basis stated. Two of six are published; four are ours.
+
+  # ----------------------------------------------------------------- dataset
+  - id: tab:dataset
+    alias: D1
+    kind: table
+    title: Dataset characteristics
+    produced_by: python scripts/build_dataset.py --historical
+    config: datasets/historical/manifest.json
+    source: datasets/historical/manifest.json
+    status: committed
+
+  - id: recall-ceiling
+    alias: D2
+    kind: table
+    title: Predictable versus total KEV entrants per window
+    produced_by: python scripts/build_dataset.py --historical
+    config: datasets/historical/manifest.json
+    source: datasets/historical/manifest.json
+    status: generated
+    note: >-
+      The numbers are in the manifest under `totals.kev_entrants_not_in_population` and
+      are reported in the paper as prose. Requested as a table (D2); the data needs no
+      recomputation, only typesetting.
+
+  # ----------------------------------------------------------------- baselines
+  - id: baseline-definitions
+    alias: B1
+    kind: table
+    title: Baseline definitions, thresholds and rule order
+    produced_by: python scripts/export_spec.py --format md
+    config: experiments/decision-table.json
+    source: experiments/decision-table.json
+    status: generated
+    note: >-
+      Derived by executing each baseline over a boundary grid, not written from the
+      code. Appendix A of the manuscript reproduces it.
+
+  - id: decision-specification
+    alias: M3
+    kind: inputs
+    title: The decision tables, derived from the implementation
+    produced_by: python scripts/export_spec.py --write
+    source: experiments/decision-table.json
+    status: committed
+    note: >-
+      The reproducible specification artifact issue #19 asks for.
+      `python scripts/export_spec.py --check` fails if the engine no longer produces
+      these tables, and a unit test runs that check, so drift between the manuscript's
+      rules and the implementation fails in CI rather than in review.
+
+  - id: ssvc-sensitivity
+    alias: B2
+    kind: table
+    title: Official SSVC under every combination of its two assumed inputs
+    produced_by: python scripts/run_evaluation.py --experiment ssvc-sensitivity
+    config: experiments/publication/paper-ssvc-sensitivity/config.json
+    source: experiments/publication/paper-ssvc-sensitivity/tables/ssvc_sensitivity.csv
+    status: generated
+    note: >-
+      3 of 12 settings produce actionable findings, so the 0% actionable rate reported
+      for official SSVC is a consequence of the inputs we assumed and is not a
+      measurement of the framework. The computed interpretation is in
+      interpretation.json beside the table.
+
+  - id: signal-coverage
+    alias: B1-fig
+    kind: figure
+    title: Signal coverage matrix
+    produced_by: python scripts/make_figures.py --signal-coverage
+    source: experiments/publication/paper-main-90d/tables/signal_coverage.csv
+    status: generated
+    note: >-
+      The matrix is written by every run from each class's declared `uses_signals`, so it
+      cannot drift from the implementations. Requested as Figure B1.
+
+  # ------------------------------------------------------------------ results
+  - id: tab:main
+    alias: R1
+    kind: table
+    title: Method comparison, 90-day outcome window
+    produced_by: python scripts/run_evaluation.py --experiment historical-main
+    config: experiments/publication/paper-main-90d/config.json
+    source: experiments/publication/paper-main-90d/summary_metrics.csv
+    status: committed
+
+  - id: fig:tradeoff
+    alias: R2
+    kind: figure
+    title: Coverage/efficiency plane
+    produced_by: python scripts/make_figures.py
+    source: experiments/figures/fig-tradeoff.pdf
+    status: committed
+
+  - id: paired-significance
+    alias: R1b
+    kind: numbers
+    title: McNemar against EPSS-only
+    produced_by: python scripts/run_evaluation.py --experiment historical-main
+    source: experiments/publication/paper-main-90d/statistical_tests.csv
+    status: committed
+
+  - id: prespecified-comparisons
+    alias: R1c
+    kind: table
+    title: K-CAVP against CVSS-only, official SSVC and chaining, with effect sizes
+    produced_by: python scripts/run_evaluation.py --experiment historical-main
+    source: experiments/publication/paper-main-90d/statistical_tests_prespecified.csv
+    status: generated
+    note: >-
+      The comparisons issue #23 prespecifies. The manuscript currently reports paired
+      tests against EPSS-only only, which cannot answer how K-CAVP compares with the
+      three methods named.
+
+  - id: per-snapshot
+    alias: R3
+    kind: table
+    title: Every method, one snapshot at a time
+    produced_by: python scripts/run_evaluation.py --experiment historical-per-snapshot
+    config: experiments/publication/paper-per-snapshot-90d/config.json
+    source: experiments/publication/paper-per-snapshot-90d/tables/per_snapshot.csv
+    status: generated
+
+  - id: tab:ladder
+    alias: R4
+    kind: table
+    title: Progressive noise reduction
+    produced_by: python scripts/run_evaluation.py --experiment noise-ladder
+    config: experiments/publication/paper-ladder-90d/config.json
+    source: experiments/publication/paper-ladder-90d/tables/noise_ladder.csv
+    status: committed
+
+  - id: fig:ladder
+    alias: R4-fig
+    kind: figure
+    title: Progressive noise reduction waterfall
+    produced_by: python scripts/make_figures.py
+    source: experiments/figures/fig-ladder.pdf
+    status: committed
+
+  - id: component-ablation-historical
+    alias: A1
+    kind: table
+    title: Component ablation on the historical corpus
+    produced_by: python scripts/run_evaluation.py --experiment component-ablation
+    config: experiments/publication/paper-ablation-90d/config.json
+    source: experiments/publication/paper-ablation-90d/tables/component_ablation.csv
+    status: committed
+    note: >-
+      Measures the base and exploit components only. Dataset A has no cluster and no
+      runtime, so the context, runtime and bound rows cannot differ there -- they are
+      not null results and must not be read as any.
+
+  - id: component-ablation-controlled
+    alias: A2
+    kind: table
+    title: Component ablation where context and runtime exist
+    produced_by: python scripts/run_evaluation.py --experiment controlled-ablation
+    source: experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv
+    status: generated
+
+  # ------------------------------------------------------- threshold sensitivity
+  - id: tab:sweep
+    alias: C-sweep-baseline
+    kind: table
+    title: EPSS threshold sensitivity
+    produced_by: python scripts/run_evaluation.py --experiment baseline-threshold-sweep
+    source: experiments/publication/paper-sweep-90d/tables/threshold_sweep.csv
+    status: committed
+    note: >-
+      This sweeps the EPSS-ONLY BASELINE's threshold. The manuscript presents it under
+      the heading "Threshold sensitivity (RQ4)", which reads as K-CAVP's. It is a
+      fairness result about the baseline's operating point and has to be labelled as one.
+
+  - id: fig:sweep
+    alias: C-sweep-baseline-fig
+    kind: figure
+    title: EPSS threshold sensitivity curve
+    produced_by: python scripts/make_figures.py
+    source: experiments/figures/fig-sweep.pdf
+    status: committed
+
+  - id: kcavp-sweep-historical
+    alias: C4a
+    kind: table
+    title: K-CAVP's own thresholds against exploitation outcomes
+    produced_by: python scripts/run_evaluation.py --experiment kcavp-threshold-sweep
+    config: experiments/publication/paper-kcavp-sweep-90d/config.json
+    source: experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv
+    status: generated
+
+  - id: kcavp-sweep-context
+    alias: C4b
+    kind: table
+    title: K-CAVP's context thresholds and escalation bound
+    produced_by: python scripts/run_evaluation.py --experiment kcavp-threshold-sweep
+    config: experiments/publication/paper-kcavp-sweep-90d/config.json
+    source: experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv
+    status: generated
+
+  # ------------------------------------------------------------- controlled corpus
+  - id: tab:datasetb
+    alias: C1
+    kind: table
+    title: Dataset B outcomes against pre-registered expectations
+    produced_by: python scripts/build_dataset_b.py score
+    config: experiments/dataset-b/scenarios.yaml
+    source: experiments/dataset-b/results.json
+    status: committed
+
+  - id: fig:datasetb
+    alias: C1-fig
+    kind: figure
+    title: Dataset B agreement by scenario
+    produced_by: python scripts/make_figures.py
+    source: experiments/figures/fig-datasetb.pdf
+    status: committed
+
+  - id: tab:bound
+    alias: C2
+    kind: table
+    title: Escalation bound sensitivity on Dataset B
+    produced_by: python scripts/build_dataset_b.py score (once per bound)
+    source: experiments/dataset-b/bound-sweep/results-levels-1.json
+    status: committed
+    note: >-
+      Four files, one per bound. The conclusion drawn from them is computed rather than
+      asserted, in experiments/publication/paper-controlled-ablation/bound_conclusion.json
+
+  - id: tab:mechcheck
+    alias: C3
+    kind: table
+    title: Runtime escalation mechanism check
+    produced_by: python scripts/runtime_mechanism_check.py
+    source: scripts/runtime_mechanism_check.py
+    status: committed
+    note: >-
+      Explicitly not a Dataset B result: it varies the alert priority over one finding to
+      show the escalation path is functional. It is not evidence of a live escalation and
+      the manuscript says so in the caption.
+
+  - id: dataset-b-decisions
+    alias: C-inputs
+    kind: inputs
+    title: Per-scenario pipeline reports behind Dataset B
+    produced_by: python scripts/build_dataset_b.py collect
+    source: experiments/dataset-b/decisions/
+    status: missing
+    note: >-
+      results.json is committed; the per-scenario decision reports it was scored from are
+      not, so Dataset B cannot currently be re-scored offline. Committing them would make
+      the bound sweep and the context arm reproducible from the repository alone. Needs a
+      cluster run.
+
+  # ---------------------------------------------------------------- runtime (#25)
+  - id: runtime-attribution-accuracy
+    alias: RT1
+    kind: table
+    title: Attribution accuracy over labelled alert cases
+    produced_by: python scripts/run_evaluation.py --experiment runtime-attribution
+    config: experiments/evidence/runtime_attribution_labels.yaml
+    source: experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv
+    status: generated
+    note: >-
+      Provisional. Every label is asserted from packaging conventions and marked
+      unverified until its recorded `verify` command has been run against the image.
+
+  - id: runtime-design-comparison
+    alias: RT2
+    kind: table
+    title: Image-wide versus package-level escalation on the same evidence
+    produced_by: python scripts/run_evaluation.py --experiment runtime-attribution
+    source: experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv
+    status: generated
+
+  - id: runtime-preconditions
+    alias: RT3
+    kind: table
+    title: Which escalation condition failed, per image
+    produced_by: python scripts/run_evaluation.py --experiment runtime-attribution
+    source: experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv
+    status: generated
+
+  - id: falco-capture
+    alias: RT-inputs
+    kind: inputs
+    title: Falco capture behind the runtime results
+    produced_by: python run.py falco-capture --live
+    source: experiments/evidence/falco_alerts.json
+    status: committed
+    note: >-
+      20 alerts. Contains no event that is simultaneously critical-tier, attributable,
+      and landing on a finding at HIGH, which is why no escalation is demonstrated.
+
+  - id: escalation-capable-capture
+    alias: RT4
+    kind: inputs
+    title: A capture containing an escalation-capable attributable event
+    produced_by: bash scripts/falco_attributable_capture.sh
+    source: experiments/evidence/falco_attributable.jsonl
+    status: missing
+    note: >-
+      Needs a cluster. The event required is specified rather than left open: an
+      Error-or-above Falco rule provoked by a binary whose package carries a HIGH-priority
+      finding on the image under test -- for example writing below a binary directory
+      using curl on nginx:1.21, where curl and libcurl4 each carry 11 such findings.
+
+  # -------------------------------------------------------------------- evidence
+  - id: image-evidence
+    alias: E1
+    kind: inputs
+    title: Per-image pipeline reports
+    produced_by: python run.py pipeline <image>
+    source: experiments/evidence/MANIFEST.md
+    status: committed
+    note: >-
+      FOUR images are scanned -- nginx:1.21, nginx:latest, redis:6.2, vuln-demo:1.0 --
+      across FIVE files, because triage_run.json is a byte-identical copy of
+      triage_run_vuln-demo_1.0.json kept under a generic name. Counting files gives five
+      images and is the five-versus-four discrepancy raised in #26. eval.md states four,
+      which is correct.
+
+  - id: httpd-evidence
+    alias: E2
+    kind: inputs
+    title: Scan evidence for httpd:2.4.49
+    produced_by: python run.py pipeline httpd:2.4.49
+    source: experiments/evidence/triage_run_httpd_2.4.49.json
+    status: missing
+    note: >-
+      httpd:2.4.49 carries the KEV case and is the image behind the not-deployed
+      scenario and its 130 de-escalations, but no scan of it is committed. The result is
+      cited and its input is not auditable. Needs Trivy and Docker; no cluster required.
+
+  # -------------------------------------------------------------------- external
+  - id: overhead
+    alias: X1
+    kind: numbers
+    title: End-to-end and per-stage timing, memory
+    produced_by: measured by hand on the evaluation host
+    source: external
+    status: external
+    note: >-
+      3.4 s wall-clock single-image, 1.9 s CPU, 174 MB peak RSS, 2.6 s warm, 5.1 GB for
+      the clustered bootstrap. Measured on the 20-core ARM64 evaluation host and NOT
+      written to any committed artifact, so none of it is reproducible from this
+      repository. The manuscript also names redis:7.0 for this measurement while the
+      committed evidence is redis:6.2; the image actually timed must be confirmed before
+      the number is published.
+
+  - id: falco-ruleset-census
+    alias: X2
+    kind: numbers
+    title: Falco 0.45 default ruleset severity census
+    produced_by: read from the Falco default ruleset
+    source: external
+    status: external
+    note: >-
+      "eleven Warning rules, seven Notice, one Info and three Critical" is quoted in the
+      manuscript with no committed artifact behind it. It should be regenerated from the
+      ruleset shipped on the evaluation host and committed, or cited to a Falco release.
+
+  - id: test-coverage
+    alias: X3
+    kind: numbers
+    title: Statement coverage of the decision engine
+    produced_by: python -m pytest --cov=src.triage.ssvc --cov=src.triage.thresholds
+                 --cov-report=json:experiments/coverage-decision-engine.json
+    source: experiments/coverage-decision-engine.json
+    status: generated
+    note: >-
+      98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report
+      behind it; the figure turned out to be about right, which is not the same as being
+      checkable. It is now both.

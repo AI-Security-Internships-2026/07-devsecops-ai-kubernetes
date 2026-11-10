@@ -534,6 +534,7 @@ def fig_kcavp_sweep(run="paper-kcavp-sweep-90d"):
               "epss_attend": (RUST, "^", "$\\tau_t$ (Attend)")}
 
     fig, ax = plt.subplots(figsize=(COL, 2.6))
+    shipped = None
     for name, (colour, marker, label) in params.items():
         points = sorted(((float(r["workload_reduction"]) * 100,
                           float(r["recall"]) * 100, r["value"],
@@ -542,14 +543,28 @@ def fig_kcavp_sweep(run="paper-kcavp-sweep-90d"):
                         key=lambda p: p[0])
         ax.plot([p[0] for p in points], [p[1] for p in points], color=colour,
                 linewidth=1.4, marker=marker, markersize=4, label=label, zorder=2)
+        # Label the far end of each curve with the value that produced it, so a reader
+        # can tell which direction along the curve corresponds to a larger threshold.
+        for index, note in ((0, "left"), (-1, "right")):
+            x, y, value, _ = points[index]
+            ax.annotate(str(value), (x, y), textcoords="offset points",
+                        xytext=(-12 if note == "left" else 12, 4),
+                        ha="center", fontsize=6, color=colour)
         for x, y, value, is_default in points:
             if is_default:
-                ax.scatter([x], [y], marker="*", s=130, color=colour, zorder=4,
-                           edgecolor="white", linewidth=0.8)
-                ax.annotate(f"shipped: {value}", (x, y), textcoords="offset points",
-                            xytext=(0, -14), ha="center", fontsize=6.3, color=INK)
+                # Both curves pass through the same point: the shipped configuration is
+                # one operating point, not two. Drawing a star per curve stacked two
+                # markers and collided two labels on top of each other.
+                shipped = (x, y)
+    if shipped:
+        ax.scatter([shipped[0]], [shipped[1]], marker="*", s=150, color=INK, zorder=5,
+                   edgecolor="white", linewidth=0.9)
+        ax.annotate("shipped configuration\n($\\tau_a{=}0.10$, $\\tau_t{=}0.01$)",
+                    shipped, textcoords="offset points", xytext=(-6, -26),
+                    ha="center", fontsize=6.3, color=INK)
     ax.set_xlabel("Workload reduction (%)")
     ax.set_ylabel("Recall of confirmed\nexploited CVEs (%)")
+    ax.margins(y=0.12)   # headroom for the endpoint label on the topmost point
     ax.grid(True, color=GRID, linewidth=0.5)
     ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="lower left", fontsize=6.5)

@@ -1,6 +1,6 @@
-b,c,discordant,method,method_a,method_b,outcome,p_value,significant_at_0.05,statistic
-47,3,50,chi-square (continuity corrected),cvss_only,epss_only,caught a confirmed-exploited CVE,1.1934717937220432e-09,True,36.98
-0,0,0,none (no discordant pairs),kev_epss,epss_only,caught a confirmed-exploited CVE,1.0,False,
-0,35,35,chi-square (continuity corrected),official_ssvc,epss_only,caught a confirmed-exploited CVE,9.081445518184975e-09,True,33.02857142857143
-12,0,12,exact binomial,chaining,epss_only,caught a confirmed-exploited CVE,0.00048828125,True,
-11,0,11,exact binomial,kcavp,epss_only,caught a confirmed-exploited CVE,0.0009765625,True,
+b,c,cohens_g,cohens_g_magnitude,discordant,method,method_a,method_b,odds_ratio,odds_ratio_note,outcome,p_value,significant_at_0.05,statistic
+47,3,0.43999999999999995,large,50,chi-square (continuity corrected),cvss_only,epss_only,15.666666666666666,,caught a confirmed-exploited CVE,1.1934717937220432e-09,True,36.98
+0,0,,none,0,none (no discordant pairs),kev_epss,epss_only,,no discordant pairs,caught a confirmed-exploited CVE,1.0,False,
+0,35,0.5,large,35,chi-square (continuity corrected),official_ssvc,epss_only,0.0,,caught a confirmed-exploited CVE,9.081445518184975e-09,True,33.02857142857143
+12,0,0.5,large,12,exact binomial,chaining,epss_only,,undefined: the reference never won a discordant pair,caught a confirmed-exploited CVE,0.00048828125,True,
+11,0,0.5,large,11,exact binomial,kcavp,epss_only,,undefined: the reference never won a discordant pair,caught a confirmed-exploited CVE,0.0009765625,True,

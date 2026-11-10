@@ -1,0 +1,11 @@
+{
+  "settings": 12,
+  "settings_with_any_actionable": 3,
+  "actionable_min": 0,
+  "actionable_max": 73102,
+  "recall_min": 0.0,
+  "recall_max": 0.1956521739130435,
+  "reported_setting_actionable": 0,
+  "zero_is_robust_to_assumptions": false,
+  "statement": "3 of 12 assumption settings produce actionable findings, up to 73,102. The 0% reported at the shipped setting is therefore a consequence of the assumed inputs and must not be presented as a measurement of official SSVC."
+}

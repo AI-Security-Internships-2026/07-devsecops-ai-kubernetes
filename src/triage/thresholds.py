@@ -9,10 +9,14 @@ sensitivity sweep (issue #24, experiment 6D) has to vary them without editing so
 Both need the thresholds in one documented, overridable place.
 
 Provenance is recorded alongside each value, and it is deliberately honest: two of the
-five thresholds come from published sources, and three are our own engineering choices
+**six** thresholds come from published sources, and four are our own engineering choices
 that are justified empirically by the 6D sweep rather than by citation. `PROVENANCE`
 below is the authoritative record and the paper's threshold table is generated from it,
 so the table cannot drift from the code.
+
+(This paragraph said "five ... three" until the arithmetic was checked against
+`PROVENANCE`, which has always carried six entries. Nothing read the sentence, so nothing
+caught it; `tests/unit/test_spec_export.py` now asserts the split.)
 
 Overriding for a sweep
 ----------------------

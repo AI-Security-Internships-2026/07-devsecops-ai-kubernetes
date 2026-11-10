@@ -9,7 +9,7 @@
   "label": "later_kev_90d",
   "reference": "epss_only",
   "resamples": 2000,
-  "no_ci": false,
+  "no_ci": true,
   "no_raw": true,
   "run_id": "paper-main-90d"
 }

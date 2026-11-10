@@ -1,0 +1,5 @@
+ambiguity_rate,ambiguous_attributions,attribution_precision,attribution_recall,cases,correct_declines,false_attribution_rate,false_attributions,image,labels_verified,missed_attributions,true_attributions,unattributed_rate,unlabelled_cases
+0.0,0,1.0,1.0,1,0,0.0,0,nginx:1.21,False,0,1,0.0,0
+0.0,0,1.0,1.0,1,0,0.0,0,nginx:latest,False,0,1,0.0,0
+0.0,0,1.0,1.0,1,0,0.0,0,redis:6.2,False,0,1,0.0,0
+0.0,0,1.0,1.0,1,0,0.0,0,vuln-demo:1.0,False,0,1,0.0,0

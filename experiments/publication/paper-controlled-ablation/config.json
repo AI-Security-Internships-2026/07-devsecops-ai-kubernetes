@@ -1,0 +1,13 @@
+{
+  "experiment": "controlled-ablation",
+  "issue": "#23 (component ablation on the appropriate corpus)",
+  "observed_source": "experiments/dataset-b/results.json and bound-sweep/",
+  "reconstructed_source": "experiments/evidence/triage_run_<image>.json under the contexts in experiments/dataset-b/scenarios.yaml",
+  "variants": [
+    "full",
+    "minus-exploit",
+    "minus-context",
+    "minus-runtime",
+    "minus-bound"
+  ]
+}

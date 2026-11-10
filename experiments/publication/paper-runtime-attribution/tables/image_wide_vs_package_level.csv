@@ -1,0 +1,5 @@
+alerts_critical_tier,alerts_used,counterfactual,counterfactual_note,escalations_avoided_by_package_level,findings,findings_at_high,image,image_wide_escalations,image_wide_supported_by_evidence,image_wide_unsupported_by_evidence,package_level_escalations,package_level_unsupported_by_evidence
+2,16,True,critical-tier alerts in the committed capture carry no container image; they are attached to this image to compare the two designs,79,493,79,nginx:1.21,79,0,79,0,0
+2,16,True,critical-tier alerts in the committed capture carry no container image; they are attached to this image to compare the two designs,9,140,9,nginx:latest,9,0,9,0,0
+2,16,True,critical-tier alerts in the committed capture carry no container image; they are attached to this image to compare the two designs,7,85,7,redis:6.2,7,0,7,0,0
+2,16,True,critical-tier alerts in the committed capture carry no container image; they are attached to this image to compare the two designs,17,175,17,vuln-demo:1.0,17,0,17,0,0

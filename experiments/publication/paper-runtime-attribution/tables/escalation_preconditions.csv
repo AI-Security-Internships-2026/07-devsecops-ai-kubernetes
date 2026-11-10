@@ -1,0 +1,9 @@
+alerts_attributable,alerts_critical_and_attributable,alerts_critical_tier,alerts_seen,blocking_condition,escalation_possible,findings,findings_at_high,findings_meeting_all_three_conditions,image,include_unresolved_alerts
+1,0,0,1,no alert reached the critical tier,False,493,79,0,nginx:1.21,False
+1,0,0,1,no alert reached the critical tier,False,140,9,0,nginx:latest,False
+1,0,0,1,no alert reached the critical tier,False,85,7,0,redis:6.2,False
+1,0,0,1,no alert reached the critical tier,False,175,17,0,vuln-demo:1.0,False
+16,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,493,79,0,nginx:1.21,True
+12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,140,9,0,nginx:latest,True
+12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,85,7,0,redis:6.2,True
+12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,175,17,0,vuln-demo:1.0,True

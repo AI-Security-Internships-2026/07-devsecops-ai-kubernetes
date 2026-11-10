@@ -1,0 +1,11 @@
+{
+  "experiment": "runtime-attribution",
+  "issue": "#25 (computable parts only)",
+  "evidence": "experiments/evidence/falco_alerts.json",
+  "labels": "experiments/evidence/runtime_attribution_labels.yaml",
+  "labels_verified": false,
+  "not_covered": [
+    "escalation-capable capture",
+    "live escalation demonstration"
+  ]
+}

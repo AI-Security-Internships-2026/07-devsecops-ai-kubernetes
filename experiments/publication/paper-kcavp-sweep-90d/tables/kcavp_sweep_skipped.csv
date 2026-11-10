@@ -1,0 +1,8 @@
+image,reason,scenario
+nginx:1.21,reference scenario; it is the comparison point,baseline
+httpd:2.4.49,no committed scan evidence for this image,baseline-httpd
+python:3.9-slim,no committed scan evidence for this image,baseline-python
+httpd:2.4.49,no committed scan evidence for this image,not-deployed
+nginx:1.21,"runtime scenario; its independent variable is a Falco alert, not deployment context",runtime-attributable
+nginx:1.21,"runtime scenario; its independent variable is a Falco alert, not deployment context",runtime-unattributable
+python:3.9-slim,no committed scan evidence for this image,language-packages

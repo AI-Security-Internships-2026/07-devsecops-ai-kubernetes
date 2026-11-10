@@ -1,0 +1,19 @@
+{
+  "movements_by_bound": {
+    "0": 18,
+    "1": 43,
+    "2": 43,
+    "-1": 43
+  },
+  "distinct_outcomes": 2,
+  "indistinguishable_groups": [
+    [
+      -1,
+      1,
+      2
+    ]
+  ],
+  "smallest_bound_permitting_every_movement": 1,
+  "establishes_an_optimum": false,
+  "statement": "The sweep separates 2 distinct outcomes across 4 bounds. Bounds [-1, 1, 2] are indistinguishable on this corpus, so the experiment establishes that the shipped bound is costless, NOT that it is optimal."
+}

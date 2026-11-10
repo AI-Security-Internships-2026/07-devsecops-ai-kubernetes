@@ -1,0 +1,5 @@
+image,reason,scenario
+httpd:2.4.49,no committed scan evidence for this image,baseline-httpd
+python:3.9-slim,no committed scan evidence for this image,baseline-python
+httpd:2.4.49,no committed scan evidence for this image,not-deployed
+python:3.9-slim,no committed scan evidence for this image,language-packages

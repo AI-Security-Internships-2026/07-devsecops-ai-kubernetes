@@ -1,0 +1,26 @@
+{
+  "experiment": "ssvc-sensitivity",
+  "issue": "#20 (assumption sensitivity of the official SSVC comparison)",
+  "label_field": "later_kev_90d",
+  "snapshots": [
+    "2025-09-01",
+    "2026-01-01",
+    "2026-06-01"
+  ],
+  "human_impacts": [
+    "low",
+    "medium",
+    "high",
+    "very high"
+  ],
+  "default_exposures": [
+    "small",
+    "controlled",
+    "open"
+  ],
+  "reported_setting": {
+    "human_impact": "medium",
+    "default_exposure": "controlled"
+  },
+  "automatable": "approximated by public-exploit availability; not swept"
+}

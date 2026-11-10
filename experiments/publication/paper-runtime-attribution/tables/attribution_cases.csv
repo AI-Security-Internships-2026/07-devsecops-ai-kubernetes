@@ -1,0 +1,5 @@
+alert_image,ambiguous,attributed_package,candidates,critical_tier,exepath,expected_package,image,label_verified,labelled,matched_packages,priority,process,rule
+nginx:1.21,False,coreutils,"['cat', 'coreutils']",False,/bin/cat,coreutils,nginx:1.21,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
+nginx:1.21,False,coreutils,"['cat', 'coreutils']",False,/bin/cat,coreutils,nginx:latest,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
+redis:6.2,False,coreutils,"['cat', 'coreutils']",False,/usr/bin/cat,coreutils,redis:6.2,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
+vuln-demo:1.0,False,coreutils,"['cat', 'coreutils']",False,/usr/bin/cat,coreutils,vuln-demo:1.0,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted

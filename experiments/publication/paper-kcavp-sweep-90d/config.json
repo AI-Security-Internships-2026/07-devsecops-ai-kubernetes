@@ -1,0 +1,72 @@
+{
+  "experiment": "kcavp-threshold-sweep",
+  "issue": "#24 experiment 6D",
+  "label_field": "later_kev_90d",
+  "snapshots": [
+    "2025-09-01",
+    "2026-01-01",
+    "2026-06-01"
+  ],
+  "grids": {
+    "epss_act": [
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "epss_attend": [
+      0.001,
+      0.0025,
+      0.005,
+      0.01,
+      0.025,
+      0.05,
+      0.1
+    ],
+    "epss_context_escalate": [
+      0.0,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "epss_context_deescalate": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "max_escalation_levels": [
+      0,
+      1,
+      2,
+      -1
+    ]
+  },
+  "arm_of_parameter": {
+    "epss_act": "historical",
+    "epss_attend": "historical",
+    "epss_context_escalate": "context",
+    "epss_context_deescalate": "context",
+    "max_escalation_levels": "both"
+  },
+  "defaults": {
+    "epss_act": 0.1,
+    "epss_attend": 0.01,
+    "cvss_high": 7.0,
+    "epss_context_escalate": 0.05,
+    "epss_context_deescalate": 0.2,
+    "max_escalation_levels": 1
+  },
+  "context_arm_source": "experiments/evidence/triage_run_<image>.json (committed scan output) under the contexts pre-registered in experiments/dataset-b/scenarios.yaml"
+}
