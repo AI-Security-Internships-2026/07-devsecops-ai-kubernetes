@@ -175,6 +175,16 @@ def analyze(cve: dict, in_kev: bool, context: dict | None = None,
     """
     t = thresholds or DEFAULTS
     resolved_mode = resolve_mode(context, runtime, mode)
+
+    # `in_kev` arrives twice: as an argument, and as a field some callers set on the
+    # record. The base classifier read the argument while the context rule read the
+    # field, so a caller that set only one of them would get a KEV finding classified as
+    # Act and then de-escalated by the carve-out that exists to prevent exactly that.
+    # Every in-tree caller sets both consistently, which is why nothing had caught it.
+    # Normalising here makes the two impossible to disagree.
+    cve = {**cve, "in_kev": bool(in_kev or cve.get("in_kev"))}
+    in_kev = cve["in_kev"]
+
     base, _ = classify_priority(cve, in_kev, t)
     priority = base
     notes: list[str] = []
@@ -183,7 +193,13 @@ def analyze(cve: dict, in_kev: bool, context: dict | None = None,
     if note:
         notes.append(note)
 
-    priority, note = apply_context(priority, cve, context, t, resolved_mode)
+    # Whether anything was actually observed at runtime, which is the only signal that
+    # can contradict a cluster lookup reporting the image as absent.
+    runtime_observed = bool(runtime and runtime.get("available")
+                            and int(runtime.get("count", 0) or 0) > 0)
+
+    priority, note = apply_context(priority, cve, context, t, resolved_mode,
+                                   runtime_observed=runtime_observed)
     if note:
         notes.append(note)
 
@@ -227,18 +243,25 @@ def _cap_total_escalation(base: str, priority: str,
 
 def apply_context(priority: str, cve: dict, context: dict | None,
                   thresholds: Thresholds | None = None,
-                  mode: str = MODE_CLUSTER) -> tuple[str, str | None]:
+                  mode: str = MODE_CLUSTER,
+                  runtime_observed: bool = False) -> tuple[str, str | None]:
     """
     Kubernetes deployment-context refinement (P3).
 
     Adjusts a finding by AT MOST ONE level and never touches the MEDIUM/LOW tiers,
     so context re-ranks urgency within the already-actionable set without inflating
     it. Rules (must match the code below):
+      - not deployed, but runtime evidence of it running  -> conflict, not de-escalated
       - not deployed anywhere (and not KEV)                        -> de-escalate to LOW
       - HIGH + EPSS >= epss_context_escalate + exposed/privileged  -> escalate to CRITICAL
       - CRITICAL, internal-only, not KEV,
         EPSS < epss_context_deescalate                             -> de-escalate to HIGH
         (kills EPSS-inflated false criticals like BEAST when unreachable)
+
+    `runtime_observed` carries the one signal that can contradict `deployed: False`.
+    `resolve_mode` already treats a Falco alert as proof that a container is running;
+    the same proof has to reach this rule, or a finding on a live container gets filed
+    as Track because a cluster lookup disagreed with the kernel.
 
     `context` shape: {available: bool, deployed: bool, exposed: bool,
                       exposure_type: str, namespace: str, privileged: bool,
@@ -268,6 +291,15 @@ def apply_context(priority: str, cve: dict, context: dict | None,
             return priority, ("pre-deployment scan: image is not running by definition, "
                               "so deployment state carries no evidence — not "
                               "de-escalated")
+        # Conflicting signals. The cluster API says this image runs nowhere; the kernel
+        # says a container of it did something. Falco cannot observe a container that is
+        # not running, so the API reading is the one that is wrong or stale, and the
+        # conservative answer is to leave the finding alone and record the disagreement.
+        # Silently believing the API here files a finding on a live container as Track.
+        if runtime_observed:
+            return priority, ("conflicting signals: cluster context reports this image "
+                              "as not deployed, but runtime evidence shows a container "
+                              "of it running — not de-escalated")
         if in_kev:
             return priority, ("image not deployed in cluster, but CVE is in CISA KEV "
                               "(actively exploited) — not de-escalated")
