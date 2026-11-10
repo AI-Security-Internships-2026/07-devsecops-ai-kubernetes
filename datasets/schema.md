@@ -118,8 +118,22 @@ another group could download and reuse.
 | `exempt_cves` | list | CVEs scored in a separate bucket |
 | `exempt_when_kev` | bool | treat KEV-positive findings as exempt rather than naming ids |
 | `command` | string | the action provoking runtime evidence, where applicable |
+| `context_override` | mapping \| null | deliberately wrong, stale or absent Kubernetes metadata handed to the decision engine *instead of* what the cluster reports |
+| `context_override_reason` | string | what the corruption represents and what a deviation would mean; required whenever an override is set |
 
 `expected_direction` is fixed before the run and never updated from the observed result.
+
+**A `context_override` does not change the pod that is deployed.** The deployment fields
+describe reality and the manifest renders them; the override is what the engine is told.
+Encoding the corruption by lying in `deployed` or `exposed` would deploy the wrong pod and
+test nothing, since the whole point is that the metadata and the cluster disagree. Two
+accessors keep the distinction: `expected_context()` is what the cluster should report and
+is the check on the *context provider*; `injected_context()` is what the engine receives
+and is what every scorer must use.
+
+An override must state `available`. "The lookup failed" and "the lookup found nothing" are
+different inputs and the method is required to treat them differently — the first is an
+absence of evidence and must change nothing.
 
 ### `results.json` — one record per scored scenario
 

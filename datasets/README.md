@@ -189,24 +189,45 @@ they are experiment outputs rather than a redistributable corpus:
 
 | Path | What it holds |
 |---|---|
-| `experiments/dataset-b/scenarios.yaml` | the scenario matrix: 10 scenarios with pre-registered expected directions, `compare_to` reference, exemptions and provoking commands |
+| `experiments/dataset-b/scenarios.yaml` | the scenario matrix: 14 scenarios with pre-registered expected directions, `compare_to` reference, exemptions, provoking commands and context overrides |
 | `experiments/dataset-b/manifests.yaml` | the rendered Kubernetes manifests the scenarios deploy |
 | `experiments/dataset-b/results.json` | scored results, 7 scenarios executed against a live cluster |
 | `experiments/dataset-b/bound-sweep/` | the same scoring under escalation bounds 0, +1, +2 and unbounded (experiment 6B) |
 
-**Scope actually executed.** 10 scenarios are defined; **7** were deployed and scored. The
-scored set covers exposure (NodePort and LoadBalancer), privilege, non-deployment,
-attributable and unattributable runtime evidence, and language-level packages.
+**Scope actually executed.** 14 scenarios are defined; **7** have been deployed and scored
+against a live cluster. The scored set covers exposure (NodePort and LoadBalancer),
+privilege, non-deployment, attributable and unattributable runtime evidence, and
+language-level packages.
 
-**Known gaps, stated rather than implied.** The combined exposed-and-privileged case (C4)
-is defined but not yet executed. The `runtime-attributable` scenario scored **0 of 540**
-movable findings because the Falco alert it provokes arrives at `Warning` while the
-escalation tier is `Error` — the mechanism is sound but inert under Falco's default
-configuration. That is a measured result, not a missing one, but it is *not* evidence of a
-successful live escalation.
+**Correction to an earlier statement in this file.** It previously said the combined
+exposed-and-privileged case (C4) was "defined but not yet executed". It was not defined at
+all. It is now, as `exposed-privileged`, together with three noisy-context scenarios
+(`context-unavailable`, `context-stale-exposure`, `context-conflicting-absence`) that hand
+the decision engine metadata which does not describe the pod they deploy. None of the four
+has been executed on a cluster. All four are scored offline against committed scan
+evidence by `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep`, which
+is a reconstruction of the context arm and is labelled as one.
 
-Scenario-level reconciliation of expected against observed attribution is tracked in
-issue #21 and is not yet committed.
+**Known gaps, stated rather than implied.**
+
+- The `runtime-attributable` scenario scored **0 of 540** movable findings. The reason is
+  a conjunction, and reporting only the first part of it has been misleading: escalation
+  requires a critical-tier alert, attributable to a package the finding affects, on a
+  finding sitting at HIGH. The alert this scenario provokes is attributable but arrives at
+  `Warning`; the committed capture's only critical-tier alerts are unattributable. A
+  measured result, not a missing one — and *not* evidence of a successful live escalation.
+  The decomposition is in `scripts/run_evaluation.py --experiment runtime-attribution`.
+- `experiments/dataset-b/decisions/` — the per-scenario pipeline reports that
+  `results.json` was scored from — is **not committed**, so Dataset B cannot currently be
+  re-scored offline from this repository. Committing it needs a cluster run.
+- Two of the three noisy-context scenarios deviate from their pre-registered expectation,
+  by withholding a de-escalation rather than by applying one. That is recorded as a result
+  rather than corrected: the expectation was too strong because the internal-only
+  reference is itself a de-escalating context. See `experiments/EVIDENCE-MANIFEST.md`.
+
+Scenario-level reconciliation of expected against observed attribution is in
+`experiments/evidence/runtime_attribution_labels.yaml`; every label there is marked
+unverified until its recorded `verify` command has been run inside the image.
 
 ---
 
