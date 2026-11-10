@@ -182,10 +182,66 @@ class EvaluationRun:
         for name in self.results:
             if name == reference:
                 continue
+            test = M.mcnemar(self._caught(name), ref_caught, self.positives)
             out[f"{name}_vs_{reference}"] = {
                 "method_a": name, "method_b": reference,
                 "outcome": "caught a confirmed-exploited CVE",
-                **M.mcnemar(self._caught(name), ref_caught, self.positives),
+                **test,
+                **M.mcnemar_effect_size(test["b"], test["c"]),
+            }
+        return out
+
+    # The comparisons issue #23 prespecifies for K-CAVP. Listed here rather than chosen
+    # at the call site so the set cannot grow after the results are known — testing every
+    # pair and reporting the one that came out well is the failure mode a prespecified
+    # list exists to prevent.
+    PRESPECIFIED_REFERENCES = ("cvss_only", "official_ssvc", "chaining")
+
+    def prespecified_comparisons(self, focus: str = "kcavp", references=None,
+                                 n_resamples: int = 2000) -> dict:
+        """
+        K-CAVP against each prespecified reference, with significance *and* effect size.
+
+        The existing `paired_tests` runs every method against one common reference, which
+        answered "is each method different from EPSS-only?". Issue #23 asks a different
+        question — how K-CAVP compares with CVSS-only, official SSVC and chaining — and
+        that cannot be read off the first table, because a difference from a shared
+        reference says nothing about the difference between two methods.
+
+        Each entry carries the McNemar test, the odds ratio and Cohen's g over the
+        discordant pairs, and the recall difference with a clustered paired bootstrap
+        interval. The last is the one to quote: it is on the scale the paper reports and
+        it makes an indistinguishable result legible as such, rather than as a win.
+        """
+        if focus not in self.results:
+            raise ValueError(f"focus method {focus!r} was not run")
+        references = tuple(references or self.PRESPECIFIED_REFERENCES)
+
+        focus_flagged = {d.unit_id for d in self.results[focus]
+                         if d.decision == ACTIONABLE}
+        focus_caught = focus_flagged & self.positives
+
+        out = {}
+        for name in references:
+            if name not in self.results:
+                continue
+            ref_flagged = {d.unit_id for d in self.results[name]
+                           if d.decision == ACTIONABLE}
+            test = M.mcnemar(focus_caught, ref_flagged & self.positives, self.positives)
+            difference = M.paired_recall_difference(
+                focus_flagged, ref_flagged, self.positives, self.cluster_of,
+                n_resamples=n_resamples)
+            out[f"{focus}_vs_{name}"] = {
+                "method_a": focus, "method_b": name,
+                "outcome": "caught a confirmed-exploited CVE",
+                "prespecified": True,
+                **test,
+                **M.mcnemar_effect_size(test["b"], test["c"]),
+                "recall_difference": difference["difference"],
+                "recall_difference_lower": difference["lower"],
+                "recall_difference_upper": difference["upper"],
+                "recall_difference_excludes_zero": difference["excludes_zero"],
+                "resampling_unit": difference.get("resampling_unit"),
             }
         return out
 

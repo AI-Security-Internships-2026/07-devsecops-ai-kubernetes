@@ -328,6 +328,74 @@ def mcnemar(a_correct: set, b_correct: set, items: set,
             "p_value": p, "method": kind, "significant_at_0.05": p < 0.05}
 
 
+def mcnemar_effect_size(b: int, c: int) -> dict:
+    """
+    Effect size for a McNemar table, which the p-value alone does not give.
+
+    Issue #23 asks for effect sizes on the prespecified paired comparisons, and #26 rules
+    out reporting significance without magnitude. Two complementary measures:
+
+    `odds_ratio` is b/c — how many times more often method A alone was right than method B
+    alone. Undefined when c is zero, which is reported as such rather than as infinity: a
+    comparison where the reference never won on its own has no finite ratio, and printing
+    one would invent a number.
+
+    `cohens_g` is |b/(b+c) - 0.5|, bounded in [0, 0.5], which stays finite in exactly that
+    case. Conventional reading: < 0.05 negligible, < 0.15 small, < 0.25 medium, else large.
+
+    Both describe only the discordant pairs. That is the whole information McNemar uses,
+    and it is why a large odds ratio over few pairs is still weak evidence — read the
+    effect size next to `discordant`, never alone.
+    """
+    discordant = b + c
+    if discordant == 0:
+        return {"odds_ratio": None, "odds_ratio_note": "no discordant pairs",
+                "cohens_g": None, "cohens_g_magnitude": "none",
+                "discordant": 0}
+    g = abs(b / discordant - 0.5)
+    magnitude = ("negligible" if g < 0.05 else "small" if g < 0.15
+                 else "medium" if g < 0.25 else "large")
+    return {
+        "odds_ratio": (b / c) if c else None,
+        "odds_ratio_note": ("undefined: the reference never won a discordant pair"
+                            if not c else ""),
+        "cohens_g": g,
+        "cohens_g_magnitude": magnitude,
+        "discordant": discordant,
+    }
+
+
+def paired_recall_difference(a_flagged: set, b_flagged: set, positives: set,
+                             cluster_of: dict, n_resamples: int = 2000,
+                             alpha: float = 0.05, seed: int = 20261110) -> dict:
+    """
+    Recall difference between two methods with a clustered paired bootstrap CI.
+
+    The reportable effect size on the original scale: "K-CAVP caught 1.1 percentage points
+    fewer confirmed-exploited CVEs than chaining, 95% CI [-5.4, +3.3]". A reader can judge
+    that; an odds ratio over twelve discordant pairs they cannot.
+
+    Resampling is clustered on `cluster_of` (CVE) and *paired* — both methods are scored
+    on each resample and the difference taken within it, so the variation they share
+    cancels instead of being counted twice.
+    """
+    units = sorted(positives)
+    if not units:
+        return {"difference": None, "lower": None, "upper": None, "n_resamples": 0}
+
+    items = [(cluster_of.get(u, u), u in a_flagged, u in b_flagged) for u in units]
+
+    def rate(sample, index):
+        return sum(1 for item in sample if item[index]) / len(sample) if sample else 0.0
+
+    return paired_bootstrap_diff(
+        items,
+        stat_a=lambda sample: rate(sample, 1),
+        stat_b=lambda sample: rate(sample, 2),
+        cluster_key=lambda item: item[0],
+        n_resamples=n_resamples, alpha=alpha, seed=seed)
+
+
 def paired_bootstrap_diff(items: list, stat_a, stat_b, cluster_key,
                           n_resamples: int = 1000, alpha: float = 0.05,
                           seed: int = 20260916) -> dict:
