@@ -59,13 +59,21 @@ def cmd_render(args):
     MANIFEST_PATH.write_text(controlled.render_manifests(scenarios), encoding="utf-8")
 
     print(f"[+] {len(scenarios)} scenarios -> {MANIFEST_PATH}")
-    print(f"\n{'scenario':<24}{'image':<20}{'deployed':>9}{'exposed':>9}"
-          f"{'priv':>6}  expect")
-    print("-" * 78)
+    print(f"\n{'scenario':<30}{'image':<20}{'deployed':>9}{'exposed':>15}"
+          f"{'priv':>7}  expect")
+    print("-" * 94)
     for s in scenarios:
-        print(f"{s.name:<24}{s.image:<20}{str(s.deployed):>9}"
-              f"{(s.exposure_type or str(s.exposed)):>9}{str(s.privileged):>6}  "
-              f"{s.expect}")
+        marker = " *" if s.is_noisy_context else ""
+        print(f"{s.name:<30}{s.image:<20}{str(s.deployed):>9}"
+              f"{(s.exposure_type or str(s.exposed)):>15}{str(s.privileged):>7}  "
+              f"{s.expect}{marker}")
+
+    noisy = [s for s in scenarios if s.is_noisy_context]
+    if noisy:
+        print(f"\n  * the pod is deployed as the row says; the engine is handed "
+              f"metadata that does not describe it:")
+        for s in noisy:
+            print(f"      {s.name:<30}{s.context_override}")
 
     runtime = [s for s in scenarios if s.runtime_actions]
     if runtime:

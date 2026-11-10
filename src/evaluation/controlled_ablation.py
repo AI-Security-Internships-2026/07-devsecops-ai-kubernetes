@@ -236,7 +236,7 @@ def reconstructed_components(scenarios=None) -> tuple[list[dict], list[dict]]:
     for scenario in usable:
         findings = evidence.load_findings(scenario.image)
         alerts = evidence.load_alerts(scenario.image)
-        context = scenario.expected_context()
+        context = scenario.injected_context()
         baseline = None
         for variant, options in VARIANTS.items():
             decisions = evidence.decisions_under(

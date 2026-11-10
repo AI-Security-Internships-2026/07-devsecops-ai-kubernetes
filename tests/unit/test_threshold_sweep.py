@@ -124,8 +124,46 @@ class TestTheContextThresholdsActuallyMove:
         ordered = [by_value[v] for v in sorted(by_value)]
         assert ordered == sorted(ordered, reverse=True)
 
-    def test_no_value_in_any_grid_moves_a_finding_the_wrong_way(self):
-        # The bounded-refinement safety property, across the whole parameter range
-        # rather than only at the shipped defaults.
+    def test_no_value_in_any_grid_de_escalates_where_that_would_be_unsafe(self):
+        """
+        The safety property, across the whole parameter range rather than at the default.
+
+        Stated as "nothing is de-escalated" rather than "nothing moves the wrong way",
+        and the distinction is the point. `wrong_direction` scores an escalation and a
+        de-escalation identically against an "unchanged" expectation, and they are not
+        equivalent: withholding a de-escalation is conservative, applying one that is not
+        warranted files a live finding as deferrable.
+
+        The noisy-context scenarios do record escalations against an "unchanged"
+        expectation — five findings per scenario, because the internal-only reference is
+        itself de-escalating and a scenario with no usable context simply does not
+        inherit that. The pre-registered expectation was too strong, which is recorded as
+        a result rather than corrected after the fact.
+        """
         rows, _ = TS.sweep_context()
-        assert sum(r["wrong_direction"] for r in rows) == 0
+        unsafe = [r for r in rows
+                  if r["expected_direction"] != "de-escalate" and r["de_escalated"]]
+        assert unsafe == []
+
+    def test_the_ordinary_scenarios_still_never_move_a_finding_the_wrong_way(self):
+        rows, _ = TS.sweep_context()
+        ordinary = [r for r in rows if not r["noisy_context"]]
+        assert ordinary, "the ordinary context scenarios must still be scored"
+        assert sum(r["wrong_direction"] for r in ordinary) == 0
+
+    def test_the_combined_context_case_does_not_compound(self):
+        # Issue #24's C4 cell. Exposure and privilege each escalate; together they must
+        # escalate the SAME findings, not more - compounding is what the bound exists
+        # to prevent, and it would show up here as a larger count.
+        rows, _ = TS.sweep_context(parameters=("max_escalation_levels",))
+        at_default = {r["scenario"]: r["escalated"] for r in rows if r["is_default"]}
+        assert at_default["exposed-privileged"] == at_default["exposed-nodeport"]
+        assert at_default["exposed-privileged"] == at_default["privileged-internal"]
+
+    def test_stale_metadata_makes_the_method_follow_the_metadata(self):
+        # Same pod as exposed-nodeport, told it is internal. It must not escalate: an
+        # escalation here would mean exposure is not what drives the rule.
+        rows, _ = TS.sweep_context(parameters=("max_escalation_levels",))
+        at_default = {r["scenario"]: r for r in rows if r["is_default"]}
+        assert at_default["context-stale-exposure"]["escalated"] == 0
+        assert at_default["exposed-nodeport"]["escalated"] > 0

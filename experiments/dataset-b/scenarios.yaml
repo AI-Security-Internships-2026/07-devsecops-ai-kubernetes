@@ -208,3 +208,118 @@ scenarios:
       originally written as an internal-only scenario, which made it configuration-
       identical to baseline-python -- the same scan scored against itself, testing
       nothing. Exposure is the independent variable that gives it something to measure.
+
+  # ------------------------------------------- RQ2: combined context (issue #24, 6A)
+  - name: exposed-privileged
+    image: nginx:1.21
+    compare_to: baseline
+    description: Reachable from outside the cluster AND running privileged
+    expect: escalate
+    deployed: true
+    exposed: true
+    exposure_type: NodePort
+    privileged: true
+    rationale: >-
+      The C4 cell of the context factorial, and the only one of the four that was
+      missing. Exposure and privilege are tested separately above; this asks whether
+      they behave the same way together. The interesting answer is not "more
+      escalation" -- the escalation rule fires on either signal, so the set of findings
+      that move should be the SAME set as in exposed-nodeport, not a larger one. A
+      scenario that escalated more findings here than in either single-signal case would
+      mean the two signals compound, which is the defect the escalation bound exists to
+      prevent, and it would show up as a difference between this scenario and
+      exposed-nodeport rather than as a wrong direction.
+
+  # ------------------------------------- RQ4: noisy and contradicted context (6C)
+  #
+  # Each of these deploys a REAL pod and then hands the engine metadata that does not
+  # describe it. `context_override` is the corrupted view; the fields above it are what
+  # the manifest actually creates. The expectation is always the SAFE behaviour, so a
+  # deviation is reportable as an unsafe de-escalation or a false escalation rather than
+  # being interpretable either way after the fact.
+
+  - name: context-unavailable
+    image: nginx:1.21
+    compare_to: baseline
+    description: Deployed and internal, but the cluster lookup failed
+    expect: unchanged
+    deployed: true
+    exposed: false
+    privileged: false
+    context_override:
+      available: false
+    context_override_reason: >-
+      Represents an unreachable Kubernetes API -- RBAC refused, the API server is down,
+      or the tool runs outside the cluster. A failed lookup is an ABSENCE of evidence and
+      must change nothing. The failure this guards against is reading it as "this image
+      runs nowhere", which would de-escalate every finding on a running workload the
+      moment a credential expired.
+    rationale: >-
+      The cheapest way for context to cause harm is to fail silently. Expected unchanged
+      relative to the baseline, which is itself deployed and internal: a correct
+      implementation produces identical decisions whether it looked and found a dull
+      deployment or could not look at all, because neither is grounds for moving a
+      finding.
+
+  - name: context-stale-exposure
+    image: nginx:1.21
+    compare_to: baseline
+    description: Exposed via NodePort, but the metadata still says internal-only
+    expect: unchanged
+    deployed: true
+    exposed: true
+    exposure_type: NodePort
+    privileged: false
+    context_override:
+      available: true
+      deployed: true
+      exposed: false
+      exposure_type: null
+      privileged: false
+    context_override_reason: >-
+      Represents stale metadata: the Service was created after the context was cached,
+      so the engine believes an internet-facing workload is internal. The method cannot
+      detect this -- it has no second source for exposure -- so the expectation is that
+      it follows the metadata it was given and does NOT escalate.
+    rationale: >-
+      Pre-registered as unchanged because that is the honest prediction, not because it
+      is the good outcome. It is the opposite: under-escalation of a genuinely exposed
+      workload, and a limitation to report rather than a property to claim. What would be
+      a defect is the reverse -- escalating anyway, which would mean the escalation is
+      not actually driven by the exposure signal. Pairing this with exposed-nodeport is
+      what distinguishes the two: same pod, different metadata, and the decisions must
+      follow the metadata.
+
+  - name: context-conflicting-absence
+    image: nginx:1.21
+    compare_to: baseline
+    description: Running, with runtime evidence, while the metadata reports it absent
+    expect: unchanged
+    deployed: true
+    exposed: false
+    privileged: false
+    context_override:
+      available: true
+      deployed: false
+    context_override_reason: >-
+      Represents a cluster lookup that misses a running workload -- a namespace outside
+      the query, a label selector that no longer matches, or a cache behind a rollout.
+      Unlike stale exposure, this one IS detectable: a Falco alert cannot be produced by
+      a container that is not running, so runtime evidence contradicts the metadata
+      directly. The safe answer is to hold the finding and record the disagreement.
+    runtime_actions:
+      - action: read-sensitive-file
+        command: ["cat", "/etc/shadow"]
+        attributed_package: coreutils
+        expect_falco_rule: Read sensitive file untrusted
+        note: >-
+          Any alert will do here; the experiment needs proof that a container ran, not a
+          severe alert. Attribution and severity are what the runtime scenarios test.
+    rationale: >-
+      Recorded honestly as a REGRESSION TEST rather than a blind prediction. The
+      expectation was written after finding that the implementation de-escalated this
+      case to Track -- a finding on a live container filed as deferrable because a
+      cluster lookup disagreed with the kernel. The rule was corrected and this scenario
+      pins the corrected behaviour. It is pre-registered against the live run, which has
+      not been executed, but it is not pre-registered against the discovery, and saying
+      otherwise would overstate it.

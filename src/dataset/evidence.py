@@ -245,6 +245,27 @@ def decisions_under(findings: list[dict], context: dict | None = None,
     return out
 
 
+def scenario_decisions(scenario, thresholds: Thresholds | None = None,
+                       with_runtime: bool = True) -> dict:
+    """
+    cve_id -> priority for one scenario, re-scored offline from committed evidence.
+
+    The context handed to the engine is `scenario.injected_context()`, not
+    `expected_context()`. For every ordinary scenario the two are identical; for a
+    noisy-context scenario the difference *is* the experiment, and scoring the expected
+    context would quietly test the case the matrix says it is not testing.
+
+    Runtime evidence is supplied only to scenarios that provoke it. A reference scenario
+    provokes none, so comparing against it isolates whichever signal the scenario adds.
+    """
+    findings = load_findings(scenario.image)
+    runtime = None
+    if with_runtime and scenario.runtime_actions:
+        runtime = runtime_provider(load_alerts(scenario.image))
+    return decisions_under(findings, context=scenario.injected_context(),
+                           thresholds=thresholds, runtime=runtime)
+
+
 def reconstructable(scenarios: list) -> list:
     """
     The scenarios whose image has committed scan evidence.

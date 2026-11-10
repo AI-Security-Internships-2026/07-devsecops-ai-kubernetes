@@ -104,6 +104,20 @@ class Scenario:
     # Runtime behaviour to provoke, for RQ3. Each entry names a package the behaviour
     # should be attributed to, so attribution precision has a labelled target.
     runtime_actions: list[dict] = field(default_factory=list)
+    # Deliberately wrong, stale or absent Kubernetes metadata, for the noisy-context
+    # cases in issue #24 experiment 6C. The pod is deployed as the fields above describe
+    # -- that is reality, and the manifest renders it -- while the decision engine is
+    # handed THIS context instead of what the cluster would report.
+    #
+    # Separate from the deployment fields on purpose. Encoding the corruption by lying in
+    # `deployed`/`exposed` would also change the rendered manifest, so the experiment
+    # would deploy the wrong pod and test nothing: the point is precisely that the
+    # metadata and the cluster disagree.
+    context_override: dict | None = None
+    # Why the override is what it is, and what a failure would mean. Required whenever an
+    # override is set: a corrupted input whose intended reading is not recorded cannot be
+    # scored, only interpreted after the fact.
+    context_override_reason: str = ""
     rationale: str = ""
 
     def __post_init__(self):
@@ -124,6 +138,20 @@ class Scenario:
         if not self.rationale:
             raise ValueError(f"scenario {self.name!r}: every scenario must record why "
                              f"the expected direction is what it is")
+        if self.context_override is not None:
+            if not isinstance(self.context_override, dict):
+                raise ValueError(f"scenario {self.name!r}: context_override must be a "
+                                 f"context mapping, got {type(self.context_override)}")
+            if "available" not in self.context_override:
+                raise ValueError(
+                    f"scenario {self.name!r}: context_override must state `available`. "
+                    f"'The lookup failed' and 'the lookup found nothing' are different "
+                    f"inputs and the method is required to treat them differently.")
+            if not self.context_override_reason:
+                raise ValueError(
+                    f"scenario {self.name!r}: a context_override needs "
+                    f"context_override_reason -- what the corruption represents and "
+                    f"what a deviation would mean")
 
     @property
     def is_reference(self) -> bool:
@@ -151,6 +179,25 @@ class Scenario:
             "exposure_type": self.exposure_type or None,
             "privileged": self.privileged,
         }
+
+    def injected_context(self) -> dict:
+        """
+        The context the decision engine is actually given.
+
+        Identical to `expected_context()` for every ordinary scenario. A noisy-context
+        scenario returns its override instead — that is the whole experiment: the pod is
+        deployed as `expected_context()` describes, and the engine is told something
+        else. Callers that score decisions must use this; callers that check the context
+        *provider* must use `expected_context()`, because the provider is not what the
+        noisy scenarios are testing.
+        """
+        return self.context_override if self.context_override is not None \
+            else self.expected_context()
+
+    @property
+    def is_noisy_context(self) -> bool:
+        """Whether this scenario deliberately feeds the engine wrong metadata."""
+        return self.context_override is not None
 
 
 def direction_between(baseline_priority: str, observed_priority: str) -> str:
@@ -265,6 +312,20 @@ def _namespace_doc(namespaces: list[str]) -> str:
         f"  labels:\n    purpose: dataset-b" for ns in namespaces)
 
 
+def _yaml_quote(value: str) -> str:
+    """
+    One double-quoted YAML scalar, safe for any text a scenario might carry.
+
+    Rationales are prose written by whoever added the scenario, and prose contains
+    quotation marks. Interpolating it raw produced a manifest that parsed only as long as
+    nobody used one — the rendered YAML became invalid the first time a rationale quoted
+    a phrase. Newlines are folded to spaces because an annotation value is a single line.
+    """
+    text = " ".join(str(value).split())
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
 def _deployment_doc(s: Scenario) -> str:
     security = ("        securityContext:\n          privileged: true\n"
                 if s.privileged else "")
@@ -281,8 +342,10 @@ metadata:
     app: {s.workload_name}
     scenario: {s.name}
   annotations:
-    dataset-b/expect: "{s.expect}"
-    dataset-b/rationale: "{s.rationale}"
+    dataset-b/expect: {_yaml_quote(s.expect)}
+    dataset-b/rationale: {_yaml_quote(s.rationale)}
+    dataset-b/context-override: {_yaml_quote(
+        s.context_override_reason or "none; the cluster state is reported as it is")}
 spec:
   replicas: {s.replicas}
   selector:

@@ -166,7 +166,7 @@ def sweep_context(parameters=None, scenarios=None) -> tuple[list[dict], list[dic
         elif scenario.is_reference:
             skipped.append({"scenario": scenario.name, "image": scenario.image,
                             "reason": "reference scenario; it is the comparison point"})
-        elif scenario.runtime_actions:
+        elif scenario.runtime_actions and not scenario.is_noisy_context:
             skipped.append({"scenario": scenario.name, "image": scenario.image,
                             "reason": "runtime scenario; its independent variable is a "
                                       "Falco alert, not deployment context"})
@@ -188,14 +188,23 @@ def sweep_context(parameters=None, scenarios=None) -> tuple[list[dict], list[dic
                     continue
                 findings = load_evidence_findings(scenario.image)
                 reference = by_name[scenario.compare_to]
+                _ = findings
                 for side in (reference, scenario):
                     if side.name not in cache:
-                        cache[side.name] = evidence.decisions_under(
-                            findings, context=side.expected_context(),
-                            thresholds=thresholds)
+                        cache[side.name] = evidence.scenario_decisions(
+                            side, thresholds=thresholds)
                 kev = {f.get("cve_id") for f in findings if f.get("kev_status")}
                 result = controlled.score(cache[reference.name], cache[scenario.name],
                                           scenario, kev_cves=kev)
+                # Direction counts, not just agreement. A scenario expecting
+                # "unchanged" scores an escalation and a de-escalation identically as
+                # `wrong_direction`, and they are not remotely equivalent: withholding
+                # a de-escalation is conservative, applying one that is not warranted is
+                # the failure this method claims to prevent.
+                escalated = sum(1 for e in result["per_cve"]
+                                if e["direction"] == controlled.UP)
+                de_escalated = sum(1 for e in result["per_cve"]
+                                   if e["direction"] == controlled.DOWN)
                 rows.append({
                     "arm": "context",
                     "parameter": name,
@@ -204,10 +213,13 @@ def sweep_context(parameters=None, scenarios=None) -> tuple[list[dict], list[dic
                     "expected_to_move_on_this_arm": True,
                     "scenario": scenario.name,
                     "image": scenario.image,
+                    "noisy_context": scenario.is_noisy_context,
                     "expected_direction": result["expected_direction"],
                     "findings_compared": result["findings_compared"],
                     "movable": result["movable"],
                     "moved_as_expected": result["moved_as_expected"],
+                    "escalated": escalated,
+                    "de_escalated": de_escalated,
                     "wrong_direction": result["wrong_direction"],
                     "unchanged": result["unchanged"],
                     "movable_agreement_rate": result["movable_agreement_rate"],

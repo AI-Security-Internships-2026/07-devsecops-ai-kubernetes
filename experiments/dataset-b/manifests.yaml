@@ -16,6 +16,7 @@ metadata:
   annotations:
     dataset-b/expect: "unchanged"
     dataset-b/rationale: "The reference point for nginx:1.21. Every expectation on that image is expressed relative to this configuration, so it must itself be neutral: running (so the finding is live), unreachable from outside (so exposure cannot escalate) and unprivileged (so privilege cannot escalate)."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -45,6 +46,7 @@ metadata:
   annotations:
     dataset-b/expect: "unchanged"
     dataset-b/rationale: "httpd:2.4.49 needs its own reference because it shares almost no CVEs with nginx. Without it, the not-deployed scenario below would be scored against an unrelated package set and the handful of coincidental overlaps would be misread as a context effect."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -74,6 +76,7 @@ metadata:
   annotations:
     dataset-b/expect: "unchanged"
     dataset-b/rationale: "The reference for the language-ecosystem image, for the same same-image reason."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -104,6 +107,7 @@ metadata:
   annotations:
     dataset-b/expect: "escalate"
     dataset-b/rationale: "Reachability from outside the cluster is the single largest change in real exploitability for a network-facing service, and it is the case every commercial tool markets as reachability analysis. If context escalation does not fire here it does not work at all."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -148,6 +152,7 @@ metadata:
   annotations:
     dataset-b/expect: "escalate"
     dataset-b/rationale: "Included to confirm the escalation follows *exposure* rather than one specific Service type. A result that held for NodePort but not LoadBalancer would indicate the context provider is pattern-matching on type strings instead of deriving reachability."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -192,6 +197,7 @@ metadata:
   annotations:
     dataset-b/expect: "escalate"
     dataset-b/rationale: "Privilege escalates independently of network exposure: a compromise in a privileged pod reaches the node. Separating this from the exposed scenarios is what shows the two signals are independent rather than one standing in for the other."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -213,7 +219,7 @@ spec:
           limits: {cpu: 500m, memory: 512Mi}
 ---
 # scenario 'not-deployed': intentionally NOT deployed
-# An image absent from the cluster poses no current risk there, so findings should fall to Track -- EXCEPT those under confirmed active exploitation, which must stay actionable because the usual reason to scan an un-deployed image is that someone is about to deploy it. Both halves are tested in one scan: the exempt CVEs are the regression test for a defect that previously gave 0% KEV recall on this exact image. This scenario also pairs with the mode check in the runbook -- the same scan in pre-deployment mode must de-escalate nothing at all.
+# An image absent from the cluster poses no current risk there, so findings should fall to Track -- EXCEPT those under confirmed active exploitation, which must stay actionable because the usual reason to scan an un-deployed image is that someone is about to deploy it. Both halves are tested in one scan, and the exemption is expressed as a predicate on KEV membership rather than as a list of CVE ids: an earlier version named two ids that Trivy does not report for this image, and replacing them after seeing the results would be choosing the test to fit the outcome. This is the regression test for a defect that previously gave 0% KEV recall on this exact image. This scenario also pairs with the mode check in the runbook -- the same scan in pre-deployment mode must de-escalate nothing at all.
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -226,6 +232,7 @@ metadata:
   annotations:
     dataset-b/expect: "escalate"
     dataset-b/rationale: "The positive case for package-level attribution. Only findings affecting coreutils should escalate; every other finding on the same image must be untouched, which is the property issue #17 was opened about."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -255,6 +262,7 @@ metadata:
   annotations:
     dataset-b/expect: "unchanged"
     dataset-b/rationale: "The negative case, and the more important of the two. Unattributable evidence annotating rather than escalating is what separates this design from image-wide runtime scoring; a failure here reproduces the original defect where one alert escalated 20 of 22 findings."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -284,6 +292,7 @@ metadata:
   annotations:
     dataset-b/expect: "escalate"
     dataset-b/rationale: "Confirms contextual escalation behaves identically when the findings come from language-ecosystem packages (site-packages distributions) rather than OS packages, which reach the engine through a different enrichment and attribution path. It was originally written as an internal-only scenario, which made it configuration- identical to baseline-python -- the same scan scored against itself, testing nothing. Exposure is the independent variable that gives it something to measure."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
 spec:
   replicas: 1
   selector:
@@ -317,3 +326,155 @@ spec:
   ports:
   - port: 80
     targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsb-exposed-privileged
+  namespace: dataset-b
+  labels:
+    app: dsb-exposed-privileged
+    scenario: exposed-privileged
+  annotations:
+    dataset-b/expect: "escalate"
+    dataset-b/rationale: "The C4 cell of the context factorial, and the only one of the four that was missing. Exposure and privilege are tested separately above; this asks whether they behave the same way together. The interesting answer is not \"more escalation\" -- the escalation rule fires on either signal, so the set of findings that move should be the SAME set as in exposed-nodeport, not a larger one. A scenario that escalated more findings here than in either single-signal case would mean the two signals compound, which is the defect the escalation bound exists to prevent, and it would show up as a difference between this scenario and exposed-nodeport rather than as a wrong direction."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dsb-exposed-privileged
+  template:
+    metadata:
+      labels:
+        app: dsb-exposed-privileged
+        scenario: exposed-privileged
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21
+        securityContext:
+          privileged: true
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dsb-exposed-privileged
+  namespace: dataset-b
+  labels:
+    scenario: exposed-privileged
+spec:
+  type: NodePort
+  selector:
+    app: dsb-exposed-privileged
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsb-context-unavailable
+  namespace: dataset-b
+  labels:
+    app: dsb-context-unavailable
+    scenario: context-unavailable
+  annotations:
+    dataset-b/expect: "unchanged"
+    dataset-b/rationale: "The cheapest way for context to cause harm is to fail silently. Expected unchanged relative to the baseline, which is itself deployed and internal: a correct implementation produces identical decisions whether it looked and found a dull deployment or could not look at all, because neither is grounds for moving a finding."
+    dataset-b/context-override: "Represents an unreachable Kubernetes API -- RBAC refused, the API server is down, or the tool runs outside the cluster. A failed lookup is an ABSENCE of evidence and must change nothing. The failure this guards against is reading it as \"this image runs nowhere\", which would de-escalate every finding on a running workload the moment a credential expired."
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dsb-context-unavailable
+  template:
+    metadata:
+      labels:
+        app: dsb-context-unavailable
+        scenario: context-unavailable
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsb-context-stale-exposure
+  namespace: dataset-b
+  labels:
+    app: dsb-context-stale-exposure
+    scenario: context-stale-exposure
+  annotations:
+    dataset-b/expect: "unchanged"
+    dataset-b/rationale: "Pre-registered as unchanged because that is the honest prediction, not because it is the good outcome. It is the opposite: under-escalation of a genuinely exposed workload, and a limitation to report rather than a property to claim. What would be a defect is the reverse -- escalating anyway, which would mean the escalation is not actually driven by the exposure signal. Pairing this with exposed-nodeport is what distinguishes the two: same pod, different metadata, and the decisions must follow the metadata."
+    dataset-b/context-override: "Represents stale metadata: the Service was created after the context was cached, so the engine believes an internet-facing workload is internal. The method cannot detect this -- it has no second source for exposure -- so the expectation is that it follows the metadata it was given and does NOT escalate."
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dsb-context-stale-exposure
+  template:
+    metadata:
+      labels:
+        app: dsb-context-stale-exposure
+        scenario: context-stale-exposure
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dsb-context-stale-exposure
+  namespace: dataset-b
+  labels:
+    scenario: context-stale-exposure
+spec:
+  type: NodePort
+  selector:
+    app: dsb-context-stale-exposure
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsb-context-conflicting-absence
+  namespace: dataset-b
+  labels:
+    app: dsb-context-conflicting-absence
+    scenario: context-conflicting-absence
+  annotations:
+    dataset-b/expect: "unchanged"
+    dataset-b/rationale: "Recorded honestly as a REGRESSION TEST rather than a blind prediction. The expectation was written after finding that the implementation de-escalated this case to Track -- a finding on a live container filed as deferrable because a cluster lookup disagreed with the kernel. The rule was corrected and this scenario pins the corrected behaviour. It is pre-registered against the live run, which has not been executed, but it is not pre-registered against the discovery, and saying otherwise would overstate it."
+    dataset-b/context-override: "Represents a cluster lookup that misses a running workload -- a namespace outside the query, a label selector that no longer matches, or a cache behind a rollout. Unlike stale exposure, this one IS detectable: a Falco alert cannot be produced by a container that is not running, so runtime evidence contradicts the metadata directly. The safe answer is to hold the finding and record the disagreement."
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dsb-context-conflicting-absence
+  template:
+    metadata:
+      labels:
+        app: dsb-context-conflicting-absence
+        scenario: context-conflicting-absence
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 512Mi}
