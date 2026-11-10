@@ -1,0 +1,3555 @@
+{
+  "generated_from": "src/triage/ssvc.py and src/baselines/, by execution",
+  "ladder": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "falco_critical_tier": [
+    "ALERT",
+    "CRITICAL",
+    "EMERGENCY",
+    "ERROR"
+  ],
+  "defaults": {
+    "epss_act": 0.1,
+    "epss_attend": 0.01,
+    "cvss_high": 7.0,
+    "epss_context_escalate": 0.05,
+    "epss_context_deescalate": 0.2,
+    "max_escalation_levels": 1
+  },
+  "threshold_count": 6,
+  "published_thresholds": [
+    "cvss_high",
+    "epss_act"
+  ],
+  "internal_thresholds": [
+    "epss_attend",
+    "epss_context_deescalate",
+    "epss_context_escalate",
+    "max_escalation_levels"
+  ],
+  "refinement_order": [
+    "exploit",
+    "context",
+    "runtime",
+    "aggregate bound"
+  ],
+  "tables": {
+    "base": [
+      {
+        "epss": 0.0,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.0,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "LOW",
+        "decision": "Track"
+      },
+      {
+        "epss": 0.009,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.01,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.049,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.05,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "MEDIUM",
+        "decision": "Track*"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "HIGH",
+        "decision": "Attend"
+      },
+      {
+        "epss": 0.0999,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.1,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.199,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.2,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 0.0,
+        "severity": "LOW",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 6.9,
+        "severity": "MEDIUM",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 7.0,
+        "severity": "HIGH",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": false,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      },
+      {
+        "epss": 0.99,
+        "cvss": 9.8,
+        "severity": "CRITICAL",
+        "in_kev": true,
+        "priority": "CRITICAL",
+        "decision": "Act"
+      }
+    ],
+    "exploit": [
+      {
+        "priority_in": "LOW",
+        "public_exploit": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": ""
+      },
+      {
+        "priority_in": "LOW",
+        "public_exploit": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "public exploit code exists"
+      },
+      {
+        "priority_in": "MEDIUM",
+        "public_exploit": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": ""
+      },
+      {
+        "priority_in": "MEDIUM",
+        "public_exploit": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "escalated MEDIUM->HIGH: public exploit code exists (Automatable)"
+      },
+      {
+        "priority_in": "HIGH",
+        "public_exploit": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": ""
+      },
+      {
+        "priority_in": "HIGH",
+        "public_exploit": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: public exploit code exists (Automatable)"
+      },
+      {
+        "priority_in": "CRITICAL",
+        "public_exploit": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": ""
+      },
+      {
+        "priority_in": "CRITICAL",
+        "public_exploit": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "public exploit code exists"
+      }
+    ],
+    "context": [
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated MEDIUM->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated MEDIUM->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated MEDIUM->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated MEDIUM->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated MEDIUM->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated HIGH->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated HIGH->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated HIGH->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated HIGH->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated HIGH->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated CRITICAL->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated CRITICAL->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated CRITICAL->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated CRITICAL->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "LOW",
+        "moved": true,
+        "note": "de-escalated CRITICAL->LOW: image not deployed in cluster"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "conflicting signals: cluster context reports this image as not deployed, but runtime evidence shows a container of it running \u2014 not de-escalated"
+      },
+      {
+        "context": "not-deployed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: image is not running by definition, so deployment state carries no evidence \u2014 not de-escalated"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.000)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.000)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.000)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.0,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.000)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.049)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.049)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.049)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.049,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.049)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.050)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.050)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.050)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.050)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.199)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.199)"
+      },
+      {
+        "context": "internal",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.199)"
+      },
+      {
+        "context": "internal",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "HIGH",
+        "moved": true,
+        "note": "de-escalated CRITICAL->HIGH: internal-only, not in CISA KEV (EPSS 0.199)"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.050"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.199"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "exposed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": false,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.05,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.050"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.199,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.199"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": false,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      },
+      {
+        "context": "privileged",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "in_kev": true,
+        "epss": 0.2,
+        "runtime_observed": true,
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: privileged pod + EPSS 0.200"
+      }
+    ],
+    "runtime": [
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Warning, 1 alert(s), low-severity); decision unchanged"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Warning, 1 alert(s), low-severity); decision unchanged"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Warning, 1 alert(s), low-severity); decision unchanged"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Warning, 1 alert(s), low-severity); decision unchanged"
+      },
+      {
+        "runtime": "below-tier-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "priority_out": "CRITICAL",
+        "moved": true,
+        "note": "escalated HIGH->CRITICAL: Falco Critical alert \"r\" on process mount -> package openssl, which this CVE affects"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-attributed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "cluster",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "pre_deployment",
+        "priority_in": "LOW",
+        "priority_out": "LOW",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "cluster",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "pre_deployment",
+        "priority_in": "MEDIUM",
+        "priority_out": "MEDIUM",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "cluster",
+        "priority_in": "HIGH",
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "runtime activity on this image (\"r\") not attributable to this finding's package(s) \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "pre_deployment",
+        "priority_in": "HIGH",
+        "priority_out": "HIGH",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "cluster",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "runtime activity observed on this image (Falco Critical, 1 alert(s), critical-tier); decision unchanged"
+      },
+      {
+        "runtime": "critical-unattributed",
+        "mode": "pre_deployment",
+        "priority_in": "CRITICAL",
+        "priority_out": "CRITICAL",
+        "moved": false,
+        "note": "pre-deployment scan: 1 runtime alert(s) supplied but this image is not running \u2014 recorded, no change"
+      }
+    ],
+    "bound": [
+      {
+        "base": "LOW",
+        "after_refinements": "LOW",
+        "final": "LOW",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "LOW",
+        "after_refinements": "MEDIUM",
+        "final": "MEDIUM",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "LOW",
+        "after_refinements": "HIGH",
+        "final": "MEDIUM",
+        "capped": true,
+        "note": "capped HIGH->MEDIUM: refinements may raise a finding at most 1 level above its LOW base classification"
+      },
+      {
+        "base": "LOW",
+        "after_refinements": "CRITICAL",
+        "final": "MEDIUM",
+        "capped": true,
+        "note": "capped CRITICAL->MEDIUM: refinements may raise a finding at most 1 level above its LOW base classification"
+      },
+      {
+        "base": "MEDIUM",
+        "after_refinements": "LOW",
+        "final": "LOW",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "MEDIUM",
+        "after_refinements": "MEDIUM",
+        "final": "MEDIUM",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "MEDIUM",
+        "after_refinements": "HIGH",
+        "final": "HIGH",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "MEDIUM",
+        "after_refinements": "CRITICAL",
+        "final": "HIGH",
+        "capped": true,
+        "note": "capped CRITICAL->HIGH: refinements may raise a finding at most 1 level above its MEDIUM base classification"
+      },
+      {
+        "base": "HIGH",
+        "after_refinements": "LOW",
+        "final": "LOW",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "HIGH",
+        "after_refinements": "MEDIUM",
+        "final": "MEDIUM",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "HIGH",
+        "after_refinements": "HIGH",
+        "final": "HIGH",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "HIGH",
+        "after_refinements": "CRITICAL",
+        "final": "CRITICAL",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "CRITICAL",
+        "after_refinements": "LOW",
+        "final": "LOW",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "CRITICAL",
+        "after_refinements": "MEDIUM",
+        "final": "MEDIUM",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "CRITICAL",
+        "after_refinements": "HIGH",
+        "final": "HIGH",
+        "capped": false,
+        "note": ""
+      },
+      {
+        "base": "CRITICAL",
+        "after_refinements": "CRITICAL",
+        "final": "CRITICAL",
+        "capped": false,
+        "note": ""
+      }
+    ],
+    "baselines": [
+      {
+        "method": "cvss_only",
+        "description": "CVSS base score >= threshold (default 7.0, the v3.1 'High' boundary)",
+        "signals": "cvss_severity",
+        "grid_points": 160,
+        "flagged_on_grid": 80,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      },
+      {
+        "method": "epss_only",
+        "description": "EPSS >= threshold (default 0.10, the commonly cited operating point)",
+        "signals": "epss",
+        "grid_points": 160,
+        "flagged_on_grid": 64,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      },
+      {
+        "method": "kev_epss",
+        "description": "Actionable if in CISA KEV, else EPSS >= threshold",
+        "signals": "kev, epss",
+        "grid_points": 160,
+        "flagged_on_grid": 112,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      },
+      {
+        "method": "official_ssvc",
+        "description": "Official SSVC Deployer decision table (CERTCC v1.0.0, 72 rows); Human Impact assumed, Automatable approximated by public exploit",
+        "signals": "kev, public_exploit, k8s_deployed, k8s_exposure",
+        "grid_points": 160,
+        "flagged_on_grid": 40,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      },
+      {
+        "method": "chaining",
+        "description": "Deterministic KEV/EPSS/CVSS fusion, no deployment context",
+        "signals": "kev, epss, cvss_severity, public_exploit",
+        "grid_points": 160,
+        "flagged_on_grid": 132,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      },
+      {
+        "method": "kcavp",
+        "description": "Proposed method: base classification + exploit, deployment context and runtime refinements, bounded at one level",
+        "signals": "cvss_severity, epss, kev, public_exploit, k8s_deployed, k8s_exposure, k8s_privilege, runtime_evidence",
+        "grid_points": 160,
+        "flagged_on_grid": 136,
+        "tie_break": "CVE identifier, ascending (stable, not meaningful)"
+      }
+    ],
+    "thresholds": [
+      {
+        "threshold": "cvss_high",
+        "value": 7.0,
+        "basis": "published",
+        "source": "CVSS v3.1 specification, qualitative severity rating scale (FIRST)",
+        "note": "7.0-8.9 is defined as 'High' by the specification itself, so this is a standards definition rather than a tuned parameter. Also the threshold our CVSS-only baseline uses."
+      },
+      {
+        "threshold": "epss_act",
+        "value": 0.1,
+        "basis": "published",
+        "source": "Jacobs et al., EPSS v3 (arXiv:2302.14172); FIRST EPSS guidance",
+        "note": "EPSS >= 0.1 is the widely used operating point; reported as covering the majority of exploited vulnerabilities while flagging a small fraction of the population. Also the threshold our EPSS-only baseline uses, so the comparison shares one operating point by construction."
+      },
+      {
+        "threshold": "epss_attend",
+        "value": 0.01,
+        "basis": "internal",
+        "source": "this work",
+        "note": "Chosen to separate 'some measurable exploit probability' from negligible. No published basis; justified by the 6D sweep."
+      },
+      {
+        "threshold": "epss_context_deescalate",
+        "value": 0.2,
+        "basis": "internal",
+        "source": "this work",
+        "note": "Bounds the noise-reduction rule to borderline criticals. No published basis; justified by the 6D sweep."
+      },
+      {
+        "threshold": "epss_context_escalate",
+        "value": 0.05,
+        "basis": "internal",
+        "source": "this work",
+        "note": "Requires a finding to be genuinely exploitable before exposure or privilege may raise it, so context re-ranks rather than manufactures urgency. No published basis; justified by the 6D sweep."
+      },
+      {
+        "threshold": "max_escalation_levels",
+        "value": 1,
+        "basis": "internal",
+        "source": "this work",
+        "note": "Introduced after two defects allowed refinements to compound. That is an engineering motivation, not evidence; experiment 6B compares 0/1/2/unbounded to justify the value on results."
+      }
+    ]
+  }
+}
