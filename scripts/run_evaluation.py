@@ -782,6 +782,9 @@ def main():
     ap.add_argument("--no-ci", action="store_true", help="skip bootstrap CIs (faster)")
     ap.add_argument("--no-raw", action="store_true",
                     help="skip raw_results.csv (it is large)")
+    ap.add_argument("--determinism-records", type=int, default=0,
+                    help="records to check for determinism; 0 (default) means all of "
+                         "them, which is what the manuscript's claim requires")
     ap.add_argument("--run-id", default=None)
     args = ap.parse_args()
 
@@ -818,9 +821,43 @@ def main():
     print(f"[+] {len(records):,} eligible records loaded")
 
     if args.experiment == "determinism-check":
-        result = verify_determinism(records[:20000], args.label)
+        # Over the WHOLE corpus by default. This was `records[:20000]` while the
+        # manuscript claimed determinism "across all 933,252 records" -- a claim the
+        # check did not support, and precisely the kind of gap the evidence manifest
+        # exists to surface. The sample size is now a flag, the count actually checked
+        # is printed and written to the artifact, and the paper quotes that number.
+        subset = records if args.determinism_records <= 0 \
+            else records[:args.determinism_records]
+        print(f"[*] checking {len(subset):,} of {len(records):,} records")
+        result = verify_determinism(subset, args.label)
+        result["records_checked"] = len(subset)
+        result["records_available"] = len(records)
         print(f"\n{'DETERMINISTIC' if result['deterministic'] else 'NON-DETERMINISTIC'}"
-              f" over {result['methods_checked']} methods")
+              f" over {result['methods_checked']} methods "
+              f"and {len(subset):,} records")
+
+        out_dir = (Path("experiments/publication") /
+                   (args.run_id or
+                    datetime.now().strftime("%Y%m%d-%H%M%S") + "-determinism"))
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "determinism.json").write_text(
+            json.dumps(result, indent=2), encoding="utf-8")
+        (out_dir / "config.json").write_text(json.dumps({
+            "experiment": "determinism-check",
+            "issue": "#22",
+            "snapshots": [str(s) for s in args.snapshots],
+            "records_checked": len(subset),
+            "records_available": len(records),
+            "determinism_records_flag": args.determinism_records,
+            "compared": "cve_id, decision, score to 9dp, and rank, per method, "
+                        "as a streaming BLAKE2b digest",
+            "label_field": "unused: determinism is a property of the decision path, "
+                           "which never sees the outcome label",
+        }, indent=2), encoding="utf-8")
+        (out_dir / "environment.json").write_text(
+            json.dumps(capture_environment(manifest), indent=2), encoding="utf-8")
+        print(f"\n[+] {out_dir}")
+
         if result["mismatches"]:
             for m in result["mismatches"]:
                 print(f"  {m['method']}: {m['differing_rows']} differing rows")

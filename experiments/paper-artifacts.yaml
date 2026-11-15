@@ -79,11 +79,11 @@ items:
     produced_by: python scripts/build_dataset.py --historical
     config: datasets/historical/manifest.json
     source: datasets/historical/manifest.json
-    status: generated
+    status: committed
     note: >-
-      The numbers are in the manifest under `totals.kev_entrants_not_in_population` and
-      are reported in the paper as prose. Requested as a table (D2); the data needs no
-      recomputation, only typesetting.
+      Typeset as Table D2 in the manuscript. The numbers come from
+      `totals.kev_entrants_not_in_population` and `totals.positives`; nothing was
+      recomputed.
 
   # ----------------------------------------------------------------- baselines
   - id: baseline-definitions
@@ -421,6 +421,20 @@ items:
       "eleven Warning rules, seven Notice, one Info and three Critical" is quoted in the
       manuscript with no committed artifact behind it. It should be regenerated from the
       ruleset shipped on the evaluation host and committed, or cited to a Falco release.
+
+  - id: determinism
+    alias: X4
+    kind: numbers
+    title: Determinism of the decision path across the whole corpus
+    produced_by: python scripts/run_evaluation.py --experiment determinism-check
+    config: experiments/publication/paper-determinism/config.json
+    source: experiments/publication/paper-determinism/determinism.json
+    status: generated
+    note: >-
+      The check ran over the first 20,000 records while the manuscript claimed
+      determinism "across all 933,252". The sample size is now a flag defaulting to the
+      whole corpus, the count actually checked is written into the artifact, and the
+      manuscript quotes that number rather than the corpus size.
 
   - id: test-coverage
     alias: X3

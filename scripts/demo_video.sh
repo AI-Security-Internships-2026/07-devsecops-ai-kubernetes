@@ -205,7 +205,7 @@ hold "$PAUSE_LONG"
 # ---------------------------------------------------------------------- close
 
 banner "STEP 6  Everything here is reproducible" \
-       "471 automated tests, no network and no cluster needed."
+       "579 automated tests, no network and no cluster needed."
 
 python -m pytest tests/ -q 2>&1 | tail -3
 echo

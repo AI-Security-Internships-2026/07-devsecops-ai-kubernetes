@@ -1,0 +1,14 @@
+{
+  "experiment": "determinism-check",
+  "issue": "#22",
+  "snapshots": [
+    "2025-09-01",
+    "2026-01-01",
+    "2026-06-01"
+  ],
+  "records_checked": 933252,
+  "records_available": 933252,
+  "determinism_records_flag": 0,
+  "compared": "cve_id, decision, score to 9dp, and rank, per method, as a streaming BLAKE2b digest",
+  "label_field": "unused: determinism is a property of the decision path, which never sees the outcome label"
+}

@@ -6,13 +6,13 @@
 > so a citation to an artifact that is not there cannot sit here reading
 > plausibly.
 
-Built 2026-11-10 10:33 UTC · repository at `71a4e8e` on branch `abdul-hadi-week-14`
+Built 2026-11-15 11:06 UTC · repository at `ba3cd7c` on branch `abdul-hadi-week-14`
 
 Manuscript: `Final-Documents/05-paper-draft-v2.tex` — maintained on Overleaf, outside this repository
 
 | Status | Count | Meaning |
 |---|---:|---|
-| `committed` | 18 | committed |
+| `committed` | 19 | committed |
 | `generated` | 13 | generated, not yet in the paper |
 | `missing` | 3 | MISSING |
 | `external` | 2 | measured outside this repository |
@@ -27,12 +27,13 @@ reading list.
 | Item | Also known as | Kind | Produced by | Source | Last commit | Run at |
 |---|---|---|---|---|---|---|
 | `tab:signals` | M1 | table | `hand-written from src/triage/ssvc.py` | `src/triage/ssvc.py` | 5e5bb75 | — |
-| `tab:thresholds` | M2 | table | `python run.py thresholds` | `src/triage/thresholds.py` | ece3f9b | — |
+| `tab:thresholds` | M2 | table | `python run.py thresholds` | `src/triage/thresholds.py` | ba3cd7c | — |
 | `tab:dataset` | D1 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
+| `recall-ceiling` | D2 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
 | `decision-specification` | M3 | inputs | `python scripts/export_spec.py --write` | `experiments/decision-table.json` | 2b54239 | — |
-| `tab:main` | R1 | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/summary_metrics.csv` | 1697161 | c9e5cf6+dirty |
+| `tab:main` | R1 | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/summary_metrics.csv` | ba3cd7c | c9e5cf6+dirty |
 | `fig:tradeoff` | R2 | figure | `python scripts/make_figures.py` | `experiments/figures/fig-tradeoff.pdf` | c9e5cf6 | — |
-| `paired-significance` | R1b | numbers | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests.csv` | 1697161 | — |
+| `paired-significance` | R1b | numbers | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests.csv` | ba3cd7c | — |
 | `tab:ladder` | R4 | table | `python scripts/run_evaluation.py --experiment noise-ladder` | `experiments/publication/paper-ladder-90d/tables/noise_ladder.csv` | e96981a | 1697161+dirty |
 | `fig:ladder` | R4-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-ladder.pdf` | c9e5cf6 | — |
 | `component-ablation-historical` | A1 | table | `python scripts/run_evaluation.py --experiment component-ablation` | `experiments/publication/paper-ablation-90d/tables/component_ablation.csv` | b2a1940 | e96981a+dirty |
@@ -49,6 +50,7 @@ Notes:
 
 - **`tab:signals`** — Maintained by hand against the implementation. The consistency check is `python scripts/export_spec.py --check`, which fails if the rules in the engine stop matching the specification this table states.
 - **`tab:thresholds`** — Generated from PROVENANCE in the module, so a threshold cannot appear in the paper without its basis stated. Two of six are published; four are ours.
+- **`recall-ceiling`** — Typeset as Table D2 in the manuscript. The numbers come from `totals.kev_entrants_not_in_population` and `totals.positives`; nothing was recomputed.
 - **`decision-specification`** — The reproducible specification artifact issue #19 asks for. `python scripts/export_spec.py --check` fails if the engine no longer produces these tables, and a unit test runs that check, so drift between the manuscript's rules and the implementation fails in CI rather than in review.
 - **`component-ablation-historical`** — Measures the base and exploit components only. Dataset A has no cluster and no runtime, so the context, runtime and bound rows cannot differ there -- they are not null results and must not be read as any.
 - **`tab:sweep`** — This sweeps the EPSS-ONLY BASELINE's threshold. The manuscript presents it under the heading "Threshold sensitivity (RQ4)", which reads as K-CAVP's. It is a fairness result about the baseline's operating point and has to be labelled as one.
@@ -61,28 +63,28 @@ Notes:
 
 | Item | Also known as | Kind | Produced by | Source | Last commit | Run at |
 |---|---|---|---|---|---|---|
-| `recall-ceiling` | D2 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
 | `baseline-definitions` | B1 | table | `python scripts/export_spec.py --format md` | `experiments/decision-table.json` | 2b54239 | — |
-| `ssvc-sensitivity` | B2 | table | `python scripts/run_evaluation.py --experiment ssvc-sensitivity` | `experiments/publication/paper-ssvc-sensitivity/tables/ssvc_sensitivity.csv` | - | 71a4e8e+dirty |
+| `ssvc-sensitivity` | B2 | table | `python scripts/run_evaluation.py --experiment ssvc-sensitivity` | `experiments/publication/paper-ssvc-sensitivity/tables/ssvc_sensitivity.csv` | ba3cd7c | 71a4e8e+dirty |
 | `signal-coverage` | B1-fig | figure | `python scripts/make_figures.py --signal-coverage` | `experiments/publication/paper-main-90d/tables/signal_coverage.csv` | 1697161 | — |
-| `prespecified-comparisons` | R1c | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests_prespecified.csv` | - | — |
-| `per-snapshot` | R3 | table | `python scripts/run_evaluation.py --experiment historical-per-snapshot` | `experiments/publication/paper-per-snapshot-90d/tables/per_snapshot.csv` | - | c9e5cf6+dirty |
-| `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | - | — |
-| `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | - | 71a4e8e+dirty |
-| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | - | 71a4e8e+dirty |
-| `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | - | — |
-| `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | - | — |
-| `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | - | — |
-| `test-coverage` | X3 | numbers | `python -m pytest --cov=src.triage.ssvc --cov=src.triage.thresholds --cov-report=json:experiments/coverage-decision-engine.json` | `experiments/coverage-decision-engine.json` | - | — |
+| `prespecified-comparisons` | R1c | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests_prespecified.csv` | ba3cd7c | — |
+| `per-snapshot` | R3 | table | `python scripts/run_evaluation.py --experiment historical-per-snapshot` | `experiments/publication/paper-per-snapshot-90d/tables/per_snapshot.csv` | ba3cd7c | c9e5cf6+dirty |
+| `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | ba3cd7c | — |
+| `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | ba3cd7c | 71a4e8e+dirty |
+| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | ba3cd7c | 71a4e8e+dirty |
+| `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | ba3cd7c | — |
+| `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | ba3cd7c | — |
+| `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | ba3cd7c | — |
+| `determinism` | X4 | numbers | `python scripts/run_evaluation.py --experiment determinism-check` | `experiments/publication/paper-determinism/determinism.json` | - | ba3cd7c+dirty |
+| `test-coverage` | X3 | numbers | `python -m pytest --cov=src.triage.ssvc --cov=src.triage.thresholds --cov-report=json:experiments/coverage-decision-engine.json` | `experiments/coverage-decision-engine.json` | ba3cd7c | — |
 
 Notes:
 
-- **`recall-ceiling`** — The numbers are in the manifest under `totals.kev_entrants_not_in_population` and are reported in the paper as prose. Requested as a table (D2); the data needs no recomputation, only typesetting.
 - **`baseline-definitions`** — Derived by executing each baseline over a boundary grid, not written from the code. Appendix A of the manuscript reproduces it.
 - **`ssvc-sensitivity`** — 3 of 12 settings produce actionable findings, so the 0% actionable rate reported for official SSVC is a consequence of the inputs we assumed and is not a measurement of the framework. The computed interpretation is in interpretation.json beside the table.
 - **`signal-coverage`** — The matrix is written by every run from each class's declared `uses_signals`, so it cannot drift from the implementations. Requested as Figure B1.
 - **`prespecified-comparisons`** — The comparisons issue #23 prespecifies. The manuscript currently reports paired tests against EPSS-only only, which cannot answer how K-CAVP compares with the three methods named.
 - **`runtime-attribution-accuracy`** — Provisional. Every label is asserted from packaging conventions and marked unverified until its recorded `verify` command has been run against the image.
+- **`determinism`** — The check ran over the first 20,000 records while the manuscript claimed determinism "across all 933,252". The sample size is now a flag defaulting to the whole corpus, the count actually checked is written into the artifact, and the manuscript quotes that number rather than the corpus size.
 - **`test-coverage`** — 98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report behind it; the figure turned out to be about right, which is not the same as being checkable. It is now both.
 
 ## Missing — requested, and not yet produced

@@ -168,6 +168,59 @@ class TestDeterminism:
         assert result["mismatches"] == []
         assert result["methods_checked"] == len(build_baselines())
 
+    def test_it_detects_a_method_that_is_not_deterministic(self):
+        """
+        A check that cannot fail is decoration.
+
+        The rewrite that let this run over the whole corpus compares digests rather than
+        decision lists, so it is worth confirming the comparison still catches a real
+        difference rather than always agreeing.
+        """
+        import random
+
+        from src.baselines import ACTIONABLE, NOT_ACTIONABLE
+        from src.baselines.base import Baseline, Decision
+
+        class Flaky(Baseline):
+            name = "flaky"
+            description = "returns a different answer each run, on purpose"
+            uses_signals = ("epss",)
+
+            def decide(self, record):
+                return Decision(
+                    cve_id=record["cve_id"], method=self.name,
+                    score=random.random(),
+                    decision=random.choice([ACTIONABLE, NOT_ACTIONABLE]),
+                    explanation="deliberately unstable")
+
+        result = verify_determinism(records(), "later_kev_90d",
+                                    methods={"flaky": Flaky()})
+        assert result["deterministic"] is False
+        assert result["mismatches"][0]["method"] == "flaky"
+        assert result["mismatches"][0]["differing_rows"] > 0
+        # The digests have to differ too, not only the row count, or the mismatch was
+        # found by the weaker of the two comparisons.
+        assert (result["mismatches"][0]["first_digest"]
+                != result["mismatches"][0]["second_digest"])
+
+    def test_a_fresh_instance_is_used_for_the_second_run(self):
+        """
+        A method that memoised its first answer would pass a check that re-ran the same
+        object, so the second run constructs a new instance.
+        """
+        built = []
+        baselines = build_baselines()
+        name = "epss_only"
+
+        class Counting(type(baselines[name])):
+            def run(self, records):
+                built.append(1)
+                return super().run(records)
+
+        verify_determinism(records(), "later_kev_90d", methods={name: Counting()})
+        # One run on the supplied instance; the second comes from build_baselines().
+        assert built == [1]
+
 
 class TestOutputs:
     def test_raw_rows_are_long_form(self):

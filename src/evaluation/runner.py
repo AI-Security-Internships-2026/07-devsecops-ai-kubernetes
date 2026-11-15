@@ -22,6 +22,7 @@ assume the pairing is stable.
 """
 
 import csv
+import hashlib
 import json
 import platform
 import subprocess
@@ -342,6 +343,30 @@ def write_run(run: EvaluationRun, summary: dict, cis: dict | None = None,
     return base
 
 
+def _decision_fingerprint(method, records: list[dict]) -> tuple[str, list[int]]:
+    """
+    One method's decisions as a streaming digest plus a per-row hash list.
+
+    Returns (digest, row_hashes). The digest is a BLAKE2b over the serialized rows and is
+    the authoritative equality check: it is collision-safe and costs constant memory. The
+    row hashes exist only to *count* differing rows once the digests already disagree,
+    and use the interpreter's own `hash`, which is stable within a process and so is
+    valid for comparing two runs made inside one.
+
+    The decision list is released before returning. Holding six methods' decisions for
+    two runs at once is what made this check unrunnable on the full corpus: 933{,}252
+    records times six methods times two runs is upwards of eleven million objects, and
+    the machine swapped rather than finished.
+    """
+    digest = hashlib.blake2b(digest_size=16)
+    row_hashes = []
+    for d in method.run(records):
+        row = f"{d.cve_id}\x1f{d.decision}\x1f{round(d.score, 9)!r}\x1f{d.rank}\x1e"
+        digest.update(row.encode("utf-8"))
+        row_hashes.append(hash(row))
+    return digest.hexdigest(), row_hashes
+
+
 def verify_determinism(records: list[dict], label_field: str, methods=None) -> dict:
     """
     Run the same comparison twice and confirm identical decisions.
@@ -349,20 +374,31 @@ def verify_determinism(records: list[dict], label_field: str, methods=None) -> d
     Required by #22, but it also protects the significance tests: McNemar pairs items
     between methods, and if either run's decisions drifted the pairing would be
     meaningless.
+
+    Methods are checked one at a time and each run's decisions are released as soon as
+    its fingerprint is taken, so peak memory is one method's decisions rather than
+    twelve. That is what lets the check cover the whole corpus; it previously ran over a
+    20,000-record slice while the manuscript claimed all 933,252.
+
+    `label_field` is accepted for interface symmetry with the rest of the runner and is
+    deliberately unused: determinism is a property of the decision path, which never sees
+    the outcome label. Comparing labelled runs would not make the check stronger, and
+    would suggest the label reaches the decision.
     """
     methods = methods if methods is not None else build_baselines()
-    first = EvaluationRun("determinism", records, label_field, methods)
-    first.run()
-    second = EvaluationRun("determinism", records, label_field, build_baselines())
-    second.run()
-
     mismatches = []
-    for name in first.results:
-        a = [(d.cve_id, d.decision, round(d.score, 9), d.rank) for d in first.results[name]]
-        b = [(d.cve_id, d.decision, round(d.score, 9), d.rank) for d in second.results[name]]
-        if a != b:
-            differing = sum(1 for x, y in zip(a, b) if x != y)
-            mismatches.append({"method": name, "differing_rows": differing})
+    for name, method in methods.items():
+        first_digest, first_rows = _decision_fingerprint(method, records)
+        # A freshly constructed instance, not the same object run twice: an instance that
+        # memoised its first answer would otherwise pass this check by construction.
+        fresh = build_baselines().get(name, method)
+        second_digest, second_rows = _decision_fingerprint(fresh, records)
+        if first_digest != second_digest:
+            differing = sum(1 for a, b in zip(first_rows, second_rows) if a != b)
+            differing += abs(len(first_rows) - len(second_rows))
+            mismatches.append({"method": name, "differing_rows": differing,
+                               "first_digest": first_digest,
+                               "second_digest": second_digest})
 
-    return {"deterministic": not mismatches, "methods_checked": len(first.results),
+    return {"deterministic": not mismatches, "methods_checked": len(methods),
             "mismatches": mismatches}
