@@ -99,6 +99,57 @@ class TestDecisionFileRecordsTheOverride:
         assert "context_override" not in json.loads(path.read_text(encoding="utf-8"))
 
 
+class TestProvenanceIsCompleteEnoughToReScore:
+    """
+    A decision file must carry the context and alerts the engine used.
+
+    That is what lets the escalation-bound sweep regenerate from committed files rather
+    than from an unrecorded ad-hoc run, and what lets that offline re-score be checked
+    against the live decisions it is supposed to reproduce.
+    """
+
+    def test_discovered_context_is_recorded(self):
+        ctx = {"available": True, "deployed": True, "exposed": True}
+        out = pipeline._decision_provenance(lambda _c: ctx, None, True, None)
+        assert out["context_source"] == "discovered"
+        assert out["context"] == ctx
+
+    def test_an_override_is_recorded_as_one(self):
+        override = {"available": False}
+        provider = pipeline._build_context_provider(True, "x", override=override)
+        out = pipeline._decision_provenance(provider, None, True, override)
+        assert out["context_source"] == "override (experiment harness)"
+        assert out["context"] == out["context_override"] == override
+
+    def test_no_k8s_records_no_context(self):
+        out = pipeline._decision_provenance(None, None, False, None)
+        assert out["context_source"] == "none" and out["context"] is None
+
+    def test_runtime_alerts_are_recorded_with_only_the_needed_fields(self):
+        def provider(_cve):
+            return {}
+        provider.summary = {"available": True, "count": 1, "max_priority": "Error"}
+        provider.alerts = [{"rule": "Write below binary dir", "priority": "Error",
+                            "process": "curl", "exepath": "/usr/bin/curl",
+                            "file": "/usr/bin/kcavp-curl", "cmdline": "curl -s -o x",
+                            "image": "nginx:1.21", "namespace": "dataset-b",
+                            "tags": ["T1543"], "output": "full text with user ids",
+                            "container": "abc123"}]
+        out = pipeline._decision_provenance(None, provider, True, None)
+        recorded = out["runtime_alerts"][0]
+        assert set(recorded) == set(pipeline._RECORDED_ALERT_FIELDS)
+        # Container ids and the full output string are deliberately left out.
+        assert "output" not in recorded and "container" not in recorded
+        assert out["runtime"]["max_priority"] == "Error"
+
+    def test_an_empty_runtime_signal_is_recorded_as_empty(self):
+        def provider(_cve):
+            return {}
+        provider.summary, provider.alerts = {"available": True, "count": 0}, []
+        out = pipeline._decision_provenance(None, provider, True, None)
+        assert out["runtime_alerts"] == []
+
+
 class TestTheCliRefusesABadOverride:
 
     def run_cli(self, monkeypatch, value):

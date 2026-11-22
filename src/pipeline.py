@@ -125,6 +125,7 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
     if not alerts:
         def provider(_cve: dict) -> dict:
             return runtime
+        provider.alerts, provider.summary = [], runtime
         return provider
 
     from src.runtime.attribution import candidate_packages, match_packages
@@ -148,7 +149,43 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
         ]
         return {**runtime, "alerts": attributed}
 
+    provider.alerts, provider.summary = alerts, runtime
     return provider
+
+
+# The alert fields attribution actually reads, plus what is needed to filter and score.
+# Recorded in the decision file so a run can be re-scored offline without the cluster;
+# anything else in a Falco alert (container IDs, user ids, full output text) is left out.
+_RECORDED_ALERT_FIELDS = ("rule", "priority", "process", "exepath", "file", "cmdline",
+                          "image", "namespace", "tags")
+
+
+def _decision_provenance(context_provider, runtime_provider, use_k8s_context: bool,
+                         context_override: dict | None) -> dict:
+    """
+    The conditions a decision file was produced under, recorded inside it.
+
+    Two reasons. A result from overridden context must never pass for one that observed
+    the cluster, so the override and its source are stated. And a decision file that
+    carries the context and the image-matched alerts the engine used can be re-scored
+    offline -- which is how the escalation-bound sweep regenerates from committed files,
+    and how that re-score is checked against the live decisions it must reproduce.
+    """
+    out = {}
+    if context_override is not None:
+        out["context_source"] = "override (experiment harness)"
+        out["context_override"] = context_override
+    else:
+        out["context_source"] = "discovered" if use_k8s_context else "none"
+    # Both providers ignore their argument for the context (it is per image), so one
+    # call with an empty record returns exactly what every finding received.
+    out["context"] = context_provider({}) if context_provider else None
+    if runtime_provider is not None:
+        out["runtime"] = getattr(runtime_provider, "summary", None)
+        out["runtime_alerts"] = [
+            {k: a.get(k) for k in _RECORDED_ALERT_FIELDS}
+            for a in getattr(runtime_provider, "alerts", []) or []]
+    return out
 
 
 def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool = True,
@@ -191,12 +228,8 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
     # by every image during scan-cluster, leaving only the last one; triage_run.json
     # is still refreshed as a "latest run" convenience copy.
     safe_image = image.replace("/", "_").replace(":", "_").replace("@", "_")
-    # A decision file produced from overridden context says so in the file itself, so it
-    # can never be mistaken for one that observed the cluster.
-    provenance = ({"context_override": context_override,
-                   "context_source": "override (experiment harness)"}
-                  if context_override is not None
-                  else {"context_source": "discovered" if use_k8s_context else "none"})
+    provenance = _decision_provenance(context_provider, runtime_provider,
+                                      use_k8s_context, context_override)
     run_path = write_triage_run(report_json, image,
                                path=config.RESULTS_DIR / f"triage_run_{safe_image}.json",
                                extra=provenance)
