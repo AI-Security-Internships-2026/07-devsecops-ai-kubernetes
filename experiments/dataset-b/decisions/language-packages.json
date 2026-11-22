@@ -1,0 +1,3375 @@
+{
+  "execution_timestamp": "2026-11-22T07:21:17Z",
+  "container_image": "python:3.9-slim",
+  "source_scan": "epss_enriched_trivy_python_3.9-slim.json",
+  "pipeline": {
+    "scan": "trivy",
+    "enrichment": [
+      "epss",
+      "cisa_kev"
+    ],
+    "decision": "ssvc",
+    "agent": "langgraph"
+  },
+  "summary": {
+    "total_cves": 216,
+    "critical_act": 2,
+    "high_attend": 5,
+    "medium_track_star": 18,
+    "low_track": 191,
+    "alert_reduction_pct": 96.8
+  },
+  "errors": [],
+  "findings": [
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-15467",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.74793,
+      "kev_status": false,
+      "ssvc_decision": "Act",
+      "priority": "CRITICAL",
+      "decision_rationale": "This vulnerability (openssl: OpenSSL: Remote code execution or Denial of Service via oversized Initialization Vector in CMS parsing) in libssl3t64 has a 74.8% probability of exploitation in the next 30 days.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2018-20796",
+      "cvss_severity": "LOW",
+      "cvss_score": 7.5,
+      "epss_score": 0.05804,
+      "kev_status": false,
+      "ssvc_decision": "Act",
+      "priority": "CRITICAL",
+      "decision_rationale": "escalated HIGH->CRITICAL: internet-facing + EPSS 0.058 | This vulnerability (glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c) in libc-bin has a 5.8% probability of exploitation in the next 30 days.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-45447",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.04002,
+      "kev_status": false,
+      "ssvc_decision": "Attend",
+      "priority": "HIGH",
+      "decision_rationale": "openssl: Heap Use-After-Free in OpenSSL PKCS7_verify() in libssl3t64 has notable exploit risk (EPSS 0.040). Combined with its severity, this warrants prompt attention.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2019-1010022",
+      "cvss_severity": "LOW",
+      "cvss_score": 9.8,
+      "epss_score": 0.03249,
+      "kev_status": false,
+      "ssvc_decision": "Attend",
+      "priority": "HIGH",
+      "decision_rationale": "glibc: stack guard protection bypass in libc-bin has notable exploit risk (EPSS 0.032). Combined with its severity, this warrants prompt attention.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2019-1010023",
+      "cvss_severity": "LOW",
+      "cvss_score": 8.8,
+      "epss_score": 0.03069,
+      "kev_status": false,
+      "ssvc_decision": "Attend",
+      "priority": "HIGH",
+      "decision_rationale": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation in libc-bin has notable exploit risk (EPSS 0.031). Combined with its severity, this warrants prompt attention.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2019-9192",
+      "cvss_severity": "LOW",
+      "cvss_score": 7.5,
+      "epss_score": 0.02447,
+      "kev_status": false,
+      "ssvc_decision": "Attend",
+      "priority": "HIGH",
+      "decision_rationale": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c in libc-bin has notable exploit risk (EPSS 0.024). Combined with its severity, this warrants prompt attention.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-109518",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.01151,
+      "kev_status": false,
+      "ssvc_decision": "Attend",
+      "priority": "HIGH",
+      "decision_rationale": "apt: apt: Remote code execution via hard link reuse during package download retries in apt has notable exploit risk (EPSS 0.012). Combined with its severity, this warrants prompt attention.",
+      "affected_packages": [
+        "apt@3.0.3 -> 3.0.4",
+        "libapt-pkg7.0@3.0.3 -> 3.0.4"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-11187",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.05234,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: OpenSSL: Arbitrary code execution or denial of service through crafted PKCS#12 file in libssl3t64 has moderate exploit probability (EPSS 0.052). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2005-2541",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.03992,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "tar: does not properly warn the user when extracting setuid or setgid files in tar has moderate exploit probability (EPSS 0.040). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "tar@1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2019-1010024",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.0322,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "glibc: ASLR bypass using cache of thread stack and heap in libc-bin has moderate exploit probability (EPSS 0.032). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2010-4756",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.02633,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions in libc-bin has moderate exploit probability (EPSS 0.026). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2019-1010025",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.02478,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "glibc: information disclosure of heap addresses of pthread_created thread in libc-bin has moderate exploit probability (EPSS 0.025). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-18798",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01731,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: QUIC server may trigger double free when processing INITIAL packet in libssl3t64 has moderate exploit probability (EPSS 0.017). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-63076",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01633,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: invalid pointer dereference in CMP server via crafted protectionAlg in libssl3t64 has moderate exploit probability (EPSS 0.016). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2021-45346",
+      "cvss_severity": "LOW",
+      "cvss_score": 4.3,
+      "epss_score": 0.01628,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "sqlite: crafted SQL query allows a malicious user to obtain sensitive information in libsqlite3-0 has moderate exploit probability (EPSS 0.016). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-75806",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01198,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via undersized DTLS record in libssl3t64 has moderate exploit probability (EPSS 0.012). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2011-3374",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.7,
+      "epss_score": 0.01191,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "It was found that apt-key in apt, all versions, do not correctly valid ... in apt has moderate exploit probability (EPSS 0.012). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "apt@3.0.3",
+        "libapt-pkg7.0@3.0.3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-14457",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.01191,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: RPK server signature algorithm selection can dereference a missing certificate in libssl3t64 has moderate exploit probability (EPSS 0.012). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42764",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01165,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: NULL pointer dereference in QUIC server initial packet handling in libssl3t64 has moderate exploit probability (EPSS 0.012). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-63073",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.01087,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: untrusted sender DN used as format string in CMP response validation in libssl3t64 has moderate exploit probability (EPSS 0.011). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42766",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0106,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: Possible NULL Dereference in Password-Based CMS Decryption in libssl3t64 has moderate exploit probability (EPSS 0.011). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-34182",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01057,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: CMS AuthEnvelopedData Processing May Accept Forged Messages in libssl3t64 has moderate exploit probability (EPSS 0.011). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-31790",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01049,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: openssl: Information Disclosure from Uninitialized Memory via Invalid RSA Public Key in libssl3t64 has moderate exploit probability (EPSS 0.010). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-34183",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01049,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: Unbounded Memory Growth in the QUIC PATH_CHALLENGE Handler in libssl3t64 has moderate exploit probability (EPSS 0.010). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-34180",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.01025,
+      "kev_status": false,
+      "ssvc_decision": "Track*",
+      "priority": "MEDIUM",
+      "decision_rationale": "openssl: OpenSSL: Heap buffer over-read in ASN.1 decoding can lead to denial of service or information disclosure. in libssl3t64 has moderate exploit probability (EPSS 0.010). Lower impact reduces urgency but the vulnerability should be tracked.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-69421",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00944,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via malformed PKCS#12 file processing in libssl3t64 has very low exploit probability (EPSS 0.0094). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2007-5686",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00942,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ... in login.defs has very low exploit probability (EPSS 0.0094). Safe to defer.",
+      "affected_packages": [
+        "login.defs@1:4.17.4-2",
+        "passwd@1:4.17.4-2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-63072",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00935,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: heap buffer overflow in CMS key unwrapping in libssl3t64 has very low exploit probability (EPSS 0.0094). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-69420",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0092,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via malformed TimeStamp Response in libssl3t64 has very low exploit probability (EPSS 0.0092). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-28388",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00919,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in delta CRL processing in libssl3t64 has very low exploit probability (EPSS 0.0092). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-84782",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.0089,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission in libssl3t64 has very low exploit probability (EPSS 0.0089). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-28390",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00853,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to NULL pointer dereference in CMS EnvelopedData processing in libssl3t64 has very low exploit probability (EPSS 0.0085). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-28389",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00836,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service vulnerability in CMS processing in libssl3t64 has very low exploit probability (EPSS 0.0084). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-15468",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00819,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via NULL pointer dereference in QUIC protocol handling in libssl3t64 has very low exploit probability (EPSS 0.0082). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-7383",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00804,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Heap buffer overflow due to signed integer overflow in Unicode output sizing in libssl3t64 has very low exploit probability (EPSS 0.0080). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42768",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00801,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: Multi-RecipientInfo Bleichenbacher Oracle in CMS_decrypt() and PKCS7_decrypt() in libssl3t64 has very low exploit probability (EPSS 0.0080). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-35191",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00738,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Traffic amplification Denial of Service via QUIC packet over-accounting in libssl3t64 has very low exploit probability (EPSS 0.0074). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-9076",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00721,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to heap out-of-bounds read in CMS password-based decryption in libssl3t64 has very low exploit probability (EPSS 0.0072). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54873",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0071,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via excessive QUIC packet buffer retention in libssl3t64 has very low exploit probability (EPSS 0.0071). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-45445",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00704,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: AES-OCB IV Ignored on EVP_Cipher() Path in libssl3t64 has very low exploit probability (EPSS 0.0070). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-14456",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00702,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via unbounded memory growth in QUIC server in libssl3t64 has very low exploit probability (EPSS 0.0070). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-28387",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.00697,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Arbitrary code execution due to use-after-free in DANE TLSA authentication in libssl3t64 has very low exploit probability (EPSS 0.0070). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-124709",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00674,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling in libssl3t64 has very low exploit probability (EPSS 0.0067). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-8376",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.00643,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: Perl: Heap buffer overflow when compiling regular expressions on 32-bit builds in perl-base has very low exploit probability (EPSS 0.0064). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-23949",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00632,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "jaraco.context: jaraco.context: Path traversal via malicious tar archives in jaraco.context has very low exploit probability (EPSS 0.0063). Safe to defer.",
+      "affected_packages": [
+        "jaraco.context@5.3.0 -> 6.1.0"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-82560",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0063,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ... in perl-base has very low exploit probability (EPSS 0.0063). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-41992",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.0062,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gzip: gzip: Information disclosure via global buffer overflow in LZH decompression in gzip has very low exploit probability (EPSS 0.0062). Safe to defer.",
+      "affected_packages": [
+        "gzip@1.13-1 -> 1.13-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-84784",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00619,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via unbounded QUIC connection identifier backlog in libssl3t64 has very low exploit probability (EPSS 0.0062). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-0915",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00618,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Information disclosure via zero-valued network query in libc-bin has very low exploit probability (EPSS 0.0062). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u2",
+        "libc6@2.41-12 -> 2.41-12+deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54874",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00611,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: excessive memory use buffering DTLS records for a future epoch in libssl3t64 has very low exploit probability (EPSS 0.0061). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-69419",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00607,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Arbitrary code execution due to out-of-bounds write in PKCS#12 processing in libssl3t64 has very low exploit probability (EPSS 0.0061). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-63074",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00599,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: CMP indefinite cache growth of ExtraCerts in libssl3t64 has very low exploit probability (EPSS 0.0060). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-114691",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00596,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc: Integer wrap in `std in gcc-14-base has very low exploit probability (EPSS 0.0060). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-12087",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00594,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-Socket: perl-Socket: Information Disclosure due to Out-of-Bounds Read in perl-base has very low exploit probability (EPSS 0.0059). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-22796",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00589,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via type confusion in PKCS#7 signature verification in libssl3t64 has very low exploit probability (EPSS 0.0059). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-19487",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00587,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: Perl: Incorrect regular expression matching can lead to wrong access or filtering decisions. in perl-base has very low exploit probability (EPSS 0.0059). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-63075",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00582,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: QUIC ACK-only packet retention can cause memory exhaustion in libssl3t64 has very low exploit probability (EPSS 0.0058). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-48959",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00572,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-IO-Compress: perl-IO-Compress: CPU exhaustion via per-byte read loop in fastForward in perl-base has very low exploit probability (EPSS 0.0057). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42767",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00557,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: NULL Pointer Dereference in CRMF EncryptedValue Decryption in libssl3t64 has very low exploit probability (EPSS 0.0056). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-34743",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.00546,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "xz: XZ Utils: Denial of Service via buffer overflow in index decoding in liblzma5 has very low exploit probability (EPSS 0.0055). Safe to defer.",
+      "affected_packages": [
+        "liblzma5@5.8.1-1 -> 5.8.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42769",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00544,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: Trust-Anchor Substitution via cert/issuer Typo in CMP rootCaKeyUpdate in libssl3t64 has very low exploit probability (EPSS 0.0054). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-75804",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0054,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via unenforced QUIC connection flow control in libssl3t64 has very low exploit probability (EPSS 0.0054). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-57433",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00536,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "Storable: Storable: Denial of Service via signed integer overflow in deserialization in perl-base has very low exploit probability (EPSS 0.0054). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-59890",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0053,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "setuptools: setuptools: MANIFEST.in exclusion bypass in sdist via Unicode normalization collision (NFC/NFD) in setuptools has very low exploit probability (EPSS 0.0053). Safe to defer.",
+      "affected_packages": [
+        "setuptools@79.0.1 -> 83.0.0"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-115456",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00527,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc: Out-of-bounds read in std::from_chars in gcc-14-base has very low exploit probability (EPSS 0.0053). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-13221",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "epss_score": 0.00525,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: Perl: Incorrect regular expression processing via large regular expressions in perl-base has very low exploit probability (EPSS 0.0053). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2011-4116",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00524,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: File:: Temp insecure temporary file handling in perl-base has very low exploit probability (EPSS 0.0052). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-69720",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00521,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution. in libncursesw6 has very low exploit probability (EPSS 0.0052). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.5+20250216-2",
+        "libtinfo6@6.5+20250216-2",
+        "ncurses-base@6.5+20250216-2",
+        "ncurses-bin@6.5+20250216-2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-9538",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00517,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size in perl-base has very low exploit probability (EPSS 0.0052). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-115455",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00516,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc: Stack overflow in std::bitset on libstdc++ in gcc-14-base has very low exploit probability (EPSS 0.0052). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-5450",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00511,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Heap Buffer Overflow in `scanf` with `%mc` format specifier and large width in libc-bin has very low exploit probability (EPSS 0.0051). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u4",
+        "libc6@2.41-12 -> 2.41-12+deb13u4"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42770",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00503,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: FFC-DH Peer Validation Uses Attacker-Supplied q in libssl3t64 has very low exploit probability (EPSS 0.0050). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42496",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "epss_score": 0.00502,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-archive-tar: perl-archive-tar: Path traversal via crafted symlinks allows arbitrary file access in perl-base has very low exploit probability (EPSS 0.0050). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2023-5752",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 3.3,
+      "epss_score": 0.00502,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: Mercurial configuration injectable in repo revision when installing via pip in pip has very low exploit probability (EPSS 0.0050). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 23.3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-70873",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.005,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: SQLite: Information Disclosure via Crafted ZIP File in libsqlite3-0 has very low exploit probability (EPSS 0.0050). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-8869",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00493,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: pip missing checks on symbolic link extraction in pip has very low exploit probability (EPSS 0.0049). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 25.3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-15281",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00491,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: wordexp with WRDE_REUSE and WRDE_APPEND may return uninitialized memory in libc-bin has very low exploit probability (EPSS 0.0049). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u2",
+        "libc6@2.41-12 -> 2.41-12+deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42772",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00489,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via inefficient QUIC stream reassembly in libssl3t64 has very low exploit probability (EPSS 0.0049). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54875",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00488,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: information disclosure via non-constant-time SM2 scalar multiplication on ARM64 and RISC-V in libssl3t64 has very low exploit probability (EPSS 0.0049). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-2673",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00484,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL TLS 1.3 server may choose unexpected key agreement group in libssl3t64 has very low exploit probability (EPSS 0.0048). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-95619",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00482,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc: libstdc++ integer overflow in `new` operator in gcc-14-base has very low exploit probability (EPSS 0.0048). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54872",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00482,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Private key recovery via timing side-channel in generic elliptic curve operations in libssl3t64 has very low exploit probability (EPSS 0.0048). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42497",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.00473,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-Archive-Tar: perl-Archive-Tar: Arbitrary file modification via crafted hardlinks during archive extraction in perl-base has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-5704",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00473,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "tar: tar: Hidden file injection via crafted archives in tar has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "tar@1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-126765",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00469,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Denial of Service via double free in glob functions in libc-bin has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-85091",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00469,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution in zlib1g has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "zlib1g@1:1.3.dfsg+really1.3.1-1+b1 -> 1:1.3.dfsg+really1.3.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2013-4392",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00468,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts in libsystemd0 has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-66199",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00463,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to excessive memory allocation in TLS 1.3 certificate compression in libssl3t64 has very low exploit probability (EPSS 0.0046). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-121481",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00462,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock() in libssl3t64 has very low exploit probability (EPSS 0.0046). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-2219",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00461,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "It was discovered that dpkg-deb (a component of dpkg, the Debian packa ... in dpkg has very low exploit probability (EPSS 0.0046). Safe to defer.",
+      "affected_packages": [
+        "dpkg@1.22.21 -> 1.22.22"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-3184",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.00454,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization in bsdutils has very low exploit probability (EPSS 0.0045). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-95692",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00449,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via out-of-bounds read in AES-GCM-SIV in libssl3t64 has very low exploit probability (EPSS 0.0045). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-77696",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00446,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Private key recovery via SM2 timing side-channel in libssl3t64 has very low exploit probability (EPSS 0.0045). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-45446",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00439,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: Incorrect Tag Processing for Empty Messages in AES-GCM-SIV and AES-SIV modes in libssl3t64 has very low exploit probability (EPSS 0.0044). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-48962",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00439,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-IO-Compress: perl-IO-Compress: Arbitrary code execution via attacker-controlled output glob in perl-base has very low exploit probability (EPSS 0.0044). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-1703",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00436,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: pip: Information disclosure via path traversal when installing crafted wheel archives in pip has very low exploit probability (EPSS 0.0044). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 26.0"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2022-0563",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.5,
+      "epss_score": 0.0043,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline in bsdutils has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-102010",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00429,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if in gcc-14-base has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2024-56433",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00426,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise in login.defs has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "login.defs@1:4.17.4-2",
+        "passwd@1:4.17.4-2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-86145",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00425,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: PCRE2: Out-of-bounds write allows arbitrary code execution via crafted regular expressions in libpcre2-8-0 has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-107496",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00399,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via crafted EC certificate in CMS encryption in libssl3t64 has very low exploit probability (EPSS 0.0040). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-4046",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00397,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Denial of Service via iconv() function with specific character sets in libc-bin has very low exploit probability (EPSS 0.0040). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u3",
+        "libc6@2.41-12 -> 2.41-12+deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-72897",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00396,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via out-of-bounds write during TLS context switch in libssl3t64 has very low exploit probability (EPSS 0.0040). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-0861",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00386,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Integer overflow in memalign leads to heap corruption in libc-bin has very low exploit probability (EPSS 0.0039). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u2",
+        "libc6@2.41-12 -> 2.41-12+deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-7709",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00385,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "An integer overflow exists in the  FTS5 https://sqlite.org/fts5.html e ... in libsqlite3-0 has very low exploit probability (EPSS 0.0039). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7 -> 3.46.1-7+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-4437",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0038,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Incorrect DNS response parsing via crafted DNS server response in libc-bin has very low exploit probability (EPSS 0.0038). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u3",
+        "libc6@2.41-12 -> 2.41-12+deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-35189",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00378,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via excessive memory allocation in CRL distribution point processing in libssl3t64 has very low exploit probability (EPSS 0.0038). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-5928",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00376,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Information disclosure or denial of service via ungetwc function with specific wide character encodings in libc-bin has very low exploit probability (EPSS 0.0038). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u4",
+        "libc6@2.41-12 -> 2.41-12+deb13u4"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-34181",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00376,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: PKCS#12 Files with PBMAC1 Are Accepted with Short HMAC Keys in libssl3t64 has very low exploit probability (EPSS 0.0038). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.6-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-75805",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00365,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via crafted CMP certificate revocation response in libssl3t64 has very low exploit probability (EPSS 0.0037). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-121482",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00359,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via crafted CMS or PKCS#7 SignedData message in libssl3t64 has very low exploit probability (EPSS 0.0036). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-6238",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00358,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Application crash or uninitialized memory read via crafted DNS response in libc-bin has very low exploit probability (EPSS 0.0036). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-77117",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00358,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Non-progress DoS in SHIFT_JISX0213 -&gt in libc-bin has very low exploit probability (EPSS 0.0036). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-80489",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00358,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state in libc-bin has very low exploit probability (EPSS 0.0036). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-7017",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00357,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-HTTP-Tiny: HTTP::Tiny: Information disclosure via cross-origin redirect of credential headers in perl-base has very low exploit probability (EPSS 0.0036). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-24049",
+      "cvss_severity": "HIGH",
+      "cvss_score": 5.5,
+      "epss_score": 0.0035,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking in wheel has very low exploit probability (EPSS 0.0035). Safe to defer.",
+      "affected_packages": [
+        "wheel@0.45.1 -> 0.46.2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2023-31439",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.00349,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "An issue was discovered in systemd 253. An attacker can modify the con ... in libsystemd0 has very low exploit probability (EPSS 0.0035). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89157",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.4,
+      "epss_score": 0.00348,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: PCRE2: Out-of-bounds write via large pattern input in libpcre2-8-0 has very low exploit probability (EPSS 0.0035). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2017-18018",
+      "cvss_severity": "LOW",
+      "cvss_score": 4.7,
+      "epss_score": 0.00345,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "coreutils: race condition vulnerability in chown and chgrp in coreutils has very low exploit probability (EPSS 0.0034). Safe to defer.",
+      "affected_packages": [
+        "coreutils@9.7-3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-4438",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00345,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Invalid DNS hostname returned via gethostbyaddr functions in libc-bin has very low exploit probability (EPSS 0.0034). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u3",
+        "libc6@2.41-12 -> 2.41-12+deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2023-31437",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.00341,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "An issue was discovered in systemd 253. An attacker can modify a seale ... in libsystemd0 has very low exploit probability (EPSS 0.0034). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-100290",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00336,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing in libc-bin has very low exploit probability (EPSS 0.0034). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2023-31438",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.00325,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "An issue was discovered in systemd 253. An attacker can truncate a sea ... in libsystemd0 has very low exploit probability (EPSS 0.0032). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119378",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00321,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of Service via use-after-free in R-Tree extension in libsqlite3-0 has very low exploit probability (EPSS 0.0032). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54411",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0032,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module in libpam-modules has very low exploit probability (EPSS 0.0032). Safe to defer.",
+      "affected_packages": [
+        "libpam-modules@1.7.0-5",
+        "libpam-modules-bin@1.7.0-5",
+        "libpam-runtime@1.7.0-5",
+        "libpam0g@1.7.0-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-8643",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.0032,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "python-pip: Path traversal via malicious entry point name in pip wheel installation allows arbitrary file overwrite in pip has very low exploit probability (EPSS 0.0032). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 26.1.2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-8674",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00315,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration in libc-bin has very low exploit probability (EPSS 0.0032). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-5278",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0031,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "coreutils: Heap Buffer Under-Read in GNU Coreutils sort via Key Specification in coreutils has very low exploit probability (EPSS 0.0031). Safe to defer.",
+      "affected_packages": [
+        "coreutils@9.7-3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-19499",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00297,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Buffer Overflow in strfmon right-justification padding in libc-bin has very low exploit probability (EPSS 0.0030). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-84243",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00297,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable in libc-bin has very low exploit probability (EPSS 0.0030). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89156",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.00294,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "PCRE2: PCRE2: Out-of-bounds read via invalid UTF data during JIT fallback in libpcre2-8-0 has very low exploit probability (EPSS 0.0029). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-13346",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.00292,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: pip: Arbitrary file installation via malicious package indexes in pip has very low exploit probability (EPSS 0.0029). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 26.2.0"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-53910",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00291,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "diffutils: heap\u2011based buffer overflow due to multiple signed integer overflows in line\u2011mapping calculations in diffutils has very low exploit probability (EPSS 0.0029). Safe to defer.",
+      "affected_packages": [
+        "diffutils@1:3.10-4"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-95691",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00285,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via overlapping QUIC CRYPTO frame processing in libssl3t64 has very low exploit probability (EPSS 0.0029). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-97399",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00281,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp in libc-bin has very low exploit probability (EPSS 0.0028). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119379",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00274,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Arbitrary code execution via crafted session changesets in libsqlite3-0 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-95690",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00273,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments in libssl3t64 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-103111",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00269,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: pcre2: Out-of-bounds write via crafted regular expression in libpcre2-8-0 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89160",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.00268,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: PCRE2: Denial of Service via out-of-bounds read during invalid UTF matching in libpcre2-8-0 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-88823",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00267,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Message authentication bypass via zero-length AAD update in libssl3t64 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119376",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00265,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators in libsqlite3-0 has very low exploit probability (EPSS 0.0027). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-115819",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00263,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions in libc-bin has very low exploit probability (EPSS 0.0026). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12",
+        "libc6@2.41-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-48961",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00262,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-IO-Compress: IO::Compress: Denial of Service in zipdetails CLI tool via malformed Info-ZIP Unix Extra Field in perl-base has very low exploit probability (EPSS 0.0026). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-88822",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0026,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Information disclosure via uninitialized memory in QUIC peer detection in libssl3t64 has very low exploit probability (EPSS 0.0026). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-15534",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00256,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine. in perl-base has very low exploit probability (EPSS 0.0026). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-75803",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00254,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: AEAD forgeries possible with empty ciphertext in EVP_Cipher() in libssl3t64 has very low exploit probability (EPSS 0.0025). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.7-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-31789",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.00253,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing in libssl3t64 has very low exploit probability (EPSS 0.0025). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.5-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-125709",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00252,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error. in gcc-14-base has very low exploit probability (EPSS 0.0025). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89158",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.00247,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "PCRE2: PCRE2: Out-of-bounds write via integer overflow on 32-bit platforms in libpcre2-8-0 has very low exploit probability (EPSS 0.0025). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-27171",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00244,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "zlib: zlib: Denial of Service via infinite loop in CRC32 combine functions in zlib1g has very low exploit probability (EPSS 0.0024). Safe to defer.",
+      "affected_packages": [
+        "zlib1g@1:1.3.dfsg+really1.3.1-1+b1 -> 1:1.3.dfsg+really1.3.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89092",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0024,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: nscd stack overflow leads to degraded DNS resolution in libc-bin has very low exploit probability (EPSS 0.0024). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-78408",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00237,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority in bsdutils has very low exploit probability (EPSS 0.0024). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-5435",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00237,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Out-of-bounds write via TSIG record processing in libc-bin has very low exploit probability (EPSS 0.0024). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-35190",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00235,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via out-of-bounds read during TLS key-share processing in libssl3t64 has very low exploit probability (EPSS 0.0024). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-7010",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00234,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "HTTP::Tiny versions before 0.093 for Perl do not validate CRLF in HTTP ... in perl-base has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119374",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00232,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index in libsqlite3-0 has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119375",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0023,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Information disclosure via undersized WAL page size in libsqlite3-0 has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-84786",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0023,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service via NULL pointer dereference during DANE TLSA record processing in libssl3t64 has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119371",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00227,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions in libsqlite3-0 has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-19542",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00226,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Fix out-of-bounds array write in tdelete in libc-bin has very low exploit probability (EPSS 0.0023). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119372",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00221,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of Service via use-after-free in full-text search in libsqlite3-0 has very low exploit probability (EPSS 0.0022). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-6791",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0022,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion in libc-bin has very low exploit probability (EPSS 0.0022). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119591",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00218,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of Service via stack exhaustion in countOfViewOptimization() in libsqlite3-0 has very low exploit probability (EPSS 0.0022). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-76642",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00216,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks in bsdutils has very low exploit probability (EPSS 0.0022). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-14104",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00215,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: Heap buffer overread in setpwnam() when processing 256-byte usernames in bsdutils has very low exploit probability (EPSS 0.0022). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.3-1",
+        "libblkid1@2.41-5 -> 2.41.3-1",
+        "liblastlog2-2@2.41-5 -> 2.41.3-1",
+        "libmount1@2.41-5 -> 2.41.3-1",
+        "libsmartcols1@2.41-5 -> 2.41.3-1",
+        "libuuid1@2.41-5 -> 2.41.3-1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.3-1",
+        "mount@2.41-5 -> 2.41.3-1",
+        "util-linux@2.41-5 -> 2.41.3-1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-15469",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00213,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Data integrity bypass in `openssl dgst` command due to silent truncation in libssl3t64 has very low exploit probability (EPSS 0.0021). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-57432",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.4,
+      "epss_score": 0.00213,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl: Perl: Information disclosure via integer overflow in pack/unpack operations in perl-base has very low exploit probability (EPSS 0.0021). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-6141",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0021,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gnu-ncurses: ncurses Stack Buffer Overflow in libncursesw6 has very low exploit probability (EPSS 0.0021). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.5+20250216-2",
+        "libtinfo6@6.5+20250216-2",
+        "ncurses-base@6.5+20250216-2",
+        "ncurses-bin@6.5+20250216-2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-4878",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7,
+      "epss_score": 0.00209,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libcap: libcap: Privilege escalation via TOCTOU race condition in cap_set_file() in libcap2 has very low exploit probability (EPSS 0.0021). Safe to defer.",
+      "affected_packages": [
+        "libcap2@1:2.75-10+b1 -> 1:2.75-10+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119373",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00209,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5 in libsqlite3-0 has very low exploit probability (EPSS 0.0021). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-78410",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00198,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection in bsdutils has very low exploit probability (EPSS 0.0020). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-11822",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00195,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: SQLite: Arbitrary code execution via crafted FTS5 full-text search data in libsqlite3-0 has very low exploit probability (EPSS 0.0019). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7 -> 3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-78409",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00189,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks in bsdutils has very low exploit probability (EPSS 0.0019). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5",
+        "libblkid1@2.41-5",
+        "liblastlog2-2@2.41-5",
+        "libmount1@2.41-5",
+        "libsmartcols1@2.41-5",
+        "libuuid1@2.41-5",
+        "login@1:4.16.0-2+really2.41-5",
+        "mount@2.41-5",
+        "util-linux@2.41-5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-68160",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00189,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to out-of-bounds write in BIO filter in libssl3t64 has very low exploit probability (EPSS 0.0019). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-114690",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00188,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std in gcc-14-base has very low exploit probability (EPSS 0.0019). Safe to defer.",
+      "affected_packages": [
+        "gcc-14-base@14.2.0-19",
+        "libgcc-s1@14.2.0-19",
+        "libstdc++6@14.2.0-19"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-56392",
+      "cvss_severity": "LOW",
+      "cvss_score": 6.1,
+      "epss_score": 0.00186,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "coreutils: GNU coreutils unexpand: Denial of Service via crafted tab stop values in coreutils has very low exploit probability (EPSS 0.0019). Safe to defer.",
+      "affected_packages": [
+        "coreutils@9.7-3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-11824",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00182,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: SQLite: Arbitrary code execution and crash via heap-based buffer overflow in FTS5 in libsqlite3-0 has very low exploit probability (EPSS 0.0018). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7 -> 3.46.1-7+deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-40228",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.0018,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd-journald: Unintended output to user terminals via logger command in libsystemd0 has very low exploit probability (EPSS 0.0018). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-22795",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00179,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Denial of Service due to type confusion in PKCS#12 file processing in libssl3t64 has very low exploit probability (EPSS 0.0018). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-53615",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00178,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: Partition metadata compromise via integer overflow in DOS partition parser in bsdutils has very low exploit probability (EPSS 0.0018). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-4105",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00165,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd: Privilege escalation via improper access control in RegisterMachine D-Bus method in libsystemd0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2 -> 257.13-1~deb13u1",
+        "libudev1@257.8-1~deb13u2 -> 257.13-1~deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-119377",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00164,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: sqlite: Authorization bypass via USING clause in JOIN queries in libsqlite3-0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-53613",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00163,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path in bsdutils has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-15059",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00163,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API in libsystemd0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-27456",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00161,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: TOCTOU in the mount program when setting up loop devices in bsdutils has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-50812",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0016,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: SQLite: Denial of Service via malformed changeset in Session Extension in libsqlite3-0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-50813",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00159,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sqlite: SQLite: Information disclosure via Session Extension changeset merge path in libsqlite3-0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libsqlite3-0@3.46.1-7"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89162",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00156,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: PCRE2: Information disclosure via pcre2_serialize_encode in libpcre2-8-0 has very low exploit probability (EPSS 0.0016). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54369",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00153,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "acl: Symlink traversal privilege escalation via libacl functions in libacl1 has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "libacl1@2.3.2-2+b1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-53612",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00152,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: TOCTOU in the mount program when applying post-mount ownership/mode changes in bsdutils has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-13595",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.00152,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: heap use-after-free in libblkid nested partition probing in bsdutils has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-107493",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.0015,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex in libssl3t64 has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1",
+        "openssl@3.5.1-1+deb13u1",
+        "openssl-provider-legacy@3.5.1-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-40225",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.0015,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: udev in systemd: Privilege escalation via malicious hardware devices and unsanitized kernel output in libsystemd0 has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2 -> 257.13-1~deb13u1",
+        "libudev1@257.8-1~deb13u2 -> 257.13-1~deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-5958",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00147,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "sed: GNU sed TOCTOU race condition in sed has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "sed@4.9-2+b1 -> 4.9-2+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54371",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00146,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "attr: attr: Symlink Traversal Privilege Escalation via getfattr and setfattr in libattr1 has very low exploit probability (EPSS 0.0015). Safe to defer.",
+      "affected_packages": [
+        "libattr1@1:2.5.2-3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-18374",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00144,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string in libc-bin has very low exploit probability (EPSS 0.0014). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-29111",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00142,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd: Arbitrary code execution or Denial of Service via spurious IPC API call data in libsystemd0 has very low exploit probability (EPSS 0.0014). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2 -> 257.13-1~deb13u1",
+        "libudev1@257.8-1~deb13u2 -> 257.13-1~deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-18508",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00141,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite in tar has very low exploit probability (EPSS 0.0014). Safe to defer.",
+      "affected_packages": [
+        "tar@1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-6357",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00138,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: pip: Arbitrary code execution or information disclosure via malicious wheel package installation in pip has very low exploit probability (EPSS 0.0014). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 26.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-3219",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00137,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pip: pip: Incorrect file installation due to improper archive handling in pip has very low exploit probability (EPSS 0.0014). Safe to defer.",
+      "affected_packages": [
+        "pip@23.0.1 -> 26.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-53614",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00133,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: util-linux: SUID mount(8) allows nosuid/noexec bypass via LIBMOUNT_FORCE_MOUNT2 in bsdutils has very low exploit probability (EPSS 0.0013). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.41-5 -> 2.41.5-0+deb13u1",
+        "libblkid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "liblastlog2-2@2.41-5 -> 2.41.5-0+deb13u1",
+        "libmount1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libsmartcols1@2.41-5 -> 2.41.5-0+deb13u1",
+        "libuuid1@2.41-5 -> 2.41.5-0+deb13u1",
+        "login@1:4.16.0-2+really2.41-5 -> 2.41.5-0+deb13u1",
+        "mount@2.41-5 -> 2.41.5-0+deb13u1",
+        "util-linux@2.41-5 -> 2.41.5-0+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-69418",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00132,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "openssl: OpenSSL: Information disclosure and data tampering via specific low-level OCB encryption/decryption calls in libssl3t64 has very low exploit probability (EPSS 0.0013). Safe to defer.",
+      "affected_packages": [
+        "libssl3t64@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2",
+        "openssl-provider-legacy@3.5.1-1+deb13u1 -> 3.5.4-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-56391",
+      "cvss_severity": "LOW",
+      "cvss_score": 6.1,
+      "epss_score": 0.00131,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "coreutils: GNU coreutils uniq: Denial of Service and information disclosure via out-of-bounds read with multibyte input in coreutils has very low exploit probability (EPSS 0.0013). Safe to defer.",
+      "affected_packages": [
+        "coreutils@9.7-3"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2025-15649",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00127,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-IO-Compress: perl-IO-Compress: Denial of Service via malformed DOS date in zip header in perl-base has very low exploit probability (EPSS 0.0013). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.40.1-6 -> 5.40.1-6+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-42250",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00126,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "bzip2: bzip2: Denial of Service in bzip2recover via a specially crafted file in libbz2-1.0 has very low exploit probability (EPSS 0.0013). Safe to defer.",
+      "affected_packages": [
+        "libbz2-1.0@1.0.8-6"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-89161",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00121,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pcre2: PCRE2: Memory corruption vulnerability in pcre2_jit_match in libpcre2-8-0 has very low exploit probability (EPSS 0.0012). Safe to defer.",
+      "affected_packages": [
+        "libpcre2-8-0@10.46-1~deb13u1 -> 10.46-1~deb13u2"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-41991",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 4.7,
+      "epss_score": 0.00117,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "gzip: gzip: Arbitrary file overwrite via insecure temporary file handling in gzexe utility in gzip has very low exploit probability (EPSS 0.0012). Safe to defer.",
+      "affected_packages": [
+        "gzip@1.13-1 -> 1.13-1+deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-102474",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00113,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation in dash has very low exploit probability (EPSS 0.0011). Safe to defer.",
+      "affected_packages": [
+        "dash@0.5.12-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-6368",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00107,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Process abort due to invalid memory in wordexp in libc-bin has very low exploit probability (EPSS 0.0011). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-18477",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00104,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape in tar has very low exploit probability (EPSS 0.0010). Safe to defer.",
+      "affected_packages": [
+        "tar@1.35+dfsg-3.1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-102473",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00102,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled in dash has very low exploit probability (EPSS 0.0010). Safe to defer.",
+      "affected_packages": [
+        "dash@0.5.12-12"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-95818",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00102,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow. in libc-bin has very low exploit probability (EPSS 0.0010). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-86805",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00097,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader in libc-bin has very low exploit probability (EPSS 0.0010). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.41-12 -> 2.41-12+deb13u5",
+        "libc6@2.41-12 -> 2.41-12+deb13u5"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-54370",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00088,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "acl: TOCTOU Symlink Traversal via getfacl/setfacl in libacl1 has very low exploit probability (EPSS 0.0009). Safe to defer.",
+      "affected_packages": [
+        "libacl1@2.3.2-2+b1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-40226",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.00075,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd nspawn: Escape-to-host action via crafted config file in libsystemd0 has very low exploit probability (EPSS 0.0008). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2 -> 257.13-1~deb13u1",
+        "libudev1@257.8-1~deb13u2 -> 257.13-1~deb13u1"
+      ]
+    },
+    {
+      "container_image": "python:3.9-slim",
+      "cve_id": "CVE-2026-16742",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.00057,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification in libsystemd0 has very low exploit probability (EPSS 0.0006). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@257.8-1~deb13u2",
+        "libudev1@257.8-1~deb13u2"
+      ]
+    }
+  ],
+  "context_source": "discovered",
+  "context": {
+    "available": true,
+    "deployed": true,
+    "image": "python:3.9-slim",
+    "namespaces": [
+      "dataset-b"
+    ],
+    "exposed": true,
+    "exposure_type": "NodePort",
+    "privileged": false,
+    "sa_privileged": false
+  }
+}

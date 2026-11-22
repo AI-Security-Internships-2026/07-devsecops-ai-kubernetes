@@ -1,0 +1,2388 @@
+{
+  "execution_timestamp": "2026-11-22T07:20:55Z",
+  "container_image": "httpd:2.4.49",
+  "source_scan": "epss_enriched_trivy_httpd_2.4.49.json",
+  "pipeline": {
+    "scan": "trivy",
+    "enrichment": [
+      "epss",
+      "cisa_kev"
+    ],
+    "decision": "ssvc",
+    "agent": "langgraph"
+  },
+  "summary": {
+    "total_cves": 162,
+    "critical_act": 1,
+    "high_attend": 0,
+    "medium_track_star": 0,
+    "low_track": 161,
+    "alert_reduction_pct": 99.4
+  },
+  "errors": [],
+  "findings": [
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-44487",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.99999,
+      "kev_status": true,
+      "ssvc_decision": "Act",
+      "priority": "CRITICAL",
+      "decision_rationale": "public exploit code exists; image not deployed in cluster, but CVE is in CISA KEV (actively exploited) \u2014 not de-escalated | This vulnerability (HTTP/2: Multiple HTTP/2 enabled web servers are vulnerable to a DDoS attack (Rapid Reset Attack)) in libnghttp2-14 has a 100.0% probability of exploitation in the next 30 days. Active exploitation confirmed in CISA KEV.",
+      "affected_packages": [
+        "libnghttp2-14@1.36.0-2+deb10u1 -> 1.36.0-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-50387",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.9999,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | bind9: KeyTrap - Extreme CPU consumption in DNSSEC validator in libsystemd0 has very low exploit probability (EPSS 0.9999). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-2068",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.3,
+      "epss_score": 0.96391,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: the c_rehash script allows command injection in libssl1.1 has very low exploit probability (EPSS 0.9639). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-2961",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.8833,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | glibc: Out of bounds write in iconv may lead to remote code execution in libc-bin has very low exploit probability (EPSS 0.8833). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u3",
+        "libc6@2.28-10 -> 2.28-10+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-1292",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.3,
+      "epss_score": 0.82612,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: c_rehash script allows command injection in libssl1.1 has very low exploit probability (EPSS 0.8261). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-28182",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.81994,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | nghttp2: CONTINUATION frames DoS in libnghttp2-14 has very low exploit probability (EPSS 0.8199). Safe to defer.",
+      "affected_packages": [
+        "libnghttp2-14@1.36.0-2+deb10u1 -> 1.36.0-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-2650",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.75358,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: Possible DoS translating ASN.1 object identifiers in libssl1.1 has very low exploit probability (EPSS 0.7536). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-50868",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.74295,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | bind9: Preparing an NSEC3 closest encloser proof can exhaust CPU resources in libsystemd0 has very low exploit probability (EPSS 0.7429). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-0778",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.73188,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: Infinite loop in BN_mod_sqrt() reachable when parsing certificates in libssl1.1 has very low exploit probability (EPSS 0.7319). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1d-0+deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-29155",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.64487,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openldap: OpenLDAP SQL injection in libldap-2.4-2 has very low exploit probability (EPSS 0.6449). Safe to defer.",
+      "affected_packages": [
+        "libldap-2.4-2@2.4.47+dfsg-3+deb10u6 -> 2.4.47+dfsg-3+deb10u7",
+        "libldap-common@2.4.47+dfsg-3+deb10u6 -> 2.4.47+dfsg-3+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0286",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.4,
+      "epss_score": 0.61757,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: X.400 address type confusion in X.509 GeneralName in libssl1.1 has very low exploit probability (EPSS 0.6176). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-2511",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.59304,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: Unbounded memory growth with session handling in TLSv1.3 in libssl1.1 has very low exploit probability (EPSS 0.5930). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2018-25032",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.51733,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | zlib: A flaw found in zlib when compressing (not decompressing) certain inputs in zlib1g has very low exploit probability (EPSS 0.5173). Safe to defer.",
+      "affected_packages": [
+        "zlib1g@1:1.2.11.dfsg-1 -> 1:1.2.11.dfsg-1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-8457",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.45426,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | sqlite: heap out-of-bound read in function rtreenode() in libdb5.3 has very low exploit probability (EPSS 0.4543). Safe to defer.",
+      "affected_packages": [
+        "libdb5.3@5.3.28+dfsg1-0.5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-40303",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.41365,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | libxml2: integer overflows with XML_PARSE_HUGE in libxml2 has very low exploit probability (EPSS 0.4137). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-32206",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.36348,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | curl: HTTP compression denial of service in libcurl4 has very low exploit probability (EPSS 0.3635). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-2398",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.36081,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | curl: HTTP/2 push headers memory-leak in libcurl4 has very low exploit probability (EPSS 0.3608). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25236",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.35271,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | expat: Namespace-separator characters in \"xmlns[:prefix]\" attribute values can lead to arbitrary code execution in libexpat1 has very low exploit probability (EPSS 0.3527). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-4450",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.2859,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: double free after calling PEM_read_bio_ex in libssl1.1 has very low exploit probability (EPSS 0.2859). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-4304",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.23509,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | openssl: timing attack in RSA Decryption implementation in libssl1.1 has very low exploit probability (EPSS 0.2351). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-37434",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.19243,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | zlib: heap-based buffer over-read and overflow in inflate() in inflate.c via a large gzip header extra field in zlib1g has very low exploit probability (EPSS 0.1924). Safe to defer.",
+      "affected_packages": [
+        "zlib1g@1:1.2.11.dfsg-1 -> 1:1.2.11.dfsg-1+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-13115",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.11659,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | libssh2: integer overflow in kex_method_diffie_hellman_group_exchange_sha256_key_exchange in kex.c leads to out-of-bounds write in libssh2-1 has very low exploit probability (EPSS 0.1166). Safe to defer.",
+      "affected_packages": [
+        "libssh2-1@1.8.0-2.1 -> 1.8.0-2.1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-17543",
+      "cvss_severity": "LOW",
+      "cvss_score": 8.1,
+      "epss_score": 0.10451,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated CRITICAL->LOW: image not deployed in cluster | lz4: heap-based buffer overflow in LZ4_write32 in liblz4-1 has very low exploit probability (EPSS 0.1045). Safe to defer.",
+      "affected_packages": [
+        "liblz4-1@1.8.3-1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-32208",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.08373,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: FTP-KRB bad message verification in libcurl4 has very low exploit probability (EPSS 0.0837). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-42898",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.06858,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | krb5: integer overflow vulnerabilities in PAC parsing in libgssapi-krb5-2 has very low exploit probability (EPSS 0.0686). Safe to defer.",
+      "affected_packages": [
+        "libgssapi-krb5-2@1.17-3+deb10u2 -> 1.17-3+deb10u5",
+        "libk5crypto3@1.17-3+deb10u2 -> 1.17-3+deb10u5",
+        "libkrb5-3@1.17-3+deb10u2 -> 1.17-3+deb10u5",
+        "libkrb5support0@1.17-3+deb10u2 -> 1.17-3+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-3446",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.06531,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Excessive time spent checking DH keys and parameters in libssl1.1 has very low exploit probability (EPSS 0.0653). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2017-16932",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.06452,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libxml2: Infinite recursion in parameter entities in libxml2 has very low exploit probability (EPSS 0.0645). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-38546",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.7,
+      "epss_score": 0.05956,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: cookie injection with none file in libcurl4 has very low exploit probability (EPSS 0.0596). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-22924",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.7,
+      "epss_score": 0.05947,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: Bad connection reuse due to flawed path name checks in libcurl4 has very low exploit probability (EPSS 0.0595). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-1271",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.05868,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gzip: arbitrary-file-write vulnerability in gzip has very low exploit probability (EPSS 0.0587). Safe to defer.",
+      "affected_packages": [
+        "gzip@1.9-3 -> 1.9-3+deb10u1",
+        "liblzma5@5.2.4-1 -> 5.2.4-1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-40304",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.05812,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libxml2: dict corruption caused by entity reference cycles in libxml2 has very low exploit probability (EPSS 0.0581). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-23218",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.0565,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: Stack-based buffer overflow in svcunix_create via long pathnames in libc-bin has very low exploit probability (EPSS 0.0565). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22822",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.0548,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in addBinding in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0548). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-6096",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.05477,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: signed comparison vulnerability in the ARMv7 memcpy function in libc-bin has very low exploit probability (EPSS 0.0548). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-23852",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.05461,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in function XML_GetBuffer in libexpat1 has very low exploit probability (EPSS 0.0546). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-11080",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.05316,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | nghttp2: overly large SETTINGS frames can lead to DoS in libnghttp2-14 has very low exploit probability (EPSS 0.0532). Safe to defer.",
+      "affected_packages": [
+        "libnghttp2-14@1.36.0-2+deb10u1 -> 1.36.0-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0215",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.05253,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | openssl: use-after-free following BIO_new_NDEF in libssl1.1 has very low exploit probability (EPSS 0.0525). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-23308",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.0512,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libxml2: Use-after-free of ID and IDREF attributes in libxml2 has very low exploit probability (EPSS 0.0512). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-32221",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.05117,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: POST following PUT confusion in libcurl4 has very low exploit probability (EPSS 0.0512). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-5678",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.05091,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Generating excessively long X9.42 DH keys or checking excessively long X9.42 DH keys or parameters may be very slow in libssl1.1 has very low exploit probability (EPSS 0.0509). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-23990",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.05038,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: integer overflow in the doProlog function in libexpat1 has very low exploit probability (EPSS 0.0504). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-23219",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.05034,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: Stack-based buffer overflow in sunrpc clnt_create via a long pathname in libc-bin has very low exploit probability (EPSS 0.0503). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25235",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.04955,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Malformed 2- and 3-byte UTF-8 sequences can lead to arbitrary code execution in libexpat1 has very low exploit probability (EPSS 0.0495). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-2097",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.04899,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: AES OCB fails to encrypt some bytes in libssl1.1 has very low exploit probability (EPSS 0.0490). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25315",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.04821,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in storeRawNames() in libexpat1 has very low exploit probability (EPSS 0.0482). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25314",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.04818,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in copyString() in libexpat1 has very low exploit probability (EPSS 0.0482). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-45960",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.04672,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Large number of prefixed XML attributes on a single tag can crash libexpat in libexpat1 has very low exploit probability (EPSS 0.0467). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-22946",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.04539,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: Requirement to use TLS not properly enforced for IMAP, POP3, and FTP protocols in libcurl4 has very low exploit probability (EPSS 0.0454). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-22898",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.1,
+      "epss_score": 0.04507,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: TELNET stack contents disclosure in libcurl4 has very low exploit probability (EPSS 0.0451). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-46143",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.04465,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in doProlog in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0447). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-43618",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.04464,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gmp: Integer overflow and resultant buffer overflow via crafted input in libgmp10 has very low exploit probability (EPSS 0.0446). Safe to defer.",
+      "affected_packages": [
+        "libgmp10@2:6.1.2+dfsg-4 -> 2:6.1.2+dfsg-4+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-14155",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.04182,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | pcre: Integer overflow when parsing callout numeric arguments in libpcre3 has very low exploit probability (EPSS 0.0418). Safe to defer.",
+      "affected_packages": [
+        "libpcre3@2:8.39-12"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-24407",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.04123,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | cyrus-sasl: failure to properly escape SQL input allows an attacker to execute arbitrary SQL commands in libsasl2-2 has very low exploit probability (EPSS 0.0412). Safe to defer.",
+      "affected_packages": [
+        "libsasl2-2@2.1.27+dfsg-1+deb10u1 -> 2.1.27+dfsg-1+deb10u2",
+        "libsasl2-modules-db@2.1.27+dfsg-1+deb10u1 -> 2.1.27+dfsg-1+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2016-10228",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.04112,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: iconv program can hang when invoked with the -c option in libc-bin has very low exploit probability (EPSS 0.0411). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-35252",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.7,
+      "epss_score": 0.041,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: Incorrect handling of control code characters in cookies in libcurl4 has very low exploit probability (EPSS 0.0410). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-27776",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.04098,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: auth/cookie leak on redirect in libcurl4 has very low exploit probability (EPSS 0.0410). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-4160",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.04054,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Carry propagation bug in the MIPS32 and MIPS64 squaring procedure in libssl1.1 has very low exploit probability (EPSS 0.0405). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1d-0+deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0464",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03985,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | openssl: Denial of service by excessive resource usage in verifying X509 policy constraints in libssl1.1 has very low exploit probability (EPSS 0.0398). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22823",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.03866,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Expat: Denial of Service vulnerability in XML parsing in libexpat1 has very low exploit probability (EPSS 0.0387). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22824",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.03866,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Expat: Denial of service and memory issues due to integer overflow in libexpat1 has very low exploit probability (EPSS 0.0387). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-3326",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03825,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: Assertion failure in ISO-2022-JP-3 gconv module related to combining characters in libc-bin has very low exploit probability (EPSS 0.0382). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-17498",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.03807,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libssh2: integer overflow in SSH_MSG_DISCONNECT logic in packet.c in libssh2-1 has very low exploit probability (EPSS 0.0381). Safe to defer.",
+      "affected_packages": [
+        "libssh2-1@1.8.0-2.1 -> 1.8.0-2.1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-29824",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.03753,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: integer overflows in xmlBuf and xmlBuffer lead to out-of-bounds write in libxml2 has very low exploit probability (EPSS 0.0375). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-25013",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.03565,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: buffer over-read in iconv when processing invalid multi-byte input sequences in the EUC-KR encoding in libc-bin has very low exploit probability (EPSS 0.0357). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-33574",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.03522,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: mq_notify does not handle separately allocated thread attributes in libc-bin has very low exploit probability (EPSS 0.0352). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-45853",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.03448,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6 in zlib1g has very low exploit probability (EPSS 0.0345). Safe to defer.",
+      "affected_packages": [
+        "zlib1g@1:1.2.11.dfsg-1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25313",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.03295,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | expat: Stack exhaustion in doctype parsing in libexpat1 has very low exploit probability (EPSS 0.0330). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-4741",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.03276,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Use After Free with SSL_free_buffers in libssl1.1 has very low exploit probability (EPSS 0.0328). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-39537",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.03243,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | ncurses: heap-based buffer overflow in _nc_captoinfo() in captoinfo.c in libncursesw6 has very low exploit probability (EPSS 0.0324). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "libtinfo6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "ncurses-base@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "ncurses-bin@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-1664",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.8,
+      "epss_score": 0.0324,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | Dpkg::Source::Archive in dpkg, the Debian package management system, b ... in dpkg has very low exploit probability (EPSS 0.0324). Safe to defer.",
+      "affected_packages": [
+        "dpkg@1.19.7 -> 1.19.8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-12290",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03225,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | GNU libidn2 before 2.2.0 fails to perform the roundtrip checks specifi ... in libidn2-0 has very low exploit probability (EPSS 0.0323). Safe to defer.",
+      "affected_packages": [
+        "libidn2-0@2.0.5-1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-43680",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03203,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: use-after free caused by overeager destruction of a shared DTD in XML_ExternalEntityParserCreate in libexpat1 has very low exploit probability (EPSS 0.0320). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-0727",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.03187,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: denial of service via null dereference in libssl1.1 has very low exploit probability (EPSS 0.0319). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22826",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.03182,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in nextScaffoldPart in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0318). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22827",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.03182,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in storeAtts in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0318). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-15847",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03181,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gcc: POWER9 \"DARN\" RNG intrinsic produces repeated output in gcc-8-base has very low exploit probability (EPSS 0.0318). Safe to defer.",
+      "affected_packages": [
+        "gcc-8-base@8.3.0-6",
+        "libgcc1@1:8.3.0-6",
+        "libstdc++6@8.3.0-6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-27782",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.03095,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: TLS and SSH connection too eager reuse in libcurl4 has very low exploit probability (EPSS 0.0309). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-3817",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.03047,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | OpenSSL: Excessive time spent checking DH q parameter value in libssl1.1 has very low exploit probability (EPSS 0.0305). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-22947",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.03009,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: Server responses received before STARTTLS processed after TLS handshake in libcurl4 has very low exploit probability (EPSS 0.0301). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22825",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.02994,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: Integer overflow in lookup in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0299). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2016-9318",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.02938,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: XML External Entity vulnerability in libxml2 has very low exploit probability (EPSS 0.0294). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-27781",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.02899,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: CERTINFO never-ending busy-loop in libcurl4 has very low exploit probability (EPSS 0.0290). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-34903",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.02844,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | gpg: Signature spoofing via status line injection in gpgv has very low exploit probability (EPSS 0.0284). Safe to defer.",
+      "affected_packages": [
+        "gpgv@2.2.12-1+deb10u1 -> 2.2.12-1+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-46848",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "epss_score": 0.02843,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libtasn1: Out-of-bound access in ETYPE_OK in libtasn1-6 has very low exploit probability (EPSS 0.0284). Safe to defer.",
+      "affected_packages": [
+        "libtasn1-6@4.13-3 -> 4.13-3+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-36054",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.02814,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | krb5: Denial of service through freeing uninitialized pointer in libgssapi-krb5-2 has very low exploit probability (EPSS 0.0281). Safe to defer.",
+      "affected_packages": [
+        "libgssapi-krb5-2@1.17-3+deb10u2 -> 1.17-3+deb10u6",
+        "libk5crypto3@1.17-3+deb10u2 -> 1.17-3+deb10u6",
+        "libkrb5-3@1.17-3+deb10u2 -> 1.17-3+deb10u6",
+        "libkrb5support0@1.17-3+deb10u2 -> 1.17-3+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-43552",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.02766,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: Use-after-free triggered by an HTTP proxy deny response in libcurl4 has very low exploit probability (EPSS 0.0277). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-35942",
+      "cvss_severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "epss_score": 0.02753,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: Arbitrary read in wordexp() in libc-bin has very low exploit probability (EPSS 0.0275). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2018-12886",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.02738,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gcc: spilling of stack protection address in cfgexpand.c and function.c leads to stack-overflow protection bypass in gcc-8-base has very low exploit probability (EPSS 0.0274). Safe to defer.",
+      "affected_packages": [
+        "gcc-8-base@8.3.0-6",
+        "libgcc1@1:8.3.0-6",
+        "libstdc++6@8.3.0-6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-22576",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.02523,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: OAUTH2 bearer bypass in connection re-use in libcurl4 has very low exploit probability (EPSS 0.0252). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-37750",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.02505,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | krb5: NULL pointer dereference in process_tgs_req() in kdc/do_tgs_req.c via a FAST inner body that lacks server field in libgssapi-krb5-2 has very low exploit probability (EPSS 0.0250). Safe to defer.",
+      "affected_packages": [
+        "libgssapi-krb5-2@1.17-3+deb10u2 -> 1.17-3+deb10u3",
+        "libk5crypto3@1.17-3+deb10u2 -> 1.17-3+deb10u3",
+        "libkrb5-3@1.17-3+deb10u2 -> 1.17-3+deb10u3",
+        "libkrb5support0@1.17-3+deb10u2 -> 1.17-3+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-2309",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.02448,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | lxml: NULL Pointer Dereference in lxml in libxml2 has very low exploit probability (EPSS 0.0245). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-27534",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.0244,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: SFTP path ~ resolving discrepancy in libcurl4 has very low exploit probability (EPSS 0.0244). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u9"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-40674",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.02401,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: a use-after-free in the doContent function in xmlparse.c in libexpat1 has very low exploit probability (EPSS 0.0240). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-33560",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.0237,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libgcrypt: mishandles ElGamal encryption because it lacks exponent blinding to address a side-channel attack against mpi_powm in libgcrypt20 has very low exploit probability (EPSS 0.0237). Safe to defer.",
+      "affected_packages": [
+        "libgcrypt20@1.8.4-5+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-19189",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.02294,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | ncurses: Heap buffer overflow in postprocess_terminfo function in tinfo/parse_entry.c:997 in libncursesw6 has very low exploit probability (EPSS 0.0229). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u4",
+        "libtinfo6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u4",
+        "ncurses-base@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u4",
+        "ncurses-bin@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-2509",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.02269,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gnutls: Double free during gnutls_pkcs7_verify in libgnutls30 has very low exploit probability (EPSS 0.0227). Safe to defer.",
+      "affected_packages": [
+        "libgnutls30@3.6.7-4+deb10u7 -> 3.6.7-4+deb10u9"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-28085",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.02242,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | util-linux: CVE-2024-28085: wall: escape sequence injection in bsdutils has very low exploit probability (EPSS 0.0224). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "fdisk@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libblkid1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libfdisk1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libmount1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libsmartcols1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libuuid1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "mount@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "util-linux@2.33.1-0.1 -> 2.33.1-0.1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-28322",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.7,
+      "epss_score": 0.02211,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: more POST-after-PUT confusion in libcurl4 has very low exploit probability (EPSS 0.0221). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-27533",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.8,
+      "epss_score": 0.02156,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | curl: TELNET option IAC injection in libcurl4 has very low exploit probability (EPSS 0.0216). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-52425",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.02149,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | expat: parsing large tokens can trigger a denial of service in libexpat1 has very low exploit probability (EPSS 0.0215). Safe to defer.",
+      "affected_packages": [
+        "libexpat1@2.2.6-2+deb10u1 -> 2.2.6-2+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-27774",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.7,
+      "epss_score": 0.0201,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: credential leak on redirect in libcurl4 has very low exploit probability (EPSS 0.0201). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-2953",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.01999,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | openldap: null pointer dereference in  ber_memalloc_x  function in libldap-2.4-2 has very low exploit probability (EPSS 0.0200). Safe to defer.",
+      "affected_packages": [
+        "libldap-2.4-2@2.4.47+dfsg-3+deb10u6",
+        "libldap-common@2.4.47+dfsg-3+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-4209",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01964,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | GnuTLS: Null pointer dereference in MD_UPDATE in libgnutls30 has very low exploit probability (EPSS 0.0196). Safe to defer.",
+      "affected_packages": [
+        "libgnutls30@3.6.7-4+deb10u7 -> 3.6.7-4+deb10u9"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-4813",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01926,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: potential use-after-free in gaih_inet() in libc-bin has very low exploit probability (EPSS 0.0193). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10",
+        "libc6@2.28-10"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-28321",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01806,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: IDN wildcard match may lead to Improper Cerificate Validation in libcurl4 has very low exploit probability (EPSS 0.0181). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u7"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-27535",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01803,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: FTP too eager connection reuse in libcurl4 has very low exploit probability (EPSS 0.0180). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0465",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.01772,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Invalid certificate policies in leaf certificates are silently ignored in libssl1.1 has very low exploit probability (EPSS 0.0177). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0466",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.3,
+      "epss_score": 0.01772,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | openssl: Certificate policy check not enabled in libssl1.1 has very low exploit probability (EPSS 0.0177). Safe to defer.",
+      "affected_packages": [
+        "libssl1.1@1.1.1d-0+deb10u7 -> 1.1.1n-0+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-27536",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01758,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: GSS delegation too eager connection re-use in libcurl4 has very low exploit probability (EPSS 0.0176). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-23916",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01742,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: HTTP multi-header compression denial of service in libcurl4 has very low exploit probability (EPSS 0.0174). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-3997",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.01735,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | systemd: Uncontrolled recursion in systemd-tmpfiles when removing files in libsystemd0 has very low exploit probability (EPSS 0.0174). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-46218",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01685,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: information disclosure by exploiting a mixed case flaw in libcurl4 has very low exploit probability (EPSS 0.0169). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-0553",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.01614,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gnutls: incomplete fix for CVE-2023-5981 in libgnutls30 has very low exploit probability (EPSS 0.0161). Safe to defer.",
+      "affected_packages": [
+        "libgnutls30@3.6.7-4+deb10u7 -> 3.6.7-4+deb10u12"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-4806",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01606,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: potential use-after-free in getaddrinfo() in libc-bin has very low exploit probability (EPSS 0.0161). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10",
+        "libc6@2.28-10"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2018-7169",
+      "cvss_severity": "LOW",
+      "cvss_score": 5.3,
+      "epss_score": 0.01566,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | shadow-utils: newgidmap allows unprivileged user to drop supplementary groups potentially allowing privilege escalation in login has very low exploit probability (EPSS 0.0157). Safe to defer.",
+      "affected_packages": [
+        "login@1:4.5-1.1",
+        "passwd@1:4.5-1.1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-31484",
+      "cvss_severity": "HIGH",
+      "cvss_score": 8.1,
+      "epss_score": 0.01548,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | perl: CPAN.pm does not verify TLS certificates when downloading distributions over HTTPS in perl-base has very low exploit probability (EPSS 0.0155). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.28.1-6+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-25147",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01469,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | apr-util: out-of-bounds writes in the apr_base64 in libaprutil1 has very low exploit probability (EPSS 0.0147). Safe to defer.",
+      "affected_packages": [
+        "libaprutil1@1.6.1-4 -> 1.6.1-4+deb10u1",
+        "libaprutil1-ldap@1.6.1-4 -> 1.6.1-4+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-1304",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.01465,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | e2fsprogs: out-of-bounds read/write via crafted filesystem in e2fsprogs has very low exploit probability (EPSS 0.0146). Safe to defer.",
+      "affected_packages": [
+        "e2fsprogs@1.44.5-1+deb10u3",
+        "libcom-err2@1.44.5-1+deb10u3",
+        "libext2fs2@1.44.5-1+deb10u3",
+        "libss2@1.44.5-1+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-0361",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.4,
+      "epss_score": 0.01453,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gnutls: timing side-channel in the TLS RSA key exchange code in libgnutls30 has very low exploit probability (EPSS 0.0145). Safe to defer.",
+      "affected_packages": [
+        "libgnutls30@3.6.7-4+deb10u7 -> 3.6.7-4+deb10u10"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-27538",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.01451,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | curl: SSH connection too eager reuse still in libcurl4 has very low exploit probability (EPSS 0.0145). Safe to defer.",
+      "affected_packages": [
+        "libcurl4@7.64.0-4+deb10u2 -> 7.64.0-4+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-5981",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.01415,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | gnutls: timing side-channel in the RSA-PSK authentication in libgnutls30 has very low exploit probability (EPSS 0.0141). Safe to defer.",
+      "affected_packages": [
+        "libgnutls30@3.6.7-4+deb10u7 -> 3.6.7-4+deb10u11"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2016-3709",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.1,
+      "epss_score": 0.01352,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: Incorrect server side include parsing can lead to XSS in libxml2 has very low exploit probability (EPSS 0.0135). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-29458",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.1,
+      "epss_score": 0.01341,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | ncurses: segfaulting OOB read in libncursesw6 has very low exploit probability (EPSS 0.0134). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u3",
+        "libtinfo6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u3",
+        "ncurses-base@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u3",
+        "ncurses-bin@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-25062",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.01314,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libxml2: use-after-free in XMLReader in libxml2 has very low exploit probability (EPSS 0.0131). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-33599",
+      "cvss_severity": "HIGH",
+      "cvss_score": 0.0,
+      "epss_score": 0.0131,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | glibc: stack-based buffer overflow in netgroup cache in libc-bin has very low exploit probability (EPSS 0.0131). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u4",
+        "libc6@2.28-10 -> 2.28-10+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-29469",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01309,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: Hashing of empty dict strings isn't deterministic in libxml2 has very low exploit probability (EPSS 0.0131). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-28484",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01245,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: NULL dereference in xmlSchemaFixupComplexType in libxml2 has very low exploit probability (EPSS 0.0124). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2 -> 2.9.4+dfsg1-7+deb10u6"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-33600",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 0.0,
+      "epss_score": 0.01216,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: null pointer dereferences after failed netgroup cache insertion in libc-bin has very low exploit probability (EPSS 0.0122). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u4",
+        "libc6@2.28-10 -> 2.28-10+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-21913",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.01213,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | icu: Use after free in pkg_createWithAssemblyCode function in tools/pkgdata/pkgdata.cpp in libicu63 has very low exploit probability (EPSS 0.0121). Safe to defer.",
+      "affected_packages": [
+        "libicu63@63.1-6+deb10u1 -> 63.1-6+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-22218",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.5,
+      "epss_score": 0.01155,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | libssh2: use-of-uninitialized-value in _libssh2_transport_read in libssh2-1 has very low exploit probability (EPSS 0.0115). Safe to defer.",
+      "affected_packages": [
+        "libssh2-1@1.8.0-2.1 -> 1.8.0-2.1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-39615",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01079,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | libxml2: crafted xml can cause global buffer overflow in libxml2 has very low exploit probability (EPSS 0.0108). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-14855",
+      "cvss_severity": "LOW",
+      "cvss_score": 7.5,
+      "epss_score": 0.01077,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | gnupg2: OpenPGP Key Certification Forgeries with SHA-1 in gpgv has very low exploit probability (EPSS 0.0108). Safe to defer.",
+      "affected_packages": [
+        "gpgv@2.2.12-1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-33601",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.01075,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | glibc: netgroup cache may terminate daemon on memory allocation failure in libc-bin has very low exploit probability (EPSS 0.0107). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u4",
+        "libc6@2.28-10 -> 2.28-10+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-26604",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.01051,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated HIGH->LOW: image not deployed in cluster | systemd: privilege escalation via the less pager in libsystemd0 has very low exploit probability (EPSS 0.0105). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8 -> 241-7~deb10u9",
+        "libudev1@241-7~deb10u8 -> 241-7~deb10u9"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-50495",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.01037,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "de-escalated MEDIUM->LOW: image not deployed in cluster | ncurses: segmentation fault via _nc_wrap_entry() in libncursesw6 has very low exploit probability (EPSS 0.0104). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.1+20181013-2+deb10u2",
+        "libtinfo6@6.1+20181013-2+deb10u2",
+        "ncurses-base@6.1+20181013-2+deb10u2",
+        "ncurses-bin@6.1+20181013-2+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-29491",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00979,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "ncurses: Local users can trigger security-relevant memory corruption via malformed data in libncursesw6 has very low exploit probability (EPSS 0.0098). Safe to defer.",
+      "affected_packages": [
+        "libncursesw6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "libtinfo6@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "ncurses-base@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5",
+        "ncurses-bin@6.1+20181013-2+deb10u2 -> 6.1+20181013-2+deb10u5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-45322",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.5,
+      "epss_score": 0.00965,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libxml2: use-after-free in xmlUnlinkNode() in tree.c in libxml2 has very low exploit probability (EPSS 0.0097). Safe to defer.",
+      "affected_packages": [
+        "libxml2@2.9.4+dfsg1-7+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-27618",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.0095,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: iconv when processing invalid multi-byte input sequences fails to advance the input state, which could result in an infinite loop in libc-bin has very low exploit probability (EPSS 0.0095). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-3843",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.0094,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "public exploit code exists | systemd: services with DynamicUser can create SUID/SGID binaries in libsystemd0 has very low exploit probability (EPSS 0.0094). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-3844",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00915,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "public exploit code exists | systemd: services with DynamicUser can get new privileges and create SGID binaries in libsystemd0 has very low exploit probability (EPSS 0.0092). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-16156",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00858,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "perl-CPAN: Bypass of verification of signatures in CHECKSUMS files in perl-base has very low exploit probability (EPSS 0.0086). Safe to defer.",
+      "affected_packages": [
+        "perl-base@5.28.1-6+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-7008",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.9,
+      "epss_score": 0.00842,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd-resolved: Unsigned name response in signed zone is not refused when DNSSEC=yes in libsystemd0 has very low exploit probability (EPSS 0.0084). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-4415",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00823,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: local information leak due to systemd-coredump not respecting fs.suid_dumpable kernel setting in libsystemd0 has very low exploit probability (EPSS 0.0082). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8",
+        "libudev1@241-7~deb10u8"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-3999",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7.8,
+      "epss_score": 0.00809,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Off-by-one buffer overflow/underflow in getcwd() in libc-bin has very low exploit probability (EPSS 0.0081). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-10029",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00764,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: stack corruption from crafted input in cosl, sinl, sincosl, and tanl functions in libc-bin has very low exploit probability (EPSS 0.0076). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-37600",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00661,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "util-linux: integer overflow can lead to buffer overflow in get_sem_elements() in sys-utils/ipcutils.c in bsdutils has very low exploit probability (EPSS 0.0066). Safe to defer.",
+      "affected_packages": [
+        "bsdutils@1:2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "fdisk@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libblkid1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libfdisk1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libmount1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libsmartcols1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "libuuid1@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "mount@2.33.1-0.1 -> 2.33.1-0.1+deb10u1",
+        "util-linux@2.33.1-0.1 -> 2.33.1-0.1+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-36086",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00592,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libsepol: use-after-free in cil_reset_classpermission() in libsepol1 has very low exploit probability (EPSS 0.0059). Safe to defer.",
+      "affected_packages": [
+        "libsepol1@2.8-1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-1752",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7,
+      "epss_score": 0.00549,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: use-after-free in glob() function when expanding ~user in libc-bin has very low exploit probability (EPSS 0.0055). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-13627",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 6.3,
+      "epss_score": 0.00545,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libgcrypt: ECDSA timing attack allowing private key leak in libgcrypt20 has very low exploit probability (EPSS 0.0054). Safe to defer.",
+      "affected_packages": [
+        "libgcrypt20@1.8.4-5+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2020-1751",
+      "cvss_severity": "HIGH",
+      "cvss_score": 7,
+      "epss_score": 0.00537,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: array overflow in backtrace functions for powerpc in libc-bin has very low exploit probability (EPSS 0.0054). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10",
+        "libc6@2.28-10"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-36087",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00475,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libsepol: heap-based buffer overflow in ebitmap_match_any() in libsepol1 has very low exploit probability (EPSS 0.0047). Safe to defer.",
+      "affected_packages": [
+        "libsepol1@2.8-1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-22365",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00459,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "pam: allowing unprivileged user to block another user namespace in libpam-modules has very low exploit probability (EPSS 0.0046). Safe to defer.",
+      "affected_packages": [
+        "libpam-modules@1.3.1-5",
+        "libpam-modules-bin@1.3.1-5",
+        "libpam-runtime@1.3.1-5",
+        "libpam0g@1.3.1-5"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-36084",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00456,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libsepol: use-after-free in __cil_verify_classperms() in libsepol1 has very low exploit probability (EPSS 0.0046). Safe to defer.",
+      "affected_packages": [
+        "libsepol1@2.8-1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-36085",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00453,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "libsepol: use-after-free in __cil_verify_classperms() in libsepol1 has very low exploit probability (EPSS 0.0045). Safe to defer.",
+      "affected_packages": [
+        "libsepol1@2.8-1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2022-3821",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00443,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "systemd: buffer overrun in format_timespan() function in libsystemd0 has very low exploit probability (EPSS 0.0044). Safe to defer.",
+      "affected_packages": [
+        "libsystemd0@241-7~deb10u8 -> 241-7~deb10u10",
+        "libudev1@241-7~deb10u8 -> 241-7~deb10u10"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2016-2781",
+      "cvss_severity": "LOW",
+      "cvss_score": 6.5,
+      "epss_score": 0.00428,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "coreutils: Non-privileged session can escape to the parent session in chroot in coreutils has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "coreutils@8.30-3"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-29383",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00426,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "shadow: Improper input validation in shadow-utils package utility chfn in login has very low exploit probability (EPSS 0.0043). Safe to defer.",
+      "affected_packages": [
+        "login@1:4.5-1.1",
+        "passwd@1:4.5-1.1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2019-19126",
+      "cvss_severity": "LOW",
+      "cvss_score": 3.3,
+      "epss_score": 0.00411,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: LD_PREFER_MAP_32BIT_EXEC not ignored in setuid binaries in libc-bin has very low exploit probability (EPSS 0.0041). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2024-33602",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00403,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: netgroup cache assumes NSS callback uses in-buffer strings in libc-bin has very low exploit probability (EPSS 0.0040). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u4",
+        "libc6@2.28-10 -> 2.28-10+deb10u4"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2021-27645",
+      "cvss_severity": "LOW",
+      "cvss_score": 2.5,
+      "epss_score": 0.0039,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "glibc: Use-after-free in addgetnetgrentX function in netgroupcache.c in libc-bin has very low exploit probability (EPSS 0.0039). Safe to defer.",
+      "affected_packages": [
+        "libc-bin@2.28-10 -> 2.28-10+deb10u2",
+        "libc6@2.28-10 -> 2.28-10+deb10u2"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-39804",
+      "cvss_severity": "LOW",
+      "cvss_score": 0.0,
+      "epss_score": 0.00283,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "tar: Incorrectly handled extension attributes in PAX archives can lead to a crash in tar has very low exploit probability (EPSS 0.0028). Safe to defer.",
+      "affected_packages": [
+        "tar@1.30+dfsg-6 -> 1.30+dfsg-6+deb10u1"
+      ]
+    },
+    {
+      "container_image": "httpd:2.4.49",
+      "cve_id": "CVE-2023-4641",
+      "cvss_severity": "MEDIUM",
+      "cvss_score": 5.5,
+      "epss_score": 0.00256,
+      "kev_status": false,
+      "ssvc_decision": "Track",
+      "priority": "LOW",
+      "decision_rationale": "shadow-utils: possible password leak during passwd(1) change in login has very low exploit probability (EPSS 0.0026). Safe to defer.",
+      "affected_packages": [
+        "login@1:4.5-1.1",
+        "passwd@1:4.5-1.1"
+      ]
+    }
+  ],
+  "context_source": "discovered",
+  "context": {
+    "available": true,
+    "deployed": false,
+    "image": "httpd:2.4.49"
+  }
+}

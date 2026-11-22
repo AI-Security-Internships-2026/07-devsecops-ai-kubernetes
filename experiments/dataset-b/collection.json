@@ -1,0 +1,23 @@
+{
+  "collected_at": "2026-11-22T07:21:49+00:00",
+  "scenarios_collected": [
+    "baseline",
+    "baseline-httpd",
+    "baseline-python",
+    "exposed-nodeport",
+    "exposed-loadbalancer",
+    "privileged-internal",
+    "not-deployed",
+    "runtime-attributable",
+    "runtime-unattributable",
+    "language-packages",
+    "exposed-privileged",
+    "context-unavailable",
+    "context-stale-exposure",
+    "context-conflicting-absence",
+    "runtime-unattributable-critical"
+  ],
+  "scenarios_failed": [],
+  "runtime_enabled": true,
+  "git_commit": "4a61dce233e23caa4c891b324bd587df81edda24"
+}

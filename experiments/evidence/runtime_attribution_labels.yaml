@@ -1,158 +1,112 @@
-# Expected package ownership for the committed Falco capture (issue #25).
+# Expected package ownership for the committed runtime evidence (issue #25).
 #
 # WHY THIS FILE EXISTS
 # --------------------
 # Issue #25 asks for attribution accuracy computed against "independently verified
 # expected package ownership". Accuracy measured against the attributor's own output
-# would be circular, so the expected answer has to be written down separately, derived
-# from something other than the attributor.
+# would be circular, so the expected answer is written down separately, derived from
+# something other than the attributor: distribution package ownership of the binary that
+# executed. Falco reports `proc_exepath`; the distribution knows which package ships that
+# path. That is a fact about the image, established without reference to any CVE, finding
+# or decision this project makes.
 #
-# The independent source is distribution package ownership of the executing binary.
-# Falco reports `proc_exepath`; the distribution knows which package ships that path.
-# That mapping is a fact about the image, established without reference to any CVE, any
-# finding or any decision this project makes.
-#
-# VERIFICATION STATUS — READ THIS BEFORE QUOTING ANY NUMBER FROM IT
-# -----------------------------------------------------------------
-# Every label below carries `verified`. A label is `verified: true` only once the
-# recorded `verify` command has actually been run inside the image and its output
-# recorded in `verified_output`. Labels marked `verified: false` are asserted from
-# distribution packaging conventions and are explicitly open to correction — they are
-# good enough to compute a provisional rate, and not good enough to publish one.
-#
-# Regenerate and verify on a machine with the images available:
+# VERIFICATION
+# ------------
+# Each label records the command that checks it inside the image. Running
 #     python scripts/verify_attribution_labels.py
+# executes every one, records what it returned, and writes
+#     experiments/evidence/runtime_attribution_labels.verification.json
+# A label counts as verified only if that file shows its command returned the expected
+# package. This file states the expectation; the verification file is the evidence. They
+# are kept apart so the hand-written reasoning below is never overwritten by a tool.
 #
-# A LABEL IS ABOUT ONE IMAGE
-# --------------------------
-# `/bin/cat` is coreutils on a Debian image and busybox on a busybox image. The same
-# path therefore appears more than once with different expectations, keyed by image.
-# Collapsing them would bake a wrong answer into the ground truth.
+# SCOPE
+# -----
+# Labels cover the alerts in the committed evidence: the Dataset B runtime scenarios and
+# the runtime escalation experiment, all provoked in pods this project deployed. The
+# September capture's labels are gone with that capture, which recorded processes from
+# other users' containers on the shared host; see experiments/evidence/MANIFEST.md.
 #
-# `expected_package: null` means the alert should NOT be attributed to any package of
-# the image under evaluation — the conservative expectation, and the one that matters
-# most, because a false attribution escalates a finding on evidence that has nothing to
-# do with it.
+# `expected_package: null` means the alert must NOT be attributed to any package -- the
+# conservative expectation, and the one that matters most, because a false attribution
+# escalates a finding on evidence that has nothing to do with it.
+#
+# Images are matched after normalisation (registry and library/ prefix dropped), because
+# k3d reports docker.io/library/nginx where other runtimes report nginx.
 
 labels:
 
-  # ---------------------------------------------------------- resolved container image
-  - signature:
-      rule: Read sensitive file untrusted
-      process: cat
-      exepath: /usr/bin/cat
-      image: redis:6.2
-    expected_package: coreutils
-    basis: Debian 11 (bullseye); coreutils ships /usr/bin/cat
-    verify: docker run --rm --entrypoint dpkg redis:6.2 -S /usr/bin/cat
-    verified: false
-    note: >-
-      The textbook positive case: a real alert, a real executing binary, and a package
-      that genuinely appears in this image's findings.
-
+  # ------------------------------------------------- default ruleset (Dataset B)
   - signature:
       rule: Read sensitive file untrusted
       process: cat
       exepath: /bin/cat
       image: nginx:1.21
     expected_package: coreutils
-    basis: >-
-      Debian 11 (bullseye); coreutils ships /usr/bin/cat and /bin is a symlink to /usr/bin
-      under merged-/usr, so /bin/cat resolves to the same file
+    case: binary
+    basis: Debian coreutils ships cat; WARNING tier, so attributable but cannot escalate
     verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /bin/cat
-    verified: false
-
-  - signature:
-      rule: Read sensitive file untrusted
-      process: cat
-      exepath: /usr/bin/cat
-      image: vuln-demo:1.0
-    expected_package: coreutils
-    basis: Debian-based image; coreutils ships /usr/bin/cat
-    verify: docker run --rm --entrypoint dpkg vuln-demo:1.0 -S /usr/bin/cat
-    verified: false
-
-  - signature:
-      rule: Read sensitive file untrusted
-      process: cat
-      exepath: /bin/cat
-      image: busybox:1.35
-    expected_package: busybox
-    basis: >-
-      busybox image; /bin/cat is a symlink to /bin/busybox, so the owning package is
-      busybox and NOT coreutils
-    verify: docker run --rm busybox:1.35 ls -l /bin/cat
-    verified: false
-    note: >-
-      Deliberately kept even though busybox:1.35 has no committed scan. An attributor
-      that maps /bin/cat to coreutils everywhere would be wrong here, and the label
-      records that in advance of the measurement rather than after it.
-
-  # -------------------------------------------------------- unresolved container image
-  #
-  # Falco emitted no container image for these. An alert that cannot be tied to a
-  # container is not evidence about any particular image's findings, so the expected
-  # attribution against any image under evaluation is "none". The shipped pipeline never
-  # sees them — `alerts_for_image` requires a resolved, matching image — and that is the
-  # behaviour these labels confirm is correct rather than incidental.
 
   - signature:
       rule: Drop and execute new binary in container
-      process: mount
-      exepath: /usr/bin/mount
-      image: ""
+      process: kcavp-dropped
+      exepath: /tmp/kcavp-dropped
+      image: nginx:1.21
     expected_package: null
-    expected_package_if_image_resolved: mount
+    case: unattributable
     basis: >-
-      No container image resolved, so this is evidence about some other workload. Were
-      the image known and Debian-based, /usr/bin/mount is shipped by the `mount` binary
-      package (built from the util-linux source, but a separate package), NOT by
-      util-linux itself
-    verify: docker run --rm --entrypoint dpkg debian:11 -S /usr/bin/mount
-    verified: false
-    note: >-
-      One of only two critical-tier alerts in the capture. Both are unattributable for
-      this reason, which is the direct cause of the zero escalations reported in Dataset
-      B — not a failure of the attribution rule.
+      A copy of /bin/sh written to /tmp at run time and executed. No package owns that
+      path. Attributing it to dash -- the package whose binary it copies -- would be
+      matching a file's contents to a package by origin, not by ownership.
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /tmp/kcavp-dropped
+
+  # ---------------------------- incubating ruleset (runtime escalation experiment)
+  - signature:
+      rule: Write below binary dir
+      process: curl
+      exepath: /usr/bin/curl
+      image: nginx:1.21
+    expected_package: curl
+    case: binary
+    basis: Debian curl ships /usr/bin/curl. It links libcurl4, which is NOT expected
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/curl
 
   - signature:
-      rule: Drop and execute new binary in container
-      process: umount
-      exepath: /usr/bin/umount
-      image: ""
-    expected_package: null
-    expected_package_if_image_resolved: mount
-    basis: >-
-      No container image resolved. /usr/bin/umount is shipped by the `mount` package on
-      Debian, for the same reason as /usr/bin/mount
-    verify: docker run --rm --entrypoint dpkg debian:11 -S /usr/bin/umount
-    verified: false
-
-  - signature:
-      rule: Read sensitive file untrusted
-      process: pg_isready
+      rule: Write below binary dir
+      process: perl
       exepath: /usr/bin/perl
-      image: ""
-    expected_package: null
-    expected_package_if_image_resolved: perl-base
-    basis: >-
-      No container image resolved. The process NAME is pg_isready but the executing
-      binary is /usr/bin/perl, which Debian ships in perl-base — so an attributor reading
-      the exepath rather than the process name would be right about the package and still
-      wrong to apply it to an unrelated image
-    verify: docker run --rm --entrypoint dpkg debian:11 -S /usr/bin/perl
-    verified: false
+      image: nginx:1.21
+    expected_package: perl-base
+    case: language-runtime
+    basis: Debian ships /usr/bin/perl in perl-base, not in a package named perl
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/perl
 
   - signature:
-      rule: Redirect STDOUT/STDIN to Network Connection in Container
-      process: bash
-      exepath: /usr/bin/bash
-      image: ""
-    expected_package: null
-    expected_package_if_image_resolved: bash
-    basis: No container image resolved. /usr/bin/bash is shipped by the bash package
-    verify: docker run --rm --entrypoint dpkg debian:11 -S /usr/bin/bash
-    verified: false
-    note: >-
-      Notice priority, below the escalation tier in any case. Recorded so the capture's
-      unattributed rate counts it rather than quietly excluding it.
+      rule: Write below binary dir
+      process: openssl
+      exepath: /usr/bin/openssl
+      image: nginx:1.21
+    expected_package: openssl
+    case: binary
+    basis: Debian openssl ships /usr/bin/openssl. It links libssl1.1, which is NOT expected
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/openssl
+
+  - signature:
+      rule: Write below binary dir
+      process: touch
+      exepath: /usr/bin/touch
+      image: nginx:1.21
+    expected_package: coreutils
+    case: binary
+    basis: Debian coreutils ships touch
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/touch
+
+  - signature:
+      rule: Write below binary dir
+      process: cp
+      exepath: /usr/bin/cp
+      image: nginx:1.21
+    expected_package: coreutils
+    case: binary
+    basis: Debian coreutils ships cp
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/cp
