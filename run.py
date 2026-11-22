@@ -63,7 +63,8 @@ def cmd_pipeline(args):
                  use_exploit_db=not args.no_exploit, falco_path=args.falco,
                  falco_live=args.falco_live, gatekeeper=args.gatekeeper,
                  context_override=override,
-                 falco_workload=getattr(args, "falco_workload", None))
+                 falco_workload=getattr(args, "falco_workload", None),
+                 falco_since_seconds=getattr(args, "falco_since_seconds", None))
 
 
 def cmd_db_setup(args):
@@ -341,6 +342,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="also emit OPA Gatekeeper policy YAML from the triage result")
     pl.add_argument("--context-override-json", default=None, metavar="JSON",
                     help=argparse.SUPPRESS)   # Dataset B harness only; see src/pipeline.py
+    pl.add_argument("--falco-since-seconds", type=int, default=None,
+                    help=argparse.SUPPRESS)   # Dataset B harness only; isolates runs
     pl.add_argument("--falco-workload", default=None, metavar="DEPLOYMENT",
                     help=argparse.SUPPRESS)   # Dataset B harness only; isolates scenarios
     pl.set_defaults(func=cmd_pipeline)

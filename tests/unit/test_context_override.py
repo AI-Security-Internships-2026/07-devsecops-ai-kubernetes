@@ -346,3 +346,11 @@ class TestRuntimeEvidenceIsIsolatedPerScenario:
         passed = {c[c.index("--falco-workload") + 1]
                   for c in commands if "--falco-workload" in c}
         assert passed == runtime_scenarios
+
+        # Every runtime read is also bounded to its own run. A re-run deploys pods from
+        # an identical template -- same replicaset hash -- so the workload filter alone
+        # admitted the alerts an earlier collection of the same scenario left in the log.
+        windows = [int(c[c.index("--falco-since-seconds") + 1])
+                   for c in commands if "--falco-workload" in c]
+        assert len(windows) == len(runtime_scenarios)
+        assert all(w > 0 for w in windows)

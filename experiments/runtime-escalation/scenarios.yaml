@@ -1,0 +1,107 @@
+# Runtime escalation experiment -- issue #25, end-to-end evaluation.
+#
+# PRE-REGISTRATION. Written on 2026-11-22, after the default-ruleset census and before
+# this matrix was collected. Expectations are not edited after a result is seen.
+#
+# WHY THIS IS A SEPARATE EXPERIMENT FROM DATASET B
+# -----------------------------------------------
+# Dataset B runs under Falco's DEFAULT ruleset, which is what an operator gets. On
+# Falco 0.45.2 that ruleset has 25 rules and none at Error; its three Critical rules are
+# release_agent container escape, drop-and-execute of a new binary, and fileless
+# execution via memfd_create. Each fires on code that is, by construction, not an
+# installed package's file. So under the default ruleset an alert that is both
+# critical-tier AND attributable to a package cannot occur, and runtime escalation is
+# structurally impossible -- not unlikely, impossible. (See
+# experiments/evidence/falco_ruleset_census_default.json.)
+#
+# Demonstrating the decision impact therefore needs a non-default configuration. This
+# experiment enables Falco's OFFICIAL incubating ruleset, unmodified, at the priorities
+# Falco itself assigns. Nothing here raises an alert's priority. That is the difference
+# from the earlier mechanism check, which varied the priority field by hand and was
+# rightly not accepted as evidence of a live escalation.
+#
+# THE THREE CONDITIONS
+# --------------------
+# An escalation needs all three at once: a critical-tier alert; attributable to a package
+# the finding affects; on a finding sitting at HIGH. The two scenarios below differ in
+# exactly one of them -- condition 3 -- so the contrast isolates it.
+#
+# KNOWN LIMITATIONS, STATED BEFORE THE RUN
+# ----------------------------------------
+#   * Shared libraries are not followed. A curl alert attributes to the `curl` package,
+#     not to `libcurl4`, although curl executes libcurl4. libcurl4's HIGH findings are
+#     therefore predicted NOT to escalate. The same holds for openssl and libssl1.1.
+#   * The name of a file being written is itself treated as attribution evidence. The
+#     triggers write to names that match no package, so this cannot affect this run, but
+#     a write to e.g. /usr/bin/openssl-x would be attributed to openssl by filename.
+#
+# Collect with the incubating ruleset loaded:
+#   python scripts/build_dataset_b.py --scenarios experiments/runtime-escalation/scenarios.yaml \
+#       --out-dir experiments/runtime-escalation collect --runtime
+
+scenarios:
+
+  - name: baseline-esc
+    image: nginx:1.21
+    compare_to: baseline-esc
+    namespace: runtime-esc
+    description: Deployed, internal-only, unprivileged; no runtime action
+    expect: unchanged
+    deployed: true
+    exposed: false
+    privileged: false
+    rationale: >-
+      The reference. Identical deployment to the runtime scenarios, so the only
+      difference between them is the provoked runtime evidence.
+
+  - name: runtime-error-high
+    image: nginx:1.21
+    compare_to: baseline-esc
+    namespace: runtime-esc
+    description: Error-tier writes below /usr/bin by binaries whose packages carry HIGH findings
+    expect: escalate
+    deployed: true
+    exposed: false
+    privileged: false
+    runtime_actions:
+      - action: write-below-binary-dir-curl
+        command: ["sh", "-c", "curl -s -o /usr/bin/kcavp-curl file:///etc/hostname; rm -f /usr/bin/kcavp-curl"]
+        attributed_package: curl
+        expect_falco_rule: Write below binary dir
+      - action: write-below-binary-dir-perl
+        command: ["sh", "-c", "perl -e 'open F,q{>/usr/bin/kcavp-perl};close F'; rm -f /usr/bin/kcavp-perl"]
+        attributed_package: perl-base
+        expect_falco_rule: Write below binary dir
+      - action: write-below-binary-dir-openssl
+        command: ["sh", "-c", "openssl rand -out /usr/bin/kcavp-openssl 8; rm -f /usr/bin/kcavp-openssl"]
+        attributed_package: openssl
+        expect_falco_rule: Write below binary dir
+    rationale: >-
+      All three conditions met. The prediction is precise and falsifiable: exactly the
+      findings that sit at HIGH in the reference AND list curl, perl-base or openssl
+      among their affected packages escalate to CRITICAL, and no other finding on the
+      image moves. The predicted set is computed from the reference scan before this
+      scenario's result is read, and written to predicted_escalations.json. A finding
+      escalating outside that set is a false escalation; one inside it failing to move
+      is a missed one. libcurl4 and libssl1.1 findings are predicted not to move.
+
+  - name: runtime-error-no-high
+    image: nginx:1.21
+    compare_to: baseline-esc
+    namespace: runtime-esc
+    description: Error-tier writes below /bin by coreutils, whose findings are not at HIGH
+    expect: unchanged
+    deployed: true
+    exposed: false
+    privileged: false
+    runtime_actions:
+      - action: write-below-binary-dir-coreutils
+        command: ["sh", "-c", "touch /bin/kcavp-probe; cp /bin/sh /bin/kcavp-probe2; rm -f /bin/kcavp-probe /bin/kcavp-probe2"]
+        attributed_package: coreutils
+        expect_falco_rule: Write below binary dir
+    rationale: >-
+      Conditions 1 and 2 met, condition 3 not: the alert is Error-tier and attributes to
+      coreutils, but no coreutils finding on nginx:1.21 sits at HIGH, and the runtime
+      rule lifts HIGH only. Nothing may move. This is the contrast that shows the third
+      condition is real -- the same rule, the same tier, a correct attribution, and no
+      escalation, because the rule re-ranks the actionable set rather than enlarging it.

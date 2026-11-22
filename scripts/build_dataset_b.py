@@ -270,6 +270,9 @@ def cmd_collect(args):
     collected, failed = [], []
     for s in scenarios:
         print(f"\n=== {s.name} ({s.image}) " + "=" * max(4, 44 - len(s.name)))
+        # Recorded before anything is deployed: runtime evidence older than this belongs
+        # to some other run, even when it comes from a pod of the same Deployment.
+        scenario_started = time.time()
 
         if s.deployed:
             ok, msg = apply_scenario(s)
@@ -304,11 +307,16 @@ def cmd_collect(args):
         if override:
             print(f"[*] context override: engine receives {s.context_override}, "
                   f"not what the cluster reports")
-        # Runtime evidence is isolated to this scenario's own pods. Falco's log outlives
-        # any one scenario and several share an image, so without this a scenario would
-        # inherit the alerts provoked in every scenario collected before it.
-        runtime = (["--falco-live", "--falco-workload", s.workload_name]
-                   if (s.runtime_actions and args.runtime) else [])
+        # Runtime evidence is isolated to this scenario's own pods AND to this run.
+        # Falco's log outlives any one scenario and several share an image, so the
+        # workload filter stops a scenario inheriting the alerts provoked in the
+        # scenarios before it. A re-run deploys pods from an identical template, so the
+        # time window stops it inheriting the alerts its own earlier run left behind.
+        runtime = []
+        if s.runtime_actions and args.runtime:
+            window = int(time.time() - scenario_started) + 5
+            runtime = ["--falco-live", "--falco-workload", s.workload_name,
+                       "--falco-since-seconds", str(window)]
         rc, out, err = sh([sys.executable, "run.py", "pipeline", s.image]
                           + runtime + override,
                           timeout=args.timeout)
@@ -393,9 +401,9 @@ def cmd_score(args):
         if s.is_reference:
             print(f"    reference {s.name:<18} {s.image:<18} "
                   f"{len(decisions[s.name])} findings")
-    print(f"\n{'scenario':<24}{'expect':<14}{'n':>6}{'as expected':>13}{'wrong':>8}"
-          f"{'flat':>7}{'rate':>8}")
-    print("-" * 80)
+    print(f"\n{'scenario':<34}{'expect':<14}{'n':>6}{'as expected':>13}{'wrong':>8}"
+          f"{'flat':>7}{'rate':>8}{'movable':>9}{'of movable':>11}")
+    print("-" * 110)
 
     results = []
     for s in scenarios:
@@ -407,14 +415,14 @@ def cmd_score(args):
         rate = "n/a" if r["agreement_rate"] is None else f"{r['agreement_rate']:.1%}"
         mrate = ("n/a" if r["movable_agreement_rate"] is None
                  else f"{r['movable_agreement_rate']:.1%}")
-        print(f"{r['scenario']:<24}{r['expected_direction']:<14}"
+        print(f"{r['scenario']:<34}{r['expected_direction']:<14}"
               f"{r['findings_compared']:>6}{r['moved_as_expected']:>13}"
               f"{r['wrong_direction']:>8}{r['unchanged']:>7}{rate:>8}"
-              f"{r['movable']:>9}{mrate:>9}")
+              f"{r['movable']:>9}{mrate:>11}")
         if r["exempt_findings_compared"]:
             er = ("n/a" if r["exempt_agreement_rate"] is None
                   else f"{r['exempt_agreement_rate']:.1%}")
-            print(f"{'  └ exempt CVEs':<24}{r['exempt_expected_direction']:<14}"
+            print(f"{'  └ exempt CVEs':<34}{r['exempt_expected_direction']:<14}"
                   f"{r['exempt_findings_compared']:>6}"
                   f"{r['exempt_moved_as_expected']:>13}"
                   f"{r['exempt_wrong_direction']:>8}{r['exempt_unchanged']:>7}{er:>8}")

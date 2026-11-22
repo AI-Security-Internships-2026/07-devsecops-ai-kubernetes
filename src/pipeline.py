@@ -97,7 +97,8 @@ def pod_belongs_to(pod: str, workload: str) -> bool:
 
 
 def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str,
-                            workload: str | None = None):
+                            workload: str | None = None,
+                            since_seconds: int | None = None):
     """
     Build a callable(cve)->runtime signal dict from a Falco alert stream.
 
@@ -116,7 +117,12 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
     try:
         from src.runtime.falco_client import (
             parse_falco_stream, alerts_for_image, capture_from_cluster)
-        all_alerts = capture_from_cluster() if falco_live else parse_falco_stream(falco_path)
+        # `since_seconds` bounds a live read to recent history. Falco's log persists across
+        # runs, and a re-run deploys pods from an identical template -- the same
+        # replicaset hash -- so a workload filter alone would also admit the alerts left
+        # in the log by an earlier collection of the same scenario.
+        all_alerts = (capture_from_cluster(since_seconds=since_seconds) if falco_live
+                      else parse_falco_stream(falco_path))
         alerts = alerts_for_image(all_alerts, image)
     except Exception as e:
         print(f"[*] Falco runtime signal unavailable ({e}); continuing without it")
@@ -218,7 +224,8 @@ def _decision_provenance(context_provider, runtime_provider, use_k8s_context: bo
 def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool = True,
                  falco_path: str | None = None, falco_live: bool = False,
                  gatekeeper: bool = False, context_override: dict | None = None,
-                 falco_workload: str | None = None):
+                 falco_workload: str | None = None,
+                 falco_since_seconds: int | None = None):
     """
     Scan -> enrich -> triage for a single image. Returns the JSON report dict.
 
@@ -244,7 +251,8 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
                                                override=context_override)
     exploit_lookup = _build_exploit_lookup(use_exploit_db)
     runtime_provider = _build_runtime_provider(falco_path, falco_live, image,
-                                               workload=falco_workload)
+                                               workload=falco_workload,
+                                               since_seconds=falco_since_seconds)
     report_md, report_json = run_triage(
         str(epss_path),
         context_provider=context_provider,
@@ -261,6 +269,8 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
                                       use_k8s_context, context_override)
     if falco_workload:
         provenance["runtime_workload"] = falco_workload
+    if falco_since_seconds:
+        provenance["runtime_since_seconds"] = falco_since_seconds
     run_path = write_triage_run(report_json, image,
                                path=config.RESULTS_DIR / f"triage_run_{safe_image}.json",
                                extra=provenance)
