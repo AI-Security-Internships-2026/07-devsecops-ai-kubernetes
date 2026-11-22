@@ -101,3 +101,59 @@ class TestSavingIsScoped:
             ["falco-capture", "--live", "--scope-namespace", "dataset-b",
              "--scope-namespace", "falco-probe"])
         assert args.scope_namespace == ["dataset-b", "falco-probe"]
+
+
+class TestLiveLogReading:
+    """
+    The live capture must read the raw log body.
+
+    With default settings, kubernetes client 36.0.3 returns `str()` of a bytes object
+    from `read_namespaced_pod_log`, so the whole log arrives as one line with escaped
+    newlines and nothing parses. Every runtime scenario then receives an empty signal,
+    which is indistinguishable from "no alert matched this image".
+    """
+
+    LOG = ('Sun Nov 22 06:56:43 2026: Falco version: 0.45.2\n'
+           '{"priority":"Warning","rule":"Read sensitive file untrusted",'
+           '"output_fields":{"k8s.ns.name":"dataset-b"}}\n')
+
+    class Response:
+        def __init__(self, data):
+            self.data = data
+
+    class FakeCore:
+        """Mimics the client: mangled by default, correct with _preload_content=False."""
+
+        def __init__(self, log):
+            self.log = log
+            self.calls = []
+
+        def read_namespaced_pod_log(self, **kwargs):
+            self.calls.append(kwargs)
+            if kwargs.get("_preload_content") is False:
+                return TestLiveLogReading.Response(self.log.encode("utf-8"))
+            return str(self.log.encode("utf-8"))      # the bug: "b'...\n...'"
+
+    def test_the_raw_body_is_requested(self):
+        core = self.FakeCore(self.LOG)
+        falco_client._read_pod_log_text(core, "falco-x", "falco", "falco", None)
+        assert core.calls[0]["_preload_content"] is False
+
+    def test_every_line_survives(self):
+        core = self.FakeCore(self.LOG)
+        text = falco_client._read_pod_log_text(core, "falco-x", "falco", "falco", None)
+        assert len(text.splitlines()) == 2
+        assert not text.startswith("b'")
+
+    def test_the_alert_parses_from_what_is_read(self):
+        core = self.FakeCore(self.LOG)
+        text = falco_client._read_pod_log_text(core, "falco-x", "falco", "falco", None)
+        alerts = falco_client.parse_falco_stream(text)
+        assert len(alerts) == 1
+        assert alerts[0]["rule"] == "Read sensitive file untrusted"
+
+    def test_the_default_call_really_is_broken(self):
+        # Documents the failure the fix exists for: read the default way, nothing parses.
+        mangled = self.FakeCore(self.LOG).read_namespaced_pod_log()
+        assert len(mangled.splitlines()) == 1
+        assert falco_client.parse_falco_stream(mangled) == []

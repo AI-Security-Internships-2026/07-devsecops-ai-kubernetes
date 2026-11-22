@@ -478,3 +478,33 @@ spec:
         resources:
           requests: {cpu: 50m, memory: 64Mi}
           limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dsb-runtime-unattributable-critical
+  namespace: dataset-b
+  labels:
+    app: dsb-runtime-unattributable-critical
+    scenario: runtime-unattributable-critical
+  annotations:
+    dataset-b/expect: "unchanged"
+    dataset-b/rationale: "Added after the first live run, and stated as such. runtime-unattributable provokes a shell spawn, which fires \"Terminal shell in container\" only when a TTY is attached; the harness runs kubectl exec without one, so no alert fired and that scenario passed by default -- no evidence reached the engine at all. Its expectation is unchanged and it is kept and reported as written. This scenario is the stronger test it was meant to be: real runtime evidence, at the highest tier Falco's default ruleset assigns, that maps to no package. The conservative claim is that unattributable evidence annotates and never escalates; a WARNING alert cannot test that, because a WARNING alert would not escalate anyway. Only a critical-tier alert can."
+    dataset-b/context-override: "none; the cluster state is reported as it is"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dsb-runtime-unattributable-critical
+  template:
+    metadata:
+      labels:
+        app: dsb-runtime-unattributable-critical
+        scenario: runtime-unattributable-critical
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 512Mi}

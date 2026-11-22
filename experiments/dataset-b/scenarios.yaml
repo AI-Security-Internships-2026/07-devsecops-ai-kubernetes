@@ -323,3 +323,35 @@ scenarios:
       pins the corrected behaviour. It is pre-registered against the live run, which has
       not been executed, but it is not pre-registered against the discovery, and saying
       otherwise would overstate it.
+
+  # ------------------------------- RQ3: critical-tier evidence with no package (default)
+  - name: runtime-unattributable-critical
+    image: nginx:1.21
+    compare_to: baseline
+    description: Deployed, with a CRITICAL-tier runtime alert that resolves to no package
+    expect: unchanged
+    deployed: true
+    exposed: false
+    privileged: false
+    runtime_actions:
+      - action: drop-and-execute
+        command: ["sh", "-c", "cp /bin/sh /tmp/kcavp-dropped && chmod +x /tmp/kcavp-dropped && /tmp/kcavp-dropped -c true; rm -f /tmp/kcavp-dropped"]
+        attributed_package: null
+        expect_falco_rule: Drop and execute new binary in container
+        note: >-
+          A copy of /bin/sh written into the container's writable layer and executed.
+          Falco's default ruleset raises this at CRITICAL. The executing file is
+          /tmp/kcavp-dropped, which no package owns, so it must not be attributed to
+          anything -- including dash, whose binary it is a copy of. Attributing a dropped
+          copy to the package it was copied from would be matching on a filename.
+    rationale: >-
+      Added after the first live run, and stated as such. runtime-unattributable
+      provokes a shell spawn, which fires "Terminal shell in container" only when a TTY
+      is attached; the harness runs kubectl exec without one, so no alert fired and that
+      scenario passed by default -- no evidence reached the engine at all. Its
+      expectation is unchanged and it is kept and reported as written. This scenario is
+      the stronger test it was meant to be: real runtime evidence, at the highest tier
+      Falco's default ruleset assigns, that maps to no package. The conservative claim
+      is that unattributable evidence annotates and never escalates; a WARNING alert
+      cannot test that, because a WARNING alert would not escalate anyway. Only a
+      critical-tier alert can.

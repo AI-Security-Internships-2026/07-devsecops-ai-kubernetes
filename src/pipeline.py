@@ -82,7 +82,22 @@ _FALCO_PRIORITY_ORDER = {
 }
 
 
-def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str):
+def pod_belongs_to(pod: str, workload: str) -> bool:
+    """
+    Whether `pod` is a pod of the Deployment named `workload`, exactly.
+
+    Deployment pods are named <workload>-<replicaset hash>-<pod hash>. A prefix test is
+    not enough: "dsb-runtime-unattributable-" is a prefix of every pod of
+    "dsb-runtime-unattributable-critical", so a prefix filter would hand one scenario the
+    other's runtime evidence. Stripping exactly the two generated segments and comparing
+    the remainder is exact.
+    """
+    parts = (pod or "").rsplit("-", 2)
+    return len(parts) == 3 and parts[0] == workload
+
+
+def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str,
+                            workload: str | None = None):
     """
     Build a callable(cve)->runtime signal dict from a Falco alert stream.
 
@@ -106,6 +121,18 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
     except Exception as e:
         print(f"[*] Falco runtime signal unavailable ({e}); continuing without it")
         return None
+
+    # Experimental isolation, for the Dataset B harness only. Falco's log outlives any one
+    # scenario, and several scenarios run the same image in the same namespace, so an
+    # image filter alone hands each scenario the runtime evidence of every scenario
+    # collected before it. Restricting to the scenario's own pods is the runtime
+    # equivalent of deploying one scenario at a time. In production every pod running an
+    # image is legitimate evidence about it, so this is never set there.
+    if workload:
+        before = len(alerts)
+        alerts = [a for a in alerts if pod_belongs_to(a.get("pod"), workload)]
+        print(f"[*] Falco: restricted to pods of '{workload}': kept {len(alerts)} of "
+              f"{before} image-matched alert(s)")
 
     if not alerts:
         print(f"[*] Falco: no runtime alerts matched {image}; runtime signal is empty")
@@ -157,7 +184,7 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
 # Recorded in the decision file so a run can be re-scored offline without the cluster;
 # anything else in a Falco alert (container IDs, user ids, full output text) is left out.
 _RECORDED_ALERT_FIELDS = ("rule", "priority", "process", "exepath", "file", "cmdline",
-                          "image", "namespace", "tags")
+                          "image", "namespace", "pod", "tags")
 
 
 def _decision_provenance(context_provider, runtime_provider, use_k8s_context: bool,
@@ -190,7 +217,8 @@ def _decision_provenance(context_provider, runtime_provider, use_k8s_context: bo
 
 def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool = True,
                  falco_path: str | None = None, falco_live: bool = False,
-                 gatekeeper: bool = False, context_override: dict | None = None):
+                 gatekeeper: bool = False, context_override: dict | None = None,
+                 falco_workload: str | None = None):
     """
     Scan -> enrich -> triage for a single image. Returns the JSON report dict.
 
@@ -215,7 +243,8 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
     context_provider = _build_context_provider(use_k8s_context, image,
                                                override=context_override)
     exploit_lookup = _build_exploit_lookup(use_exploit_db)
-    runtime_provider = _build_runtime_provider(falco_path, falco_live, image)
+    runtime_provider = _build_runtime_provider(falco_path, falco_live, image,
+                                               workload=falco_workload)
     report_md, report_json = run_triage(
         str(epss_path),
         context_provider=context_provider,
@@ -230,6 +259,8 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
     safe_image = image.replace("/", "_").replace(":", "_").replace("@", "_")
     provenance = _decision_provenance(context_provider, runtime_provider,
                                       use_k8s_context, context_override)
+    if falco_workload:
+        provenance["runtime_workload"] = falco_workload
     run_path = write_triage_run(report_json, image,
                                path=config.RESULTS_DIR / f"triage_run_{safe_image}.json",
                                extra=provenance)

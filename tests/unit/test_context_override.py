@@ -237,3 +237,112 @@ class TestTheHarnessPassesIt:
         ordinary = [c for c in self.pipeline_calls(commands)
                     if "--context-override-json" not in c]
         assert ordinary, "ordinary scenarios must still discover their context"
+
+
+class TestRuntimeEvidenceIsIsolatedPerScenario:
+    """
+    Each scenario sees only its own pods' runtime evidence.
+
+    Falco's log outlives any one scenario and several scenarios run nginx:1.21 in the
+    same namespace, so an image filter alone hands each scenario the alerts provoked in
+    every scenario collected before it -- the runtime equivalent of deploying all the
+    scenarios at once, which the harness exists to prevent.
+    """
+
+    FALCO = [
+        {"priority": "Warning", "rule": "Read sensitive file untrusted",
+         "output_fields": {"container.image.repository": "docker.io/library/nginx",
+                           "container.image.tag": "1.21", "k8s.ns.name": "dataset-b",
+                           "k8s.pod.name": "dsb-runtime-attributable-6d664-d4hbj",
+                           "proc.name": "cat", "proc.exepath": "/bin/cat"}},
+        {"priority": "Critical", "rule": "Drop and execute new binary in container",
+         "output_fields": {"container.image.repository": "docker.io/library/nginx",
+                           "container.image.tag": "1.21", "k8s.ns.name": "dataset-b",
+                           "k8s.pod.name": "dsb-runtime-unattributable-critical-7f-x",
+                           "proc.name": "kcavp-dropped",
+                           "proc.exepath": "/tmp/kcavp-dropped"}},
+    ]
+
+    def stream(self, tmp_path):
+        path = tmp_path / "falco.jsonl"
+        path.write_text("\n".join(json.dumps(a) for a in self.FALCO), encoding="utf-8")
+        return str(path)
+
+    def test_without_a_prefix_both_scenarios_alerts_match_the_image(self, tmp_path):
+        provider = pipeline._build_runtime_provider(self.stream(tmp_path), False,
+                                                    "nginx:1.21")
+        assert len(provider.alerts) == 2
+
+    def test_a_workload_keeps_only_its_own_pods(self, tmp_path):
+        provider = pipeline._build_runtime_provider(
+            self.stream(tmp_path), False, "nginx:1.21",
+            workload="dsb-runtime-attributable")
+        assert [a["rule"] for a in provider.alerts] == ["Read sensitive file untrusted"]
+
+    def test_a_shorter_workload_name_does_not_capture_a_longer_one(self, tmp_path):
+        """
+        The case a prefix filter gets wrong, and the reason it was replaced.
+
+        "dsb-runtime-unattributable" is a prefix of every pod of
+        "dsb-runtime-unattributable-critical". An earlier version of this test asserted
+        that the prefix matched the critical scenario's pod -- encoding the bug as the
+        expected behaviour. The shorter workload must receive nothing here.
+        """
+        provider = pipeline._build_runtime_provider(
+            self.stream(tmp_path), False, "nginx:1.21",
+            workload="dsb-runtime-unattributable")
+        assert provider.alerts == []
+
+    def test_the_longer_workload_still_gets_its_own_pod(self, tmp_path):
+        provider = pipeline._build_runtime_provider(
+            self.stream(tmp_path), False, "nginx:1.21",
+            workload="dsb-runtime-unattributable-critical")
+        assert [a["pod"] for a in provider.alerts] == \
+            ["dsb-runtime-unattributable-critical-7f-x"]
+
+    @pytest.mark.parametrize("pod,workload,expected", [
+        ("dsb-baseline-6d664ccc8b-d4hbj", "dsb-baseline", True),
+        ("dsb-baseline-extra-6d664ccc8b-d4hbj", "dsb-baseline", False),
+        ("dsb-baseline", "dsb-baseline", False),          # not a Deployment pod name
+        ("", "dsb-baseline", False),
+        (None, "dsb-baseline", False),
+    ])
+    def test_pod_membership_is_exact(self, pod, workload, expected):
+        assert pipeline.pod_belongs_to(pod, workload) is expected
+
+    def test_the_harness_passes_each_runtime_scenario_its_own_workload(
+            self, monkeypatch, tmp_path):
+        harness = load_harness()
+        commands = []
+
+        def fake_sh(args, check=False, timeout=300):
+            commands.append(list(args))
+            if args[:3] == ["kubectl", "get", "pods"]:
+                return 0, "pod-0", ""
+            if "pipeline" in args:
+                out = harness.triage_run_path(args[args.index("pipeline") + 1])
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps({"findings": []}), encoding="utf-8")
+            return 0, "", ""
+
+        monkeypatch.setattr(harness, "sh", fake_sh)
+        monkeypatch.setattr(harness.time, "sleep", lambda _s: None)
+        monkeypatch.setattr(harness, "preflight_context", lambda: True)
+        monkeypatch.setattr(harness, "apply_scenario", lambda s: (True, "ok"))
+        monkeypatch.setattr(harness, "delete_scenario", lambda s: None)
+        monkeypatch.setattr(harness, "DECISIONS_DIR", tmp_path / "decisions")
+        monkeypatch.setattr(harness, "OUT_DIR", tmp_path)
+        monkeypatch.chdir(tmp_path)
+
+        class Args:
+            runtime = True
+            timeout = 60
+            ready_timeout = 60
+
+        harness.cmd_collect(Args())
+        from src.dataset import controlled
+        runtime_scenarios = {s.workload_name for s in controlled.load_scenarios()
+                             if s.runtime_actions}
+        passed = {c[c.index("--falco-workload") + 1]
+                  for c in commands if "--falco-workload" in c}
+        assert passed == runtime_scenarios

@@ -134,6 +134,30 @@ def _falco_container_name(pod) -> str | None:
     return containers[0].name
 
 
+def _read_pod_log_text(core, name: str, namespace: str, container: str | None,
+                       since_seconds: int | None) -> str:
+    """
+    A pod's log as plain text, reading the raw response body.
+
+    `read_namespaced_pod_log` with its default settings does not return the log. In the
+    client version on the evaluation host (36.0.3) it returns `str()` of a bytes object
+    -- "b'Sun Nov 22 ...\\n{...}'" -- so the whole log arrives as ONE line with its
+    newlines escaped, and not one JSON alert parses. Falco's json_output makes it worse
+    rather than better: other client versions try to deserialise a body that looks like
+    JSON. Either way the live capture silently returned nothing, every runtime scenario
+    received an empty signal, and the result was indistinguishable from "no alert
+    matched this image".
+
+    Reading the raw body with `_preload_content=False` and decoding it ourselves is
+    correct on every client version.
+    """
+    response = core.read_namespaced_pod_log(
+        name=name, namespace=namespace, container=container,
+        since_seconds=since_seconds, _preload_content=False)
+    data = getattr(response, "data", response)
+    return data.decode("utf-8", "replace") if isinstance(data, bytes) else str(data)
+
+
 def capture_from_cluster(namespace: str = "falco",
                          selector: str = "app.kubernetes.io/name=falco",
                          since_seconds: int | None = None) -> list[dict]:
@@ -167,9 +191,8 @@ def capture_from_cluster(namespace: str = "falco",
     for p in pods:
         container = _falco_container_name(p)
         try:
-            chunks.append(core.read_namespaced_pod_log(
-                name=p.metadata.name, namespace=namespace, container=container,
-                since_seconds=since_seconds))
+            chunks.append(_read_pod_log_text(core, p.metadata.name, namespace,
+                                             container, since_seconds))
         except Exception as e:
             print(f"[*] Could not read logs of {p.metadata.name}/{container} ({e})")
     text = "\n".join(c for c in chunks if c)

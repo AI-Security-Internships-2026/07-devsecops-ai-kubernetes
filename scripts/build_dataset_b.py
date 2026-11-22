@@ -36,6 +36,33 @@ OUT_DIR = controlled.DATASET_B_DIR
 MANIFEST_PATH = OUT_DIR / "manifests.yaml"
 DECISIONS_DIR = OUT_DIR / "decisions"
 RESULTS_PATH = OUT_DIR / "results.json"
+BOUND_SWEEP_DIR = OUT_DIR / "bound-sweep"
+# None means the default matrix, experiments/dataset-b/scenarios.yaml.
+SCENARIOS_PATH = None
+
+
+def configure(scenarios: str | None = None, out_dir: str | None = None) -> None:
+    """
+    Point the harness at a different scenario matrix and output directory.
+
+    A separate experiment -- the runtime escalation run under a non-default Falco
+    ruleset -- has its own pre-registered matrix and must not overwrite Dataset B's
+    decisions or results. Rebinding the paths here keeps every command identical.
+    """
+    global OUT_DIR, MANIFEST_PATH, DECISIONS_DIR, RESULTS_PATH, BOUND_SWEEP_DIR
+    global SCENARIOS_PATH
+    if scenarios:
+        SCENARIOS_PATH = Path(scenarios)
+    if out_dir:
+        OUT_DIR = Path(out_dir)
+        MANIFEST_PATH = OUT_DIR / "manifests.yaml"
+        DECISIONS_DIR = OUT_DIR / "decisions"
+        RESULTS_PATH = OUT_DIR / "results.json"
+        BOUND_SWEEP_DIR = OUT_DIR / "bound-sweep"
+
+
+def load_scenarios():
+    return controlled.load_scenarios(SCENARIOS_PATH)
 
 
 def sh(args, check=False, timeout=300):
@@ -54,7 +81,7 @@ def sh(args, check=False, timeout=300):
 # --------------------------------------------------------------------- render
 
 def cmd_render(args):
-    scenarios = controlled.load_scenarios()
+    scenarios = load_scenarios()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(controlled.render_manifests(scenarios), encoding="utf-8")
 
@@ -106,7 +133,7 @@ def cmd_deploy(args):
         return 1
     print(out.strip())
 
-    scenarios = [s for s in controlled.load_scenarios() if s.deployed]
+    scenarios = [s for s in load_scenarios() if s.deployed]
     print(f"\n[*] waiting for {len(scenarios)} workload(s) to become ready "
           f"(timeout {args.timeout}s each)")
 
@@ -222,7 +249,7 @@ def cmd_collect(args):
     the engine directly, because the thing under test includes the context provider and
     the scanner integration.
     """
-    scenarios = controlled.load_scenarios()
+    scenarios = load_scenarios()
     DECISIONS_DIR.mkdir(parents=True, exist_ok=True)
 
     if not preflight_context():
@@ -277,10 +304,13 @@ def cmd_collect(args):
         if override:
             print(f"[*] context override: engine receives {s.context_override}, "
                   f"not what the cluster reports")
+        # Runtime evidence is isolated to this scenario's own pods. Falco's log outlives
+        # any one scenario and several share an image, so without this a scenario would
+        # inherit the alerts provoked in every scenario collected before it.
+        runtime = (["--falco-live", "--falco-workload", s.workload_name]
+                   if (s.runtime_actions and args.runtime) else [])
         rc, out, err = sh([sys.executable, "run.py", "pipeline", s.image]
-                          + (["--falco-live"] if (s.runtime_actions and args.runtime)
-                             else [])
-                          + override,
+                          + runtime + override,
                           timeout=args.timeout)
         produced = triage_run_path(s.image)
         if rc != 0 or not produced.exists():
@@ -346,7 +376,7 @@ def provoke_runtime(scenario):
 # ---------------------------------------------------------------------- score
 
 def cmd_score(args):
-    scenarios = controlled.load_scenarios()
+    scenarios = load_scenarios()
     decisions, kev = {}, {}
     for s in scenarios:
         path = DECISIONS_DIR / f"{s.name}.json"
@@ -447,10 +477,111 @@ def priorities_from(report: dict) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- bound sweep
+
+BOUND_LEVELS = (0, 1, 2, -1)
+
+
+def rescore(report: dict, scenario, level: int) -> dict:
+    """
+    cve_id -> priority, re-scoring one committed decision file under a given bound.
+
+    Uses the context and the image-matched Falco alerts the live run recorded, and
+    infers the mode exactly as the live pipeline does. Re-scoring at the shipped bound
+    must therefore reproduce the live decisions; `cmd_bound_sweep` checks that before it
+    writes anything, because a re-score that disagrees with the run it reconstructs is
+    measuring the reconstruction rather than the bound.
+    """
+    from src.dataset import evidence
+    from src.triage.thresholds import DEFAULTS
+
+    if "context" not in report:
+        raise ValueError(
+            f"{scenario.name}: decision file predates context recording; re-collect it")
+    runtime = None
+    if "runtime_alerts" in report:
+        alerts = report.get("runtime_alerts") or []
+        runtime = (evidence.runtime_provider(alerts) if alerts
+                   else (report.get("runtime") or {"available": True, "count": 0}))
+    return evidence.decisions_under(
+        report.get("findings") or [], context=report.get("context"),
+        thresholds=DEFAULTS.replace(max_escalation_levels=level),
+        runtime=runtime, mode=None)
+
+
+def cmd_bound_sweep(args):
+    """
+    Experiment 6B, regenerated from committed decision files rather than ad hoc.
+
+    The September sweep had no committed generator, so it could not be rebuilt from the
+    repository. This re-scores each scenario's recorded findings, context and alerts
+    under bounds 0, +1, +2 and unbounded, offline, and scores each set with the same
+    `controlled.score` the live run uses.
+    """
+    from src.triage.thresholds import DEFAULTS
+
+    scenarios = load_scenarios()
+    reports = {}
+    for s in scenarios:
+        path = DECISIONS_DIR / f"{s.name}.json"
+        if not path.exists():
+            print(f"[!] missing decisions for {s.name}; run collect first")
+            return 1
+        reports[s.name] = json.loads(path.read_text(encoding="utf-8"))
+
+    # Fidelity check first. If the reconstruction cannot reproduce the live decisions at
+    # the shipped bound, every other level is meaningless.
+    shipped = DEFAULTS.max_escalation_levels
+    mismatched = {}
+    for s in scenarios:
+        live = priorities_from(reports[s.name])
+        rebuilt = rescore(reports[s.name], s, shipped)
+        differ = sorted(c for c in live if rebuilt.get(c) != live[c])
+        if differ:
+            mismatched[s.name] = differ
+    if mismatched:
+        print("[!] REFUSING TO WRITE: the offline re-score does not reproduce the live "
+              "decisions at the shipped bound.")
+        for name, cves in mismatched.items():
+            print(f"    {name}: {len(cves)} finding(s) differ, e.g. {cves[:3]}")
+        return 1
+    print(f"[+] re-score at the shipped bound (+{shipped}) reproduces the live "
+          f"decisions for all {len(scenarios)} scenarios")
+
+    BOUND_SWEEP_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"\n{'bound':<10}{'escalated':>11}{'de-escalated':>14}{'wrong':>8}")
+    print("-" * 43)
+    for level in BOUND_LEVELS:
+        decisions = {s.name: rescore(reports[s.name], s, level) for s in scenarios}
+        results = []
+        for s in scenarios:
+            if s.is_reference:
+                continue
+            results.append(controlled.score(
+                decisions[s.compare_to], decisions[s.name], s,
+                kev_cves=kev_from(reports[s.name])))
+        up = sum(1 for r in results for e in r["per_cve"]
+                 if e["direction"] == controlled.UP)
+        down = sum(1 for r in results for e in r["per_cve"]
+                   if e["direction"] == controlled.DOWN)
+        wrong = sum(r["wrong_direction"] for r in results)
+        label = "unbounded" if level < 0 else f"+{level}"
+        print(f"{label:<10}{up:>11}{down:>14}{wrong:>8}")
+        (BOUND_SWEEP_DIR / f"results-levels-{level}.json").write_text(json.dumps({
+            "scored_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "max_escalation_levels": level,
+            "generated_by": "python scripts/build_dataset_b.py bound-sweep",
+            "source": "decisions/ (offline re-score; verified against live at +"
+                      f"{shipped})",
+            "results": results}, indent=2), encoding="utf-8")
+    print(f"\n[+] {BOUND_SWEEP_DIR}")
+    return 0
+
+
 # ------------------------------------------------------------------- teardown
 
 def cmd_teardown(args):
-    namespaces = sorted({s.namespace for s in controlled.load_scenarios()})
+    namespaces = sorted({s.namespace for s in load_scenarios()})
     for ns in namespaces:
         rc, out, err = sh(["kubectl", "delete", "namespace", ns, "--wait=false"])
         print(out.strip() or err.strip())
@@ -461,6 +592,11 @@ def cmd_teardown(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--scenarios", default=None,
+                    help="scenario matrix (default: experiments/dataset-b/scenarios.yaml)")
+    ap.add_argument("--out-dir", default=None,
+                    help="where decisions/, results.json and bound-sweep/ go "
+                         "(default: experiments/dataset-b)")
     sub = ap.add_subparsers(dest="command", required=True)
 
     sub.add_parser("render", help="scenarios.yaml -> manifests (no cluster)")
@@ -477,11 +613,15 @@ def main():
                    help="how long to wait for a scenario workload to become ready")
 
     sub.add_parser("score", help="compare against the pre-registered expectations")
+    sub.add_parser("bound-sweep",
+                   help="experiment 6B: re-score decisions/ under bounds 0/1/2/unbounded")
     sub.add_parser("teardown", help="delete the scenario namespaces")
 
     args = ap.parse_args()
+    configure(args.scenarios, args.out_dir)
     return {"render": cmd_render, "deploy": cmd_deploy, "collect": cmd_collect,
-            "score": cmd_score, "teardown": cmd_teardown}[args.command](args)
+            "score": cmd_score, "bound-sweep": cmd_bound_sweep,
+            "teardown": cmd_teardown}[args.command](args)
 
 
 if __name__ == "__main__":
