@@ -1,0 +1,37 @@
+{
+  "configuration": "default",
+  "captured_at": "2026-11-22T06:58:42+00:00",
+  "falco_version": "0.45.2",
+  "engine_version": "0.65.0",
+  "rules_enabled": 25,
+  "rules_defined": 25,
+  "by_priority": {
+    "CRITICAL": 3,
+    "WARNING": 14,
+    "NOTICE": 7,
+    "INFO": 1
+  },
+  "critical_tier": [
+    {
+      "rule": "Detect release_agent File Container Escapes",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    },
+    {
+      "rule": "Drop and execute new binary in container",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    },
+    {
+      "rule": "Fileless execution via memfd_create",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    }
+  ],
+  "files": {
+    "/etc/falco/falco_rules.yaml": {
+      "sha256": "30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b",
+      "rules": 25
+    }
+  }
+}
