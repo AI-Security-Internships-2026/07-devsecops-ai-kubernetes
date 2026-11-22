@@ -58,9 +58,18 @@ inf(){ printf '  [..]   %s\n' "$1"; }
 command -v kubectl >/dev/null 2>&1 || { bad "kubectl not found"; exit 1; }
 
 OUT_DIR="experiments/results"
-RAW="$OUT_DIR/falco_attributable_raw.jsonl"
 OUT="$OUT_DIR/falco_attributable.jsonl"
 mkdir -p "$OUT_DIR"
+
+# The raw Falco stream is NEVER written inside the repository. Falco's eBPF probe sees
+# every process on the host kernel, so on a shared machine the raw stream contains other
+# users' activity. It goes to a private temp file, is scoped to $NS below, and is deleted
+# on any exit. Only the scoped result reaches $OUT. (The previous version wrote the raw
+# stream to experiments/results/, and a capture from it was committed with another
+# project's process activity in it.)
+RAW="$(mktemp "${TMPDIR:-/tmp}/falco-raw.XXXXXX")"
+chmod 600 "$RAW"
+trap 'rm -f "$RAW"' EXIT
 
 falco_pod(){ kubectl get pods -n "$FALCO_NS" -l app.kubernetes.io/name=falco \
   -o jsonpath='{.items[0].metadata.name}' 2>/dev/null; }
@@ -77,13 +86,31 @@ falco_pod(){ kubectl get pods -n "$FALCO_NS" -l app.kubernetes.io/name=falco \
 # untrusted" at WARNING, which annotates but cannot escalate - that is what the previous
 # capture collected.
 #
-# Both outcomes are useful for issue #25. `touch`/`chmod`/`cp` resolve to coreutils, so a
-# finding in coreutils should escalate. The dropped binary in /tmp resolves to no package
-# at all, which should annotate and never escalate - the conservative path, and a case
-# Table F2 needs in order to report attribution behaviour by evidence type.
+# Escalation needs THREE conditions together, and the coreutils triggers only meet two:
+#   1. a critical-tier alert           - "Write below binary dir" is ERROR: met
+#   2. attributable to a package       - touch/cp/chmod -> coreutils: met
+#   3. on a finding sitting at HIGH    - every coreutils finding on nginx:1.21 is LOW or
+#                                        MEDIUM: NOT met, so nothing can escalate
+# That is why the previous design could not demonstrate an escalation even with the
+# right rule loaded. The writers below are chosen by condition 3: binaries whose owning
+# package carries HIGH findings on nginx:1.21.
+#
+#   curl    -> curl       (11 HIGH findings)   writes via file:// into /usr/bin
+#   perl    -> perl-base  ( 2 HIGH findings)   opens a file in /usr/bin
+#   openssl -> openssl    ( 3 HIGH findings)   writes random bytes into /usr/bin
+#
+# The coreutils triggers are kept as the labelled contrast: conditions 1 and 2 met, 3
+# not, so they must annotate and never escalate. The dropped /tmp binary resolves to no
+# package at all - the unattributable case. `cat /etc/shadow` is the WARNING-tier case.
+#
+# Every action is benign: it creates an empty or tiny file in the pod's own filesystem
+# and removes it. Nothing is exploited, and nothing leaves the container.
 trigger_in_pod(){
   local pod="$1"
   kubectl exec -n "$NS" "$pod" -- sh -c '
+    command -v curl    >/dev/null && curl -s -o /usr/bin/kcavp-curl file:///etc/hostname
+    command -v perl    >/dev/null && perl -e "open F,q{>/usr/bin/kcavp-perl};close F"
+    command -v openssl >/dev/null && openssl rand -out /usr/bin/kcavp-openssl 8
     touch /bin/falco-probe 2>/dev/null
     chmod 755 /bin/falco-probe 2>/dev/null
     cp /bin/sh /bin/falco-probe2 2>/dev/null
@@ -91,7 +118,8 @@ trigger_in_pod(){
     chmod +x /tmp/falco-dropped 2>/dev/null
     /tmp/falco-dropped -c "true" 2>/dev/null
     cat /etc/shadow >/dev/null 2>&1
-    rm -f /bin/falco-probe /bin/falco-probe2 /tmp/falco-dropped 2>/dev/null
+    rm -f /bin/falco-probe /bin/falco-probe2 /tmp/falco-dropped \
+          /usr/bin/kcavp-curl /usr/bin/kcavp-perl /usr/bin/kcavp-openssl 2>/dev/null
     true
   ' >/dev/null 2>&1
   return 0
@@ -131,9 +159,33 @@ waited=$(( 3 + $(echo "$PODS" | wc -w) * 2 ))
 while [ "$waited" -lt "$SECS" ]; do sleep 5; waited=$((waited+5)); done
 kill "$FPID" >/dev/null 2>&1; wait "$FPID" 2>/dev/null
 
-grep '"priority"' "$RAW" > "$OUT" 2>/dev/null
+# Scope to the target namespace before anything is written to the repository. Only the
+# COUNT of dropped alerts is reported; their content is never printed or persisted.
+python3 - "$RAW" "$OUT" "$NS" <<'PY'
+import json, sys
+raw, out, ns = sys.argv[1], sys.argv[2], sys.argv[3]
+kept = dropped = 0
+with open(raw, encoding="utf-8", errors="replace") as src, \
+     open(out, "w", encoding="utf-8") as dst:
+    for line in src:
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            o = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if "priority" not in o:
+            continue
+        if (o.get("output_fields") or {}).get("k8s.ns.name") == ns:
+            dst.write(line + "\n"); kept += 1
+        else:
+            dropped += 1
+print(f"  [..]   scoped to namespace '{ns}': kept {kept}, dropped {dropped} "
+      f"from outside it (not written)")
+PY
 N="$(wc -l < "$OUT" 2>/dev/null | tr -d ' ')"
-[ "${N:-0}" -eq 0 ] && { bad "no JSON alerts captured"; exit 1; }
+[ "${N:-0}" -eq 0 ] && { bad "no JSON alerts captured from namespace '$NS'"; exit 1; }
 ok "$N alert(s) -> $OUT"
 
 # ---------------------------------------------------------------------------

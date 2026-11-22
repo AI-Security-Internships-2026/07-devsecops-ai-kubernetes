@@ -201,8 +201,49 @@ def _explain_no_alerts() -> None:
     print("    Check all three, in that order:  bash scripts/falco_setup.sh verify")
 
 
-def _save_alerts(alerts: list[dict]) -> Path:
-    """Summarize + persist normalized alerts to the results dir; print a breakdown."""
+def scope_alerts(alerts: list[dict], namespaces) -> tuple[list[dict], int]:
+    """
+    Keep only alerts Falco attributed to a pod in one of `namespaces`.
+
+    Why this exists
+    ---------------
+    Falco's eBPF probe attaches to the host kernel, so on a shared machine it observes
+    every process on it -- other users' containers and sessions included. Alerts from
+    those carry no Kubernetes namespace (their containers belong to a runtime Falco is
+    not enriching), and the September capture committed several of them: a database
+    health check and a shell talking to a vector store, belonging to another project on
+    the same host. Nothing sensitive, but none of it ours, and none of it is evidence
+    about any image this project triages.
+
+    Scoping by namespace keeps exactly the events we caused, in pods we deployed. An
+    event in our namespace that maps to no vulnerable package is still kept -- that is
+    the unattributable case the runtime study needs. Returns (kept, dropped_count); the
+    dropped alerts themselves are never returned, printed or written.
+    """
+    allowed = {n for n in (namespaces or []) if n}
+    kept = [a for a in alerts if a.get("namespace") in allowed]
+    return kept, len(alerts) - len(kept)
+
+
+def _save_alerts(alerts: list[dict], namespaces=None) -> Path:
+    """
+    Summarize + persist normalized alerts to the results dir; print a breakdown.
+
+    With `namespaces`, only alerts from those Kubernetes namespaces are persisted; see
+    `scope_alerts`. Without it, everything is written and a warning names how many
+    alerts came from containers Falco could not resolve -- on a shared host those are
+    usually someone else's processes, and they should not be committed.
+    """
+    if namespaces:
+        alerts, dropped = scope_alerts(alerts, namespaces)
+        print(f"[*] scoped to namespace(s) {sorted(set(namespaces))}: kept "
+              f"{len(alerts)}, dropped {dropped} from outside them (not written)")
+    else:
+        unresolved = sum(1 for a in alerts if not a.get("image"))
+        if unresolved:
+            print(f"[!] {unresolved} alert(s) have no resolved container. On a shared "
+                  f"host these are usually other users' processes; re-run with "
+                  f"--scope-namespace before committing this file.")
     summary = summarize(alerts)
     config.ensure_dirs()
     out_path = config.RESULTS_DIR / "falco_alerts.json"
@@ -223,10 +264,13 @@ def run(falco_output_path: str) -> Path:
     return _save_alerts(parse_falco_stream(falco_output_path))
 
 
-def run_live(namespace: str = "falco", since_seconds: int | None = None) -> Path:
+def run_live(namespace: str = "falco", since_seconds: int | None = None,
+             scope_namespaces=None) -> Path:
     """Capture Falco alerts LIVE from the cluster and save them (no manual file)."""
     print(f"[*] Capturing Falco alerts live from namespace '{namespace}'...")
-    return _save_alerts(capture_from_cluster(namespace=namespace, since_seconds=since_seconds))
+    return _save_alerts(capture_from_cluster(namespace=namespace,
+                                             since_seconds=since_seconds),
+                        namespaces=scope_namespaces)
 
 
 def main():

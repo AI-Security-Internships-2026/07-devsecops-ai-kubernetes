@@ -140,7 +140,8 @@ def cmd_thresholds(args):
 def cmd_falco_capture(args):
     from src.runtime.falco_client import run as run_falco, run_live
     if args.live:
-        run_live(namespace=args.namespace)
+        run_live(namespace=args.namespace,
+                 scope_namespaces=getattr(args, "scope_namespace", None))
     elif args.falco_output:
         run_falco(args.falco_output)
     else:
@@ -383,6 +384,10 @@ def build_parser() -> argparse.ArgumentParser:
                     help="capture straight from the running cluster's Falco pods (no file)")
     fc.add_argument("--namespace", default="falco",
                     help="Falco namespace for --live (default: falco)")
+    fc.add_argument("--scope-namespace", action="append", default=None, metavar="NS",
+                    help="persist only alerts from pods in this namespace (repeatable). "
+                         "Use on any shared host: Falco sees every process on the "
+                         "kernel, including other users'")
     fc.set_defaults(func=cmd_falco_capture)
 
     wi = sub.add_parser("whatif",
