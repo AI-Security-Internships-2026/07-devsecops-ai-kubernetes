@@ -1,0 +1,188 @@
+"""
+A noisy-context scenario must reach the live pipeline as noise.
+
+Why this is tested rather than trusted
+--------------------------------------
+Issue #24's noisy-context scenarios (6C) deploy a real pod and hand the decision engine
+metadata that does not describe it. The offline scorers honoured that from the start,
+through `Scenario.injected_context()`. The live harness did not: `cmd_collect` invoked
+`run.py pipeline <image>`, the pipeline discovered the real context from the cluster, and
+the override was never consulted. A live run would have scored the actual deployment for
+all three scenarios -- testing nothing -- and produced plausible numbers anyway.
+
+So the whole path is pinned, end to end:
+
+* the harness passes the override for exactly the scenarios that declare one;
+* the CLI rejects an override it cannot parse rather than falling back to discovery,
+  because a silent fallback would label a result with context it did not use;
+* the pipeline's context provider returns the override without consulting the cluster;
+* the decision file records that its context was overridden, so a result produced from
+  fabricated metadata can never pass for one that observed the cluster.
+"""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from src import pipeline
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def load_harness():
+    spec = importlib.util.spec_from_file_location(
+        "build_dataset_b", ROOT / "scripts" / "build_dataset_b.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class TestContextProvider:
+
+    def test_an_override_is_returned_for_every_finding(self):
+        override = {"available": True, "deployed": False}
+        provider = pipeline._build_context_provider(True, "nginx:1.21",
+                                                    override=override)
+        assert provider({"cve_id": "CVE-A"}) == override
+        assert provider({"cve_id": "CVE-B"}) == override
+
+    def test_an_override_never_consults_the_cluster(self, monkeypatch):
+        def explode(*_a, **_k):
+            raise AssertionError("the cluster was consulted despite an override")
+
+        import src.context.k8s_context as k8s
+        monkeypatch.setattr(k8s, "make_context_provider", explode)
+        provider = pipeline._build_context_provider(
+            True, "nginx:1.21", override={"available": False})
+        assert provider({}) == {"available": False}
+
+    def test_an_override_applies_even_when_k8s_is_disabled(self):
+        # --no-k8s means "do not discover", not "ignore an explicit override".
+        provider = pipeline._build_context_provider(
+            False, "nginx:1.21", override={"available": False})
+        assert provider is not None
+
+    def test_without_an_override_k8s_disabled_means_no_context(self):
+        assert pipeline._build_context_provider(False, "nginx:1.21") is None
+
+    def test_the_provider_holds_a_copy_not_the_caller_s_dict(self):
+        override = {"available": True, "deployed": False}
+        provider = pipeline._build_context_provider(True, "x", override=override)
+        override["deployed"] = True
+        assert provider({})["deployed"] is False
+
+    def test_using_an_override_is_announced(self, capsys):
+        pipeline._build_context_provider(True, "nginx:1.21",
+                                         override={"available": False})
+        assert "CONTEXT OVERRIDDEN" in capsys.readouterr().err
+
+
+class TestDecisionFileRecordsTheOverride:
+
+    def test_extra_fields_reach_the_written_file(self, tmp_path):
+        from src.triage.compact import write_triage_run
+        report = {"results": [], "summary": {}}
+        path = write_triage_run(report, "nginx:1.21", path=tmp_path / "t.json",
+                                extra={"context_source": "override (experiment harness)",
+                                       "context_override": {"available": False}})
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert data["context_source"] == "override (experiment harness)"
+        assert data["context_override"] == {"available": False}
+
+    def test_no_extra_leaves_the_file_unchanged(self, tmp_path):
+        from src.triage.compact import write_triage_run
+        path = write_triage_run({"results": [], "summary": {}}, "nginx:1.21",
+                                path=tmp_path / "t.json")
+        assert "context_override" not in json.loads(path.read_text(encoding="utf-8"))
+
+
+class TestTheCliRefusesABadOverride:
+
+    def run_cli(self, monkeypatch, value):
+        import run as cli
+        captured = {}
+        monkeypatch.setattr(pipeline, "run_pipeline",
+                            lambda *a, **k: captured.update(k))
+        args = cli.build_parser().parse_args(
+            ["pipeline", "nginx:1.21", "--context-override-json", value])
+        args.func(args)
+        return captured
+
+    def test_valid_json_is_passed_through(self, monkeypatch):
+        captured = self.run_cli(monkeypatch, '{"available": false}')
+        assert captured["context_override"] == {"available": False}
+
+    def test_malformed_json_stops_rather_than_falling_back(self, monkeypatch):
+        with pytest.raises(SystemExit) as excinfo:
+            self.run_cli(monkeypatch, "{not json")
+        assert "not valid JSON" in str(excinfo.value)
+
+    def test_an_override_must_state_available(self, monkeypatch):
+        with pytest.raises(SystemExit) as excinfo:
+            self.run_cli(monkeypatch, '{"deployed": false}')
+        assert "available" in str(excinfo.value)
+
+    def test_the_flag_is_hidden_from_help(self):
+        import run as cli
+        assert "context-override" not in cli.build_parser().format_help()
+
+
+class TestTheHarnessPassesIt:
+    """The defect itself: cmd_collect must hand the override to the pipeline."""
+
+    def collect(self, monkeypatch, tmp_path):
+        harness = load_harness()
+        commands = []
+
+        def fake_sh(args, check=False, timeout=300):
+            commands.append(list(args))
+            if args[:3] == ["kubectl", "get", "pods"]:
+                return 0, "pod-0", ""
+            if "pipeline" in args:
+                image = args[args.index("pipeline") + 1]
+                out = harness.triage_run_path(image)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps({"findings": []}), encoding="utf-8")
+            return 0, "", ""
+
+        monkeypatch.setattr(harness, "sh", fake_sh)
+        monkeypatch.setattr(harness, "preflight_context", lambda: True)
+        monkeypatch.setattr(harness, "apply_scenario", lambda s: (True, "ok"))
+        monkeypatch.setattr(harness, "delete_scenario", lambda s: None)
+        monkeypatch.setattr(harness, "DECISIONS_DIR", tmp_path / "decisions")
+        monkeypatch.setattr(harness, "OUT_DIR", tmp_path)
+        monkeypatch.chdir(tmp_path)
+
+        class Args:
+            runtime = False
+            timeout = 60
+            ready_timeout = 60
+
+        harness.cmd_collect(Args())
+        return harness, commands
+
+    def pipeline_calls(self, commands):
+        return [c for c in commands if "pipeline" in c]
+
+    def test_a_noisy_scenario_receives_its_override(self, monkeypatch, tmp_path):
+        harness, commands = self.collect(monkeypatch, tmp_path)
+        noisy = {s.name: s for s in
+                 __import__("src.dataset.controlled", fromlist=["x"]).load_scenarios()
+                 if s.is_noisy_context}
+        calls = self.pipeline_calls(commands)
+        with_override = [c for c in calls if "--context-override-json" in c]
+        assert len(with_override) == len(noisy), (
+            "every noisy-context scenario must pass its override, and only those")
+        passed = [json.loads(c[c.index("--context-override-json") + 1])
+                  for c in with_override]
+        assert sorted(map(json.dumps, passed)) == sorted(
+            json.dumps(s.context_override) for s in noisy.values())
+
+    def test_an_ordinary_scenario_receives_no_override(self, monkeypatch, tmp_path):
+        _, commands = self.collect(monkeypatch, tmp_path)
+        ordinary = [c for c in self.pipeline_calls(commands)
+                    if "--context-override-json" not in c]
+        assert ordinary, "ordinary scenarios must still discover their context"

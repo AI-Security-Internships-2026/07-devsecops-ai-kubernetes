@@ -74,11 +74,21 @@ def to_triage_run(report_json: dict, container_image: str, errors: list | None =
 
 
 def write_triage_run(report_json: dict, container_image: str, errors: list | None = None,
-                     path: str | Path | None = None) -> Path:
-    """Write triage_run.json (default: experiments/results/triage_run.json)."""
+                     path: str | Path | None = None, extra: dict | None = None) -> Path:
+    """
+    Write triage_run.json (default: experiments/results/triage_run.json).
+
+    `extra` is merged into the top level of the output. It exists so a run carries the
+    conditions it was produced under -- in particular a deliberately overridden
+    deployment context, which must travel inside the decision file itself. A decision
+    file that silently recorded fabricated context would be indistinguishable from one
+    that observed it.
+    """
     config.ensure_dirs()
     out_path = Path(path) if path else config.RESULTS_DIR / "triage_run.json"
     data = to_triage_run(report_json, container_image, errors)
+    if extra:
+        data.update(extra)
     out_path.write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
     print(f"[+] Compact triage output saved: {out_path}")
     return out_path

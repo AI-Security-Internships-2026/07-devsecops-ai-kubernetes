@@ -12,6 +12,7 @@ optional libs (langgraph, etc.) aren't installed yet.
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -47,9 +48,21 @@ def cmd_triage(args):
 
 def cmd_pipeline(args):
     from src.pipeline import run_pipeline
+    override = None
+    if getattr(args, "context_override_json", None):
+        # Parsed here rather than trusted: a malformed override must fail loudly, never
+        # fall back to discovery and produce a result labelled with context it did not use.
+        try:
+            override = json.loads(args.context_override_json)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"[!] --context-override-json is not valid JSON: {e}")
+        if not isinstance(override, dict) or "available" not in override:
+            raise SystemExit("[!] --context-override-json must be an object that "
+                             "states `available`")
     run_pipeline(args.image, use_k8s_context=not args.no_k8s,
                  use_exploit_db=not args.no_exploit, falco_path=args.falco,
-                 falco_live=args.falco_live, gatekeeper=args.gatekeeper)
+                 falco_live=args.falco_live, gatekeeper=args.gatekeeper,
+                 context_override=override)
 
 
 def cmd_db_setup(args):
@@ -324,6 +337,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="capture the Falco signal live from the running cluster (no file)")
     pl.add_argument("--gatekeeper", action="store_true",
                     help="also emit OPA Gatekeeper policy YAML from the triage result")
+    pl.add_argument("--context-override-json", default=None, metavar="JSON",
+                    help=argparse.SUPPRESS)   # Dataset B harness only; see src/pipeline.py
     pl.set_defaults(func=cmd_pipeline)
 
     ds = sub.add_parser("db-setup", help="Initialise the CVE intelligence database")

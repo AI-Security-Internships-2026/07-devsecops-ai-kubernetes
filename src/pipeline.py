@@ -22,12 +22,37 @@ import sys
 from src import config
 from src.scanners.trivy_scanner import run_trivy_scan
 from src.enrichment import epss_client
-from src.triage.triage_agent import run_triage, save_reports
 from src.triage.compact import write_triage_run
 
+# `src.triage.triage_agent` is imported inside `run_pipeline`, not here. It pulls in
+# langgraph for the optional LLM explanation layer, and importing this module should not
+# require that stack: the decision path contains no language model, and the context and
+# runtime providers below are tested on machines that have never installed it.
 
-def _build_context_provider(use_k8s: bool, image: str):
-    """Return a callable(cve)->K8s context dict, or None. Cluster-optional."""
+
+def _build_context_provider(use_k8s: bool, image: str, override: dict | None = None):
+    """
+    Return a callable(cve)->K8s context dict, or None. Cluster-optional.
+
+    `override` replaces the discovered context outright. It exists for one purpose: the
+    noisy-context scenarios of Dataset B (issue #24, 6C) deploy a real pod and hand the
+    engine metadata that does not describe it, to measure what the method does with a
+    failed lookup, stale exposure or a contradicted absence. Without this the harness
+    would discover the real context and the scenario would test nothing at all.
+
+    It is never set in production. Using it is announced on stderr and recorded in the
+    decision file, so a result produced from fabricated context cannot pass for one that
+    observed the cluster.
+    """
+    if override is not None:
+        print(f"[!] CONTEXT OVERRIDDEN (experiment harness): the cluster is not "
+              f"consulted; every finding receives {override}", file=sys.stderr)
+        fixed = dict(override)
+
+        def overridden(_cve: dict) -> dict:
+            return fixed
+
+        return overridden
     if not use_k8s:
         return None
     try:
@@ -128,8 +153,12 @@ def _build_runtime_provider(falco_path: str | None, falco_live: bool, image: str
 
 def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool = True,
                  falco_path: str | None = None, falco_live: bool = False,
-                 gatekeeper: bool = False):
-    """Scan -> enrich -> triage for a single image. Returns the JSON report dict."""
+                 gatekeeper: bool = False, context_override: dict | None = None):
+    """
+    Scan -> enrich -> triage for a single image. Returns the JSON report dict.
+
+    `context_override` is for the Dataset B harness only; see `_build_context_provider`.
+    """
     print(f"\n{'#'*70}\n# PIPELINE: {image}\n{'#'*70}")
 
     # Stage 1 — scan
@@ -145,7 +174,9 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
 
     # Stage 3 — triage (with optional Kubernetes context + Exploit-DB signal)
     print("\n--- Stage 3/3: SSVC + LLM triage ---")
-    context_provider = _build_context_provider(use_k8s_context, image)
+    from src.triage.triage_agent import run_triage, save_reports
+    context_provider = _build_context_provider(use_k8s_context, image,
+                                               override=context_override)
     exploit_lookup = _build_exploit_lookup(use_exploit_db)
     runtime_provider = _build_runtime_provider(falco_path, falco_live, image)
     report_md, report_json = run_triage(
@@ -160,8 +191,15 @@ def run_pipeline(image: str, use_k8s_context: bool = True, use_exploit_db: bool 
     # by every image during scan-cluster, leaving only the last one; triage_run.json
     # is still refreshed as a "latest run" convenience copy.
     safe_image = image.replace("/", "_").replace(":", "_").replace("@", "_")
+    # A decision file produced from overridden context says so in the file itself, so it
+    # can never be mistaken for one that observed the cluster.
+    provenance = ({"context_override": context_override,
+                   "context_source": "override (experiment harness)"}
+                  if context_override is not None
+                  else {"context_source": "discovered" if use_k8s_context else "none"})
     run_path = write_triage_run(report_json, image,
-                               path=config.RESULTS_DIR / f"triage_run_{safe_image}.json")
+                               path=config.RESULTS_DIR / f"triage_run_{safe_image}.json",
+                               extra=provenance)
     (config.RESULTS_DIR / "triage_run.json").write_text(
         run_path.read_text(encoding="utf-8"), encoding="utf-8")
 

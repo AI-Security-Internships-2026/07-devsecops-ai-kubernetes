@@ -268,9 +268,19 @@ def cmd_collect(args):
         if s.runtime_actions and args.runtime:
             provoke_runtime(s)
 
+        # A noisy-context scenario hands the engine metadata that does NOT describe the
+        # pod just deployed. Without passing it explicitly, the pipeline would discover
+        # the real context and the scenario would silently test the case it claims not
+        # to -- which is exactly what happened until this flag existed.
+        override = (["--context-override-json", json.dumps(s.context_override)]
+                    if s.context_override is not None else [])
+        if override:
+            print(f"[*] context override: engine receives {s.context_override}, "
+                  f"not what the cluster reports")
         rc, out, err = sh([sys.executable, "run.py", "pipeline", s.image]
                           + (["--falco-live"] if (s.runtime_actions and args.runtime)
-                             else []),
+                             else [])
+                          + override,
                           timeout=args.timeout)
         produced = triage_run_path(s.image)
         if rc != 0 or not produced.exists():
