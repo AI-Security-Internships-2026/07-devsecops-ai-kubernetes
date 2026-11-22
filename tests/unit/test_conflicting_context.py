@@ -155,3 +155,68 @@ class TestMissingContextIsNotEvidence:
                                        mode=MODE_CLUSTER)
         assert priority == "HIGH"
         assert note is None
+
+
+class TestRuntimeAttributionOnTheLiveRecordShape:
+    """
+    Runtime escalation must work on the record the live pipeline actually produces.
+
+    The engine receives EPSS-enriched records, one per (CVE, package) pair, carrying the
+    package as `package: "curl"` -- singular. Attribution read only `affected_packages`
+    and `packages`, so on live input it found no packages and never escalated anything,
+    under any Falco ruleset. Every earlier test built records with `affected_packages`,
+    which is why none caught it. These tests use the live shape, copied from
+    experiments/results/epss_enriched_trivy_nginx_1.21.json.
+    """
+
+    LIVE = {"cve_id": "CVE-2021-22945", "cvss_score": 9.1, "epss_percentile": 0.95,
+            "epss_score": 0.06, "fixed_version": "7.74.0-1.3+deb11u2",
+            "installed_version": "7.74.0-1.3+deb11u1", "package": "curl",
+            "severity": "HIGH", "title": "curl: UAF and double free in MQTT sending"}
+
+    ERROR_ALERT = {"available": True, "count": 1, "max_priority": "Error",
+                   "rules": ["Create files below dev"],
+                   "alerts": [{"priority": "Error", "rule": "Create files below dev",
+                               "packages": ["curl"], "process": "curl"}]}
+
+    def test_the_live_record_shape_names_its_package(self):
+        from src.triage.ssvc import _packages_of
+        assert _packages_of(self.LIVE) == ["curl"]
+
+    def test_an_attributed_error_alert_escalates_a_live_high_finding(self):
+        result = analyze(dict(self.LIVE), False,
+                         context={"available": True, "deployed": True,
+                                  "exposed": False, "privileged": False},
+                         runtime=self.ERROR_ALERT)
+        assert result["priority"] == "CRITICAL"
+        assert any("escalated HIGH->CRITICAL" in n for n in result["notes"])
+
+    def test_an_alert_on_another_package_still_does_not(self):
+        other = {**self.ERROR_ALERT,
+                 "alerts": [{**self.ERROR_ALERT["alerts"][0], "packages": ["openssl"]}]}
+        result = analyze(dict(self.LIVE), False,
+                         context={"available": True, "deployed": True,
+                                  "exposed": False, "privileged": False},
+                         runtime=other)
+        assert result["priority"] == "HIGH"
+
+    def test_the_live_provider_attributes_on_the_live_shape(self, tmp_path):
+        # End to end through the pipeline's own provider, not a hand-built signal.
+        import json as _json
+        from src import pipeline
+        stream = tmp_path / "falco.jsonl"
+        stream.write_text(_json.dumps({
+            "priority": "Error", "rule": "Create files below dev",
+            "output_fields": {"container.image.repository": "docker.io/library/nginx",
+                              "container.image.tag": "1.21", "k8s.ns.name": "x",
+                              "k8s.pod.name": "p-1-2", "proc.name": "curl",
+                              "proc.exepath": "/usr/bin/curl",
+                              "fd.name": "/dev/kcavp-curl"}}), encoding="utf-8")
+        provider = pipeline._build_runtime_provider(str(stream), False, "nginx:1.21")
+        signal = provider(dict(self.LIVE))
+        assert signal["alerts"][0]["packages"] == ["curl"]
+        result = analyze(dict(self.LIVE), False,
+                         context={"available": True, "deployed": True,
+                                  "exposed": False, "privileged": False},
+                         runtime=signal)
+        assert result["priority"] == "CRITICAL"

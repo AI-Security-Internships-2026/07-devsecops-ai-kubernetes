@@ -340,8 +340,22 @@ _FALCO_CRITICAL_TIER = FALCO_CRITICAL_TIER
 
 
 def _packages_of(cve: dict) -> list[str]:
-    """Package names a finding affects, however the scanner spelled the field."""
-    pkgs = cve.get("affected_packages") or cve.get("packages") or []
+    """
+    Package names a finding affects, however the scanner spelled the field.
+
+    `package` (singular) is the one that matters most and the one that was missing. The
+    live pipeline hands the engine EPSS-enriched records, one per (CVE, package) pair,
+    which carry the package as `package: "curl"`. This function read only
+    `affected_packages` and `packages`, so on every live finding it returned nothing,
+    `_attributed_alert` returned None before looking at a single alert, and runtime
+    escalation could not fire in the live pipeline under any Falco configuration. The
+    unit tests and the runtime mechanism check all built records with
+    `affected_packages`, a shape the live pipeline never produces, which is why none of
+    them caught it. Found when an Error-tier alert attributable to curl reached the
+    engine on a live cluster and moved nothing.
+    """
+    pkgs = (cve.get("affected_packages") or cve.get("packages")
+            or cve.get("package") or [])
     if isinstance(pkgs, str):
         pkgs = [pkgs]
     out = []
