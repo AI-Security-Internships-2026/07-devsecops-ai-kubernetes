@@ -1,0 +1,57 @@
+{
+  "configuration": "incubating",
+  "captured_at": "2026-11-22T07:32:03+00:00",
+  "falco_version": "0.45.2",
+  "engine_version": "0.65.0",
+  "rules_enabled": 56,
+  "rules_defined": 56,
+  "by_priority": {
+    "CRITICAL": 3,
+    "ERROR": 3,
+    "WARNING": 21,
+    "NOTICE": 26,
+    "INFO": 3
+  },
+  "critical_tier": [
+    {
+      "rule": "Detect release_agent File Container Escapes",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    },
+    {
+      "rule": "Drop and execute new binary in container",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    },
+    {
+      "rule": "Fileless execution via memfd_create",
+      "priority": "CRITICAL",
+      "file": "/etc/falco/falco_rules.yaml"
+    },
+    {
+      "rule": "Create files below dev",
+      "priority": "ERROR",
+      "file": "/etc/falco/falco-incubating_rules.yaml"
+    },
+    {
+      "rule": "Launch Package Management Process in Container",
+      "priority": "ERROR",
+      "file": "/etc/falco/falco-incubating_rules.yaml"
+    },
+    {
+      "rule": "Read ssh information",
+      "priority": "ERROR",
+      "file": "/etc/falco/falco-incubating_rules.yaml"
+    }
+  ],
+  "files": {
+    "/etc/falco/falco_rules.yaml": {
+      "sha256": "30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b",
+      "rules": 25
+    },
+    "/etc/falco/falco-incubating_rules.yaml": {
+      "sha256": "a33ea75ee204ff206a96ac4ba8635c1474be4a7e7a9971ef85cdaf7cea45106f",
+      "rules": 31
+    }
+  }
+}

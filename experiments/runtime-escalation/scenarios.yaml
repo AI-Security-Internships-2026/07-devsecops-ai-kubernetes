@@ -20,6 +20,19 @@
 # from the earlier mechanism check, which varied the priority field by hand and was
 # rightly not accepted as evidence of a live escalation.
 #
+# CORRECTION BEFORE COLLECTION (2026-11-22). As first committed, the runtime actions
+# targeted "Write below binary dir", on the assumption that the incubating ruleset
+# carries it. The census of the incubating configuration
+# (experiments/evidence/falco_ruleset_census_incubating.json) showed it does not: its
+# three Error rules are "Create files below dev", "Launch Package Management Process in
+# Container" and "Read ssh information". "Write below binary dir" belongs to the less
+# mature sandbox tier. Run as committed, the escalation scenario would have produced a
+# failed prediction caused by that assumption rather than by the method. The actions now
+# write below /dev and target "Create files below dev". The ACTORS are unchanged -- curl,
+# perl and openssl, and coreutils for the contrast -- so the implicated packages and the
+# predicted escalation set are unchanged. No escalation result had been collected when
+# this was corrected; the prediction file predates this change too.
+#
 # THE THREE CONDITIONS
 # --------------------
 # An escalation needs all three at once: a critical-tier alert; attributable to a package
@@ -58,24 +71,24 @@ scenarios:
     image: nginx:1.21
     compare_to: baseline-esc
     namespace: runtime-esc
-    description: Error-tier writes below /usr/bin by binaries whose packages carry HIGH findings
+    description: Error-tier file creation below /dev by binaries whose packages carry HIGH findings
     expect: escalate
     deployed: true
     exposed: false
     privileged: false
     runtime_actions:
-      - action: write-below-binary-dir-curl
-        command: ["sh", "-c", "curl -s -o /usr/bin/kcavp-curl file:///etc/hostname; rm -f /usr/bin/kcavp-curl"]
+      - action: create-below-dev-curl
+        command: ["sh", "-c", "curl -s -o /dev/kcavp-curl file:///etc/hostname; rm -f /dev/kcavp-curl"]
         attributed_package: curl
-        expect_falco_rule: Write below binary dir
-      - action: write-below-binary-dir-perl
-        command: ["sh", "-c", "perl -e 'open F,q{>/usr/bin/kcavp-perl};close F'; rm -f /usr/bin/kcavp-perl"]
+        expect_falco_rule: Create files below dev
+      - action: create-below-dev-perl
+        command: ["sh", "-c", "perl -e 'open F,q{>/dev/kcavp-perl};close F'; rm -f /dev/kcavp-perl"]
         attributed_package: perl-base
-        expect_falco_rule: Write below binary dir
-      - action: write-below-binary-dir-openssl
-        command: ["sh", "-c", "openssl rand -out /usr/bin/kcavp-openssl 8; rm -f /usr/bin/kcavp-openssl"]
+        expect_falco_rule: Create files below dev
+      - action: create-below-dev-openssl
+        command: ["sh", "-c", "openssl rand -out /dev/kcavp-openssl 8; rm -f /dev/kcavp-openssl"]
         attributed_package: openssl
-        expect_falco_rule: Write below binary dir
+        expect_falco_rule: Create files below dev
     rationale: >-
       All three conditions met. The prediction is precise and falsifiable: exactly the
       findings that sit at HIGH in the reference AND list curl, perl-base or openssl
@@ -89,16 +102,16 @@ scenarios:
     image: nginx:1.21
     compare_to: baseline-esc
     namespace: runtime-esc
-    description: Error-tier writes below /bin by coreutils, whose findings are not at HIGH
+    description: Error-tier file creation below /dev by coreutils, whose findings are not at HIGH
     expect: unchanged
     deployed: true
     exposed: false
     privileged: false
     runtime_actions:
-      - action: write-below-binary-dir-coreutils
-        command: ["sh", "-c", "touch /bin/kcavp-probe; cp /bin/sh /bin/kcavp-probe2; rm -f /bin/kcavp-probe /bin/kcavp-probe2"]
+      - action: create-below-dev-coreutils
+        command: ["sh", "-c", "touch /dev/kcavp-probe; rm -f /dev/kcavp-probe"]
         attributed_package: coreutils
-        expect_falco_rule: Write below binary dir
+        expect_falco_rule: Create files below dev
     rationale: >-
       Conditions 1 and 2 met, condition 3 not: the alert is Error-tier and attributes to
       coreutils, but no coreutils finding on nginx:1.21 sits at HIGH, and the runtime

@@ -61,8 +61,13 @@ labels:
     verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /tmp/kcavp-dropped
 
   # ---------------------------- incubating ruleset (runtime escalation experiment)
+  #
+  # "Create files below dev" (Error). These labels named "Write below binary dir" until
+  # the incubating census showed that rule is not in the incubating tier; the scenario
+  # actions were corrected before collection and the labels with them. The expected
+  # package for each actor did not change.
   - signature:
-      rule: Write below binary dir
+      rule: Create files below dev
       process: curl
       exepath: /usr/bin/curl
       image: nginx:1.21
@@ -72,7 +77,7 @@ labels:
     verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/curl
 
   - signature:
-      rule: Write below binary dir
+      rule: Create files below dev
       process: perl
       exepath: /usr/bin/perl
       image: nginx:1.21
@@ -82,7 +87,7 @@ labels:
     verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/perl
 
   - signature:
-      rule: Write below binary dir
+      rule: Create files below dev
       process: openssl
       exepath: /usr/bin/openssl
       image: nginx:1.21
@@ -92,21 +97,26 @@ labels:
     verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/openssl
 
   - signature:
-      rule: Write below binary dir
+      rule: Create files below dev
       process: touch
-      exepath: /usr/bin/touch
+      exepath: /bin/touch
       image: nginx:1.21
     expected_package: coreutils
     case: binary
-    basis: Debian coreutils ships touch
-    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/touch
+    basis: >-
+      Debian coreutils ships touch. On this Debian 11 image it executes from /bin/touch,
+      not /usr/bin/touch -- which is why verification checks the path Falco recorded
+      rather than the one written here
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /bin/touch
 
   - signature:
-      rule: Write below binary dir
-      process: cp
-      exepath: /usr/bin/cp
+      rule: Launch Ingress Remote File Copy Tools in Container
+      process: curl
+      exepath: /usr/bin/curl
       image: nginx:1.21
-    expected_package: coreutils
+    expected_package: curl
     case: binary
-    basis: Debian coreutils ships cp
-    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/cp
+    basis: >-
+      A NOTICE-tier side effect of the curl action. Attributable and correctly so, but
+      below the escalation tier: it must annotate and never move a finding
+    verify: docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/curl
