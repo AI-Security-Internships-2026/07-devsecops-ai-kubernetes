@@ -419,8 +419,8 @@ class TestScoring:
 
     def test_movable_excludes_findings_already_at_the_ladder_bound(self):
         """
-        359 of nginx's 560 findings are already Track; no escalation rule will move
-        them, so counting them as failures measures the image, not the method.
+        A finding already at the top of the ladder cannot escalate (24 of nginx:1.21's
+        635), so counting it as a failure to escalate measures the image, not the method.
         """
         ref = {"a": "CRITICAL", "b": "HIGH", "c": "LOW"}
         got = {"a": "CRITICAL", "b": "CRITICAL", "c": "LOW"}

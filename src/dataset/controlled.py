@@ -387,9 +387,12 @@ def movable(priority: str, direction: str) -> bool:
     Could a finding at `priority` move in `direction` at all?
 
     The headline agreement rate divides by every shared finding, which badly understates
-    a deliberately narrow rule. nginx:1.21 yields 560 findings of which 359 are already
-    Track: no escalation rule will ever move those, so counting them as failures to
-    escalate measures the image's severity distribution, not the method.
+    a deliberately narrow rule: on nginx:1.21 (635 findings in the November collection)
+    the context escalation rule can reach only the 14 Attend findings with EPSS >= 0.05,
+    so most "failures to escalate" measure the image's severity distribution, not the
+    method. This function removes only what the ladder itself forbids -- the 24 findings
+    already at Act cannot rise -- giving 611 movable, and leaves the rule's own reach to
+    be stated beside the number rather than encoded into it.
 
     This denominator is intentionally rule-agnostic -- it asks only whether the ordinal
     ladder permits movement, never whether a particular threshold was met. Encoding the

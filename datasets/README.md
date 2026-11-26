@@ -70,7 +70,7 @@ questions and are deliberately kept separate rather than merged into one corpus.
 | Question | Would a method have flagged vulnerabilities that later acquired exploitation evidence? | Does deployment context and runtime attribution change decisions correctly? |
 | Scale | ~937k rows, 3 snapshots | small, factorial scenarios |
 | Ground truth | CISA KEV additions after the snapshot | recorded directly from the controlled setup |
-| Status | ✅ built | ✅ built — 7 of 10 scenarios executed |
+| Status | ✅ built | ✅ built — all 15 scenarios executed live |
 
 ---
 
@@ -189,45 +189,48 @@ they are experiment outputs rather than a redistributable corpus:
 
 | Path | What it holds |
 |---|---|
-| `experiments/dataset-b/scenarios.yaml` | the scenario matrix: 14 scenarios with pre-registered expected directions, `compare_to` reference, exemptions, provoking commands and context overrides |
+| `experiments/dataset-b/scenarios.yaml` | the scenario matrix: 15 scenarios with pre-registered expected directions, `compare_to` reference, exemptions, provoking commands and context overrides |
 | `experiments/dataset-b/manifests.yaml` | the rendered Kubernetes manifests the scenarios deploy |
-| `experiments/dataset-b/results.json` | scored results, 7 scenarios executed against a live cluster |
-| `experiments/dataset-b/bound-sweep/` | the same scoring under escalation bounds 0, +1, +2 and unbounded (experiment 6B) |
+| `experiments/dataset-b/decisions/` | one decision report per scenario: the findings scored, the context observed and the Falco alerts that reached the engine |
+| `experiments/dataset-b/results.json` | scored results for the 12 non-reference scenarios |
+| `experiments/dataset-b/collection.json` | when the collection ran, at which commit, and which scenarios it covered |
+| `experiments/dataset-b/bound-sweep/` | the same scoring under escalation bounds 0, +1, +2 and unbounded (experiment 6B), re-scored from `decisions/` |
+| `experiments/dataset-b/archive/` | the October MicroK8s run, superseded; see its README |
 
-**Scope actually executed.** 14 scenarios are defined; **7** have been deployed and scored
-against a live cluster. The scored set covers exposure (NodePort and LoadBalancer),
-privilege, non-deployment, attributable and unattributable runtime evidence, and
-language-level packages.
+**Scope actually executed.** All 15 scenarios were deployed and scored in one live
+collection on 22 November 2026: a single-node k3d cluster on the evaluation host, with
+Falco 0.45.2 (default ruleset) for runtime evidence. That covers exposure (NodePort and
+LoadBalancer), privilege, combined exposure and privilege, non-deployment with the KEV
+exemption, language-level packages, three runtime scenarios and three noisy-context
+scenarios. Re-scoring each committed decision report at the shipped thresholds reproduces
+every live decision exactly; `build_dataset_b.py bound-sweep` checks this before writing.
 
-**Correction to an earlier statement in this file.** It previously said the combined
-exposed-and-privileged case (C4) was "defined but not yet executed". It was not defined at
-all. It is now, as `exposed-privileged`, together with three noisy-context scenarios
-(`context-unavailable`, `context-stale-exposure`, `context-conflicting-absence`) that hand
-the decision engine metadata which does not describe the pod they deploy. None of the four
-has been executed on a cluster. All four are scored offline against committed scan
-evidence by `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep`, which
-is a reconstruction of the context arm and is labelled as one.
+The October run on MicroK8s covered 7 scenarios and its decision reports were never
+committed (`.gitignore` excluded them), so its results could not be audited. It is
+archived and no longer cited.
 
-**Known gaps, stated rather than implied.**
+Runtime escalation is exercised in a separate experiment, `experiments/runtime-escalation/`,
+because it changes the one thing Dataset B holds fixed: the Falco ruleset.
 
-- The `runtime-attributable` scenario scored **0 of 540** movable findings. The reason is
-  a conjunction, and reporting only the first part of it has been misleading: escalation
-  requires a critical-tier alert, attributable to a package the finding affects, on a
-  finding sitting at HIGH. The alert this scenario provokes is attributable but arrives at
-  `Warning`; the committed capture's only critical-tier alerts are unattributable. A
-  measured result, not a missing one — and *not* evidence of a successful live escalation.
-  The decomposition is in `scripts/run_evaluation.py --experiment runtime-attribution`.
-- `experiments/dataset-b/decisions/` — the per-scenario pipeline reports that
-  `results.json` was scored from — is **not committed**, so Dataset B cannot currently be
-  re-scored offline from this repository. Committing it needs a cluster run.
+**Known gaps and deviations, stated rather than implied.**
+
+- `runtime-attributable` scored **0 of 611** movable findings. Its alert is correctly
+  attributed to `coreutils` but arrives at `Warning`, and Falco's default ruleset has no
+  `Error` rules at all (`experiments/evidence/falco_ruleset_census_default.json`).
+  Escalation needs a critical-tier alert, attributable to a package the finding affects, on
+  a finding at HIGH. `scripts/run_evaluation.py --experiment runtime-attribution` reports
+  the three conditions per scenario.
+- `runtime-unattributable` raised no alert, because *Terminal shell in container* needs a
+  TTY and the harness has none. Its "unchanged" is trivial. `runtime-unattributable-critical`
+  was added for that reason; it raises a real Critical alert, which is correctly declined.
 - Two of the three noisy-context scenarios deviate from their pre-registered expectation,
   by withholding a de-escalation rather than by applying one. That is recorded as a result
   rather than corrected: the expectation was too strong because the internal-only
-  reference is itself a de-escalating context. See `experiments/EVIDENCE-MANIFEST.md`.
+  reference is itself a de-escalating context.
 
-Scenario-level reconciliation of expected against observed attribution is in
-`experiments/evidence/runtime_attribution_labels.yaml`; every label there is marked
-unverified until its recorded `verify` command has been run inside the image.
+Expected package ownership for every alert that reached the engine is in
+`experiments/evidence/runtime_attribution_labels.yaml`. Each label has been checked inside
+its image (`runtime_attribution_labels.verification.json`).
 
 ---
 
@@ -244,6 +247,10 @@ datasets/
 experiments/dataset-b/                Dataset B (committed; experiment outputs)
   scenarios.yaml                      scenario matrix, pre-registered expectations
   manifests.yaml                      rendered Kubernetes manifests
-  results.json                        scored results, 7 scenarios
+  decisions/                          per-scenario decision reports
+  results.json                        scored results
   bound-sweep/                        experiment 6B: bounds 0, +1, +2, unbounded
+  archive/                            superseded October run
+
+experiments/runtime-escalation/       live runtime escalation, incubating ruleset
 ```

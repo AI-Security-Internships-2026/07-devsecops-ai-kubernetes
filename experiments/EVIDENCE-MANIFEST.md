@@ -6,7 +6,7 @@
 > so a citation to an artifact that is not there cannot sit here reading
 > plausibly.
 
-Built 2026-11-26 06:44 UTC · repository at `cdd4cfc` on branch `abdul-hadi-week-14`
+Built 2026-11-26 06:50 UTC · repository at `fc7d10c` on branch `abdul-hadi-week-14`
 
 Manuscript: `Final-Documents/05-paper-draft-v2.tex` — maintained on Overleaf, outside this repository
 
@@ -45,7 +45,7 @@ reading list.
 | `falco-capture` | RT-inputs | inputs | `python scripts/assemble_falco_capture.py` | `experiments/evidence/falco_alerts.json` | b82a978 | — |
 | `image-evidence` | E1 | inputs | `python run.py pipeline <image>` | `experiments/evidence/MANIFEST.md` | b82a978 | — |
 | `httpd-evidence` | E2 | inputs | `python run.py pipeline httpd:2.4.49` | `experiments/dataset-b/decisions/not-deployed.json` | 42a0145 | — |
-| `overhead` | X1 | numbers | `python scripts/measure_overhead.py --runs 6 --decision-repeats 3` | `experiments/publication/paper-overhead/overhead.json` | - | — |
+| `overhead` | X1 | numbers | `python scripts/measure_overhead.py --runs 6 --decision-repeats 3` | `experiments/publication/paper-overhead/overhead.json` | b0b37e1 | — |
 | `falco-ruleset-census` | X2 | numbers | `python scripts/falco_ruleset_census.py` | `experiments/evidence/falco_ruleset_census_default.json` | 3dde284 | — |
 
 Notes:
@@ -74,9 +74,9 @@ Notes:
 | `signal-coverage` | B1-fig | figure | `python scripts/make_figures.py --signal-coverage` | `experiments/publication/paper-main-90d/tables/signal_coverage.csv` | 1697161 | — |
 | `prespecified-comparisons` | R1c | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests_prespecified.csv` | ba3cd7c | — |
 | `per-snapshot` | R3 | table | `python scripts/run_evaluation.py --experiment historical-per-snapshot` | `experiments/publication/paper-per-snapshot-90d/tables/per_snapshot.csv` | ba3cd7c | c9e5cf6+dirty |
-| `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | ba3cd7c | — |
-| `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | ba3cd7c | 71a4e8e+dirty |
-| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | ba3cd7c | 71a4e8e+dirty |
+| `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | fc7d10c | — |
+| `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | ba3cd7c | fc7d10c+dirty |
+| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | ba3cd7c | fc7d10c+dirty |
 | `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | 181828d | — |
 | `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | 181828d | — |
 | `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | 181828d | — |

@@ -100,9 +100,9 @@ class TestContextArmCoverage:
 class TestTheBoundReproducesTheLiveFinding:
 
     def test_one_two_and_unbounded_are_indistinguishable(self):
-        # Independent corroboration of the Dataset B bound sweep, on a different scan of
-        # the same image. The counts differ (493 findings here, 560 there); the pattern
-        # must not.
+        # The context arm and the committed Dataset B bound sweep now read the same
+        # decision files, so they must agree on the pattern: +1, +2 and unbounded
+        # identical, 0 different.
         rows, _ = TS.sweep_context(parameters=("max_escalation_levels",))
         by_value = {}
         for row in rows:
