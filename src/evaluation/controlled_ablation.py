@@ -19,23 +19,22 @@ Two views, because they answer different questions
 sweep. It reports what each component did when the experiment was actually executed.
 It is authoritative about what happened and silent about anything not run.
 
-**Reconstructed** re-scores committed scan evidence with each component switched off, in
-the pre-registered deployment contexts. It is a true leave-one-out: identical findings,
-identical contexts, one component removed. It can answer counterfactuals the observed run
-cannot — "what would these findings have looked like with no context at all?" — at the
-cost of being a reconstruction rather than a cluster run.
+**Reconstructed** re-scores each scenario's committed decision file -- the findings, the
+context and the Falco alerts the live run recorded -- with each component switched off. It
+is a true leave-one-out: identical findings, identical context, one component removed. It
+answers counterfactuals the observed run cannot ("what would these findings have looked
+like with no context at all?"). Because a re-score at the shipped thresholds reproduces
+the live decisions exactly (checked by `build_dataset_b.py bound-sweep` before it writes),
+a delta here is attributable to the removed component and to nothing else.
 
-Reported together, never merged. They are computed from different scans (the live run saw
-560 findings on `nginx:1.21`, the committed evidence has 493), so a difference between
-them is a difference in corpus before it is anything else.
-
-The runtime row is honest about being empty
--------------------------------------------
-On both views the runtime component moves nothing, and the reason is reported rather than
-left as a null: the committed capture contains no alert that is simultaneously
-critical-tier and attributable to a package carrying a HIGH finding. See
-`src.evaluation.runtime_attribution` for that decomposition. A zero here is a statement
-about the evidence available, not a measurement of the component's effect.
+The runtime row on Dataset B is empty, and says why
+---------------------------------------------------
+Under Falco's default ruleset no Dataset B scenario produces an alert that is at once
+critical-tier and attributable to a package carrying a HIGH finding, so removing the
+runtime component changes nothing there. That is a statement about the evidence the
+default ruleset produces, not about the component: the runtime component's effect is
+measured in `experiments/runtime-escalation/`, where it is exercised deliberately. See
+`src.evaluation.runtime_attribution` for the decomposition.
 """
 
 import json
@@ -119,7 +118,8 @@ def observed_components(results=None, sweep=None) -> list[dict]:
     results = results if results is not None else load_results()
     sweep = sweep if sweep is not None else load_bound_sweep()
 
-    runtime_names = {"runtime-attributable", "runtime-unattributable"}
+    runtime_names = {"runtime-attributable", "runtime-unattributable",
+                     "runtime-unattributable-critical"}
     rows = []
     for result in results:
         moved = count_movements(result)
@@ -234,9 +234,18 @@ def reconstructed_components(scenarios=None) -> tuple[list[dict], list[dict]]:
 
     rows = []
     for scenario in usable:
-        findings = evidence.load_findings(scenario.image)
-        alerts = evidence.load_alerts(scenario.image)
-        context = scenario.injected_context()
+        # The scenario's committed decision file where there is one: its own findings,
+        # the context it recorded and its own Falco alerts, which the live run used.
+        report = evidence.decision_report(scenario)
+        if report is not None:
+            findings = report.get("findings") or []
+            context = report.get("context")
+            alerts = report.get("runtime_alerts") or []
+        else:
+            findings = evidence.load_findings(scenario.image)
+            context = scenario.injected_context()
+            alerts = evidence.load_alerts(scenario.image) if scenario.runtime_actions \
+                else []
         baseline = None
         for variant, options in VARIANTS.items():
             decisions = evidence.decisions_under(
@@ -244,9 +253,9 @@ def reconstructed_components(scenarios=None) -> tuple[list[dict], list[dict]]:
                 context=None if options.get("drop_context") else context,
                 thresholds=(None if "bound" not in options else
                             _bounded(options["bound"])),
-                runtime=(None if options.get("drop_runtime")
+                runtime=(None if options.get("drop_runtime") or not alerts
                          else evidence.runtime_provider(alerts)),
-                enable_exploit=options.get("enable_exploit", True))
+                enable_exploit=options.get("enable_exploit", True), mode=None)
             if variant == "full":
                 baseline = decisions
                 changed = 0

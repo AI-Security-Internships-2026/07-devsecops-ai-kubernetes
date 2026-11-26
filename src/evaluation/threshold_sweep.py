@@ -28,18 +28,12 @@ inferred. They are then swept on the controlled corpus, where context exists.
 
 What the context arm is, exactly
 --------------------------------
-The context arm re-scores **committed scan evidence** (``experiments/evidence/
-triage_run_<image>.json``, real Trivy output enriched with real EPSS and KEV) under the
-deployment contexts the Dataset B scenario matrix pre-registers. The findings are
-measured; the context is constructed — exactly as the scenario matrix constructs it on a
-live cluster by deploying one image three different ways.
-
-It is therefore a faithful *offline reconstruction of the context arm*, not a replay of
-the Dataset B run itself: that run scanned a different day's vulnerability database and
-saw 560 findings on ``nginx:1.21`` where the committed evidence has 493. Both numbers are
-reported rather than reconciled, because reconciling them would mean choosing which scan
-to call authoritative. What a sweep needs is a finding population that is fixed across
-threshold values and auditable by a reader; this one is both.
+The context arm re-scores each Dataset B scenario's **committed decision file** -- the
+scan the live run scored, with the context it observed and the Falco alerts it recorded --
+at each threshold value. At the shipped values that re-score reproduces the live decisions
+exactly (verified by ``build_dataset_b.py bound-sweep`` before anything is written), so
+every other row differs from the live run by the swept parameter alone. The finding
+population is fixed across values and auditable by anyone who clones the repository.
 
 Reading a sweep row
 -------------------
@@ -186,9 +180,10 @@ def sweep_context(parameters=None, scenarios=None) -> tuple[list[dict], list[dic
             for scenario in usable:
                 if scenario.name in scored_names:
                     continue
-                findings = load_evidence_findings(scenario.image)
+                # The scenario's own committed decision file where there is one -- the
+                # scan the live run scored, which an offline re-score reproduces exactly.
+                findings = evidence.scenario_findings(scenario)
                 reference = by_name[scenario.compare_to]
-                _ = findings
                 for side in (reference, scenario):
                     if side.name not in cache:
                         cache[side.name] = evidence.scenario_decisions(

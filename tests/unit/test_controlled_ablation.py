@@ -118,9 +118,24 @@ class TestReconstructedAblation:
         assert full["actionable"] == without["actionable"]
         assert full["tier_critical"] != without["tier_critical"]
 
-    def test_scenarios_without_committed_evidence_are_reported(self):
+    def test_every_scenario_is_either_scored_or_reported(self):
+        # Once every Dataset B decision file was committed, all scenarios became
+        # reconstructable and nothing is skipped. The property that matters is not that
+        # something is skipped -- an earlier version asserted that, which was a fact about
+        # the old data -- but that nothing is lost silently.
+        from src.dataset import controlled
         rows, skipped = CA.reconstructed_components()
-        assert skipped, "not every scenario image has a committed scan"
-        assert all("no committed scan evidence" in s["reason"] for s in skipped)
-        scored_names = {r["scenario"] for r in rows}
-        assert scored_names.isdisjoint({s["scenario"] for s in skipped})
+        scored = {r["scenario"] for r in rows}
+        reported = {s["scenario"] for s in skipped}
+        assert scored.isdisjoint(reported)
+        assert scored | reported == {s.name for s in controlled.load_scenarios()}
+        assert all(s["reason"] for s in skipped)
+
+    def test_the_committed_decision_files_are_the_source(self):
+        # 635 findings on nginx:1.21 is the November scan the live run scored; the
+        # September per-image evidence had 493. Pinned so the offline arm and the
+        # Dataset B results cannot drift onto different corpora again.
+        rows, _ = CA.reconstructed_components()
+        baseline = next(r for r in rows
+                        if r["scenario"] == "baseline" and r["variant"] == "full")
+        assert baseline["findings"] == 635

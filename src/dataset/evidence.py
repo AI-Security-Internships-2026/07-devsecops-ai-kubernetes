@@ -25,11 +25,12 @@ stated once here:
   enabled. A scenario's context is built from the pre-registered scenario matrix, exactly
   as the live run builds it by deploying the image that way.
 
-Re-scoring committed findings under a constructed context is therefore a reconstruction of
-the *context arm* of an experiment, not a replay of the run. The two differ: the live
-Dataset B run saw 560 findings on `nginx:1.21` against a different day's vulnerability
-database, where the committed evidence has 493. Neither number is wrong and neither is
-authoritative; experiments report which corpus they used and leave the two unreconciled.
+Where a scenario has a committed Dataset B decision file, that file is preferred: it holds
+the findings the live run scored and the context and alerts it observed, so re-scoring it
+is a replay of the run rather than a reconstruction (see `decision_report`). The per-image
+scan evidence is the fallback, and re-scoring it under a constructed context is a
+reconstruction of the *context arm* only; it is a different day's scan and its counts
+differ from the live run's.
 
 What this module will not do
 ----------------------------
@@ -245,19 +246,51 @@ def decisions_under(findings: list[dict], context: dict | None = None,
     return out
 
 
+DATASET_B_DECISIONS = config.ROOT / "experiments" / "dataset-b" / "decisions"
+
+
+def decision_report(scenario) -> dict | None:
+    """
+    The committed Dataset B decision file for this scenario, if there is one.
+
+    Preferred over the per-image scan evidence because it is the scan the live run
+    actually scored, with the context and the scenario's own Falco alerts recorded beside
+    it. Re-scoring it at the shipped thresholds reproduces the live decisions exactly for
+    every scenario (`build_dataset_b.py bound-sweep` checks this before writing), which is
+    what licenses an offline experiment to vary a threshold or remove a component and
+    attribute the difference to that change alone.
+    """
+    path = DATASET_B_DECISIONS / f"{scenario.name}.json"
+    if not path.exists():
+        return None
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return report if "context" in report else None
+
+
 def scenario_decisions(scenario, thresholds: Thresholds | None = None,
                        with_runtime: bool = True) -> dict:
     """
     cve_id -> priority for one scenario, re-scored offline from committed evidence.
 
-    The context handed to the engine is `scenario.injected_context()`, not
-    `expected_context()`. For every ordinary scenario the two are identical; for a
-    noisy-context scenario the difference *is* the experiment, and scoring the expected
-    context would quietly test the case the matrix says it is not testing.
+    From the scenario's committed decision file when there is one: its findings, the
+    context it recorded and its own Falco alerts. Otherwise from the per-image scan
+    evidence under `scenario.injected_context()` -- not `expected_context()`, because for a
+    noisy-context scenario the difference *is* the experiment.
 
     Runtime evidence is supplied only to scenarios that provoke it. A reference scenario
     provokes none, so comparing against it isolates whichever signal the scenario adds.
     """
+    report = decision_report(scenario)
+    if report is not None:
+        runtime = None
+        if with_runtime and "runtime_alerts" in report:
+            alerts = report.get("runtime_alerts") or []
+            runtime = (runtime_provider(alerts) if alerts
+                       else (report.get("runtime") or {"available": True, "count": 0}))
+        return decisions_under(report.get("findings") or [],
+                               context=report.get("context"),
+                               thresholds=thresholds, runtime=runtime, mode=None)
+
     findings = load_findings(scenario.image)
     runtime = None
     if with_runtime and scenario.runtime_actions:
@@ -266,18 +299,23 @@ def scenario_decisions(scenario, thresholds: Thresholds | None = None,
                            thresholds=thresholds, runtime=runtime)
 
 
+def scenario_findings(scenario) -> list[dict]:
+    """The findings a scenario is re-scored from, from the same source as above."""
+    report = decision_report(scenario)
+    return (report.get("findings") or []) if report is not None \
+        else load_findings(scenario.image)
+
+
 def reconstructable(scenarios: list) -> list:
     """
-    The scenarios whose image has committed scan evidence.
+    The scenarios that can be re-scored offline: a committed decision file, or committed
+    scan evidence for the image.
 
     The complement is left to the caller to report rather than dropped here: an experiment
     that quietly discarded two of its scenarios would overstate its own coverage.
     """
-    keep = []
-    for scenario in scenarios:
-        if evidence_path(scenario.image).exists():
-            keep.append(scenario)
-    return keep
+    return [s for s in scenarios
+            if decision_report(s) is not None or evidence_path(s.image).exists()]
 
 
 def as_float(value, default: float = 0.0) -> float:
