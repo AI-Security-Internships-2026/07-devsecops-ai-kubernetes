@@ -45,7 +45,7 @@ class TestScopeAlerts:
         # How another user's Docker container appears to Falco inside k3d: no
         # namespace, no image. It must never be kept by default.
         foreign = alert(None, image="", rule="Read sensitive file untrusted",
-                        process="pg_isready")
+                        process="foreign-process")
         kept, dropped = scope_alerts([foreign, alert("dataset-b")], ["dataset-b"])
         assert foreign not in kept
         assert dropped == 1
@@ -85,8 +85,8 @@ class TestSavingIsScoped:
         monkeypatch.setattr(falco_client.config, "RESULTS_DIR", tmp_path)
         monkeypatch.setattr(falco_client.config, "ensure_dirs", lambda: None)
         path = falco_client._save_alerts(
-            [alert(None, image="", process="pg_isready")], namespaces=["dataset-b"])
-        assert "pg_isready" not in path.read_text(encoding="utf-8")
+            [alert(None, image="", process="foreign-process")], namespaces=["dataset-b"])
+        assert "foreign-process" not in path.read_text(encoding="utf-8")
 
     def test_an_unscoped_save_warns_about_unresolved_containers(
             self, tmp_path, monkeypatch, capsys):

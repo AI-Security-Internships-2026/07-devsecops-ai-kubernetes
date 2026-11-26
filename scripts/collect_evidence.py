@@ -52,10 +52,9 @@ ARTIFACTS = [
      "Machine-readable form of the same cluster report."),
     ("cluster_inventory.json", "python run.py discover",
      "Pods, images, phase, exposure and privilege - the K8s context input."),
-    ("falco_alerts.json", "python run.py falco-capture --live",
-     "Normalised Falco runtime alerts as the tool consumes them."),
-    ("falco_captured.jsonl", "bash scripts/falco_setup.sh capture 45",
-     "Raw Falco JSONL exactly as the kernel probe emitted it."),
+    # No Falco files here. A raw capture from a shared host records other users'
+    # processes, so the committed capture is assembled from scoped decision files by
+    # `scripts/assemble_falco_capture.py` instead of being copied from results/.
     ("cve_watch_alerts.md", "python run.py watch",
      "Fresh-CVE watcher output: SBOM x feed matches."),
     ("triage_run.json", "python run.py pipeline <image>",

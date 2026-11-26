@@ -16,8 +16,7 @@ python scripts/collect_evidence.py --label <tag>
 | `scan_cluster_report.md` | `python run.py scan-cluster --namespace default` | Cluster-wide triage: every running image, with Act/Attend/Track counts. | 412 bytes, verbatim |
 | `scan_cluster_report.json` | `python run.py scan-cluster --namespace default` | Machine-readable form of the same cluster report. | 1,064 bytes, verbatim |
 | `cluster_inventory.json` | `python run.py discover` | Pods, images, phase, exposure and privilege - the K8s context input. | 3,595 bytes, verbatim |
-| `falco_alerts.json` | `python run.py falco-capture --live` | Normalised Falco runtime alerts as the tool consumes them. | 21,225 bytes, verbatim |
-| `falco_captured.jsonl` | `bash scripts/falco_setup.sh capture 45` | Raw Falco JSONL exactly as the kernel probe emitted it. | 37,374 bytes, verbatim |
+| `falco_alerts.json` | `python scripts/assemble_falco_capture.py` | Falco alerts from this project's own scenario pods, assembled from the committed decision files (see *Falco capture* below). | replaced 2026-11 |
 | `cve_watch_alerts.md` | `python run.py watch` | Fresh-CVE watcher output: SBOM x feed matches. | 70,462 bytes, verbatim |
 | `triage_run.json` | `python run.py pipeline <image>` | Most recent single-image triage run. — vuln-demo:1.0: 175 CVEs, Act 4, Attend 15, reduction 89.1% | 120,462 bytes, verbatim |
 | `eval.md` | `python scripts/evaluate_triage.py experiments/results --out eval` | Evaluation tables: baselines, KEV recall, context/runtime effect, attribution. | 3,785 bytes, verbatim |
@@ -47,28 +46,31 @@ and a test pins the behaviour. The duplicate file is kept rather than deleted be
 `MANIFEST.md` above has referenced it since week 10 and removing it would break that
 reference for no gain.
 
-## Images referenced in the manuscript with no scan committed here
-
-`httpd:2.4.49` carries the CISA KEV case and is the image behind Dataset B's
-`not-deployed` scenario and its 130 de-escalations. **No scan of it is committed**, so
-that result's input cannot be audited from this repository. Producing it needs Trivy and
-Docker but no cluster:
-
-```bash
-python run.py pipeline httpd:2.4.49
-python scripts/collect_evidence.py --label <tag>
-```
-
-Tracked as `httpd-evidence` in `experiments/paper-artifacts.yaml`, where it is recorded
-as `missing` rather than omitted.
-
 ## Falco capture
 
-`falco_alerts.json` holds 20 alerts and contains **no event that is simultaneously
-critical-tier, attributable to a package a finding affects, and landing on a finding at
-HIGH**. All three conditions are required for a runtime escalation, which is why none is
-demonstrated. The decomposition, per image and per condition, is produced by:
+Replaced in November 2026 (issue #25). The September capture was taken host-wide on a
+shared machine, so it included other users' container activity that was not evidence
+about any image triaged here; the raw `falco_captured.jsonl` has been removed for the
+same reason, and `collect_evidence.py` no longer copies either file.
+
+`falco_alerts.json` now holds the **8** alerts that reached the decision engine in the
+live runs, each captured scoped to its scenario's own pods and time window and tagged with
+its experiment, scenario and ruleset:
+
+| Ruleset | Experiment | Alerts |
+|---|---|---|
+| default (Falco 0.45.2) | `experiments/dataset-b/` | 3 (2 Warning, 1 Critical) |
+| incubating | `experiments/runtime-escalation/` | 5 (4 Error, 1 Notice) |
+
+Regenerate with `python scripts/assemble_falco_capture.py`. Attribution accuracy and the
+three escalation conditions per scenario are produced by:
 
 ```bash
 python scripts/run_evaluation.py --experiment runtime-attribution
 ```
+
+## Images referenced in the manuscript with no scan committed here (resolved)
+
+The Dataset B decision files, including `not-deployed` on `httpd:2.4.49`, are now committed
+under `experiments/dataset-b/decisions/`, each holding the findings the live run scored.
+The `httpd:2.4.49` input is therefore auditable from the repository.
