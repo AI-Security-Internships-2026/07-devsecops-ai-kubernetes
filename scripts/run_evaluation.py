@@ -305,7 +305,7 @@ def run_controlled_ablation(args, records, manifest):
               "table.")
 
     reconstructed, skipped = CA.reconstructed_components()
-    print("\nReconstructed — leave-one-out on committed scan evidence")
+    print("\nReconstructed — leave-one-out on committed decision files")
     print(f"\n{'scenario':<24}{'variant':<16}{'n':>5}{'changed':>9}{'actionable':>12}"
           f"{'CRIT':>6}{'HIGH':>6}")
     print("-" * 78)
@@ -316,11 +316,19 @@ def run_controlled_ablation(args, records, manifest):
     if skipped:
         print(f"\n[*] Not reconstructable offline ({len(skipped)}): "
               f"{', '.join(s['scenario'] for s in skipped)}")
-        print("    Their images have no committed scan. Committing one would make this "
-              "arm\n    cover the de-escalation and language-package cases too.")
+        print("    No committed decision file or scan evidence for them.")
 
-    runtime_rows = [r for r in observed if r["component"] == "runtime"]
-    if runtime_rows and not any(r["moved"] for r in runtime_rows):
+    # Computed from both views, never asserted: removing runtime evidence can matter in a
+    # scenario whose independent variable is not runtime at all. In
+    # context-conflicting-absence it is the runtime signal that stops findings being
+    # deferred on stale "not deployed" metadata.
+    runtime_moved = [r for r in observed if r["component"] == "runtime" and r["moved"]]
+    runtime_changed = [r for r in reconstructed
+                       if r["variant"] == "minus-runtime" and r["findings_changed_vs_full"]]
+    if runtime_changed:
+        print("\n[*] Removing runtime evidence changes decisions in: " + ", ".join(
+            f"{r['scenario']} ({r['findings_changed_vs_full']})" for r in runtime_changed))
+    if not runtime_moved and not runtime_changed:
         print("\n[!] The runtime component moved nothing, on both views. That is a "
               "property of the\n    evidence available, not a measurement of the "
               "component: see\n    `python scripts/run_evaluation.py --experiment "

@@ -1,9 +1,9 @@
 {
   "movements_by_bound": {
-    "0": 18,
-    "1": 43,
-    "2": 43,
-    "-1": 43
+    "0": 30,
+    "1": 67,
+    "2": 67,
+    "-1": 67
   },
   "distinct_outcomes": 2,
   "indistinguishable_groups": [

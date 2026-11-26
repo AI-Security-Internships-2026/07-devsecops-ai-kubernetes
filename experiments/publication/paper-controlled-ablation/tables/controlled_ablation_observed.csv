@@ -1,12 +1,17 @@
 agrees_with_expectation,component,de_escalated,escalated,escalations_vs_default,expected_direction,findings_compared,movable,moved,note,scenario,view,wrong_direction
-14,context,0,14,,escalate,560,540,14,,exposed-nodeport,observed,0
-14,context,0,14,,escalate,560,540,14,,exposed-loadbalancer,observed,0
-14,context,0,14,,escalate,560,540,14,,privileged-internal,observed,0
-130,context,130,0,,de-escalate,161,130,130,,not-deployed,observed,0
-0,runtime,0,0,,escalate,560,540,0,,runtime-attributable,observed,0
-560,runtime,0,0,,unchanged,560,560,0,,runtime-unattributable,observed,0
-1,context,0,1,,escalate,179,178,1,,language-packages,observed,0
-,bound,130,18,-25,n/a,,,148,,"all scenarios, max_escalation_levels=0",observed,0
-,bound,130,43,0,n/a,,,173,the shipped value,"all scenarios, max_escalation_levels=1",observed,0
-,bound,130,43,0,n/a,,,173,,"all scenarios, max_escalation_levels=2",observed,0
-,bound,130,43,0,n/a,,,173,unbounded,"all scenarios, max_escalation_levels=-1",observed,0
+14,context,0,14,,escalate,635,611,14,,exposed-nodeport,observed,0
+14,context,0,14,,escalate,635,611,14,,exposed-loadbalancer,observed,0
+14,context,0,14,,escalate,635,611,14,,privileged-internal,observed,0
+134,context,134,0,,de-escalate,161,134,134,,not-deployed,observed,0
+0,runtime,0,0,,escalate,635,611,0,,runtime-attributable,observed,0
+635,runtime,0,0,,unchanged,635,635,0,,runtime-unattributable,observed,0
+1,context,0,1,,escalate,216,215,1,,language-packages,observed,0
+14,context,0,14,,escalate,635,611,14,,exposed-privileged,observed,0
+630,context,0,5,,unchanged,635,635,5,,context-unavailable,observed,5
+635,context,0,0,,unchanged,635,635,0,,context-stale-exposure,observed,0
+630,context,0,5,,unchanged,635,635,5,,context-conflicting-absence,observed,5
+635,runtime,0,0,,unchanged,635,635,0,,runtime-unattributable-critical,observed,0
+,bound,134,30,-37,n/a,,,164,,"all scenarios, max_escalation_levels=0",observed,10
+,bound,134,67,0,n/a,,,201,the shipped value,"all scenarios, max_escalation_levels=1",observed,10
+,bound,134,67,0,n/a,,,201,,"all scenarios, max_escalation_levels=2",observed,10
+,bound,134,67,0,n/a,,,201,unbounded,"all scenarios, max_escalation_levels=-1",observed,10
