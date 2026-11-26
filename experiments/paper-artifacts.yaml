@@ -307,12 +307,12 @@ items:
     title: Per-scenario pipeline reports behind Dataset B
     produced_by: python scripts/build_dataset_b.py collect
     source: experiments/dataset-b/decisions/
-    status: missing
+    status: committed
     note: >-
-      results.json is committed; the per-scenario decision reports it was scored from are
-      not, so Dataset B cannot currently be re-scored offline. Committing them would make
-      the bound sweep and the context arm reproducible from the repository alone. Needs a
-      cluster run.
+      All 15 per-scenario decision reports from the November k3d run, each recording the
+      findings scored, the context observed and the scenario's own Falco alerts. A
+      re-score at the shipped thresholds reproduces every live decision exactly; the bound
+      sweep and the context arm of the threshold sweep are computed from these files.
 
   # ---------------------------------------------------------------- runtime (#25)
   - id: runtime-attribution-accuracy
@@ -324,8 +324,10 @@ items:
     source: experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv
     status: generated
     note: >-
-      Provisional. Every label is asserted from packaging conventions and marked
-      unverified until its recorded `verify` command has been run against the image.
+      Eight live-captured alert cases. All seven labels confirmed by
+      scripts/verify_attribution_labels.py (dpkg -S on the recorded executable inside the
+      image); results in experiments/evidence/runtime_attribution_labels.verification.json.
+      Small sample: report counts, not rates.
 
   - id: runtime-design-comparison
     alias: RT2
@@ -338,7 +340,7 @@ items:
   - id: runtime-preconditions
     alias: RT3
     kind: table
-    title: Which escalation condition failed, per image
+    title: Which escalation condition held or failed, per runtime scenario
     produced_by: python scripts/run_evaluation.py --experiment runtime-attribution
     source: experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv
     status: generated
@@ -347,25 +349,28 @@ items:
     alias: RT-inputs
     kind: inputs
     title: Falco capture behind the runtime results
-    produced_by: python run.py falco-capture --live
+    produced_by: python scripts/assemble_falco_capture.py
     source: experiments/evidence/falco_alerts.json
     status: committed
     note: >-
-      20 alerts. Contains no event that is simultaneously critical-tier, attributable,
-      and landing on a finding at HIGH, which is why no escalation is demonstrated.
+      8 alerts from this project's own scenario pods, assembled from the committed decision
+      files: 3 under the default ruleset (Dataset B), 5 under the incubating ruleset
+      (runtime-escalation). Replaces the September host-wide capture.
 
   - id: escalation-capable-capture
     alias: RT4
     kind: inputs
-    title: A capture containing an escalation-capable attributable event
-    produced_by: bash scripts/falco_attributable_capture.sh
-    source: experiments/evidence/falco_attributable.jsonl
-    status: missing
+    title: Live runtime escalation under the incubating ruleset
+    produced_by: python scripts/build_dataset_b.py --scenarios experiments/runtime-escalation/scenarios.yaml --out-dir experiments/runtime-escalation collect
+    config: experiments/runtime-escalation/predicted_escalations.json
+    source: experiments/runtime-escalation/results.json
+    status: generated
     note: >-
-      Needs a cluster. The event required is specified rather than left open: an
-      Error-or-above Falco rule provoked by a binary whose package carries a HIGH-priority
-      finding on the image under test -- for example writing below a binary directory
-      using curl on nginx:1.21, where curl and libcurl4 each carry 11 such findings.
+      "Create files below dev" (Error) provoked by curl, perl and openssl on nginx:1.21.
+      19 findings escalated live, equal to the prediction committed before collection
+      (0 unpredicted, 0 missed); the no-HIGH control escalated nothing. An earlier run
+      escalated nothing because of an attribution defect fixed in 1477c9c; it is archived
+      under experiments/runtime-escalation/archive/.
 
   # -------------------------------------------------------------------- evidence
   - id: image-evidence
@@ -387,12 +392,12 @@ items:
     kind: inputs
     title: Scan evidence for httpd:2.4.49
     produced_by: python run.py pipeline httpd:2.4.49
-    source: experiments/evidence/triage_run_httpd_2.4.49.json
-    status: missing
+    source: experiments/dataset-b/decisions/not-deployed.json
+    status: committed
     note: >-
-      httpd:2.4.49 carries the KEV case and is the image behind the not-deployed
-      scenario and its 130 de-escalations, but no scan of it is committed. The result is
-      cited and its input is not auditable. Needs Trivy and Docker; no cluster required.
+      The findings the live not-deployed scenario scored (161 CVEs on httpd:2.4.49, 134
+      de-escalated, the KEV finding held) are committed in its decision file, so the input
+      is auditable. No separate per-image triage_run file is needed.
 
   # -------------------------------------------------------------------- external
   - id: overhead

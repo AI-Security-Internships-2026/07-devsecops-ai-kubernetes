@@ -6,15 +6,14 @@
 > so a citation to an artifact that is not there cannot sit here reading
 > plausibly.
 
-Built 2026-11-15 11:06 UTC · repository at `ba3cd7c` on branch `abdul-hadi-week-14`
+Built 2026-11-26 06:29 UTC · repository at `e26da12` on branch `abdul-hadi-week-14`
 
 Manuscript: `Final-Documents/05-paper-draft-v2.tex` — maintained on Overleaf, outside this repository
 
 | Status | Count | Meaning |
 |---|---:|---|
-| `committed` | 19 | committed |
-| `generated` | 13 | generated, not yet in the paper |
-| `missing` | 3 | MISSING |
+| `committed` | 21 | committed |
+| `generated` | 14 | generated, not yet in the paper |
 | `external` | 2 | measured outside this repository |
 
 **Read the `missing` and `external` rows first.** They are the ones a reviewer
@@ -26,7 +25,7 @@ reading list.
 
 | Item | Also known as | Kind | Produced by | Source | Last commit | Run at |
 |---|---|---|---|---|---|---|
-| `tab:signals` | M1 | table | `hand-written from src/triage/ssvc.py` | `src/triage/ssvc.py` | 5e5bb75 | — |
+| `tab:signals` | M1 | table | `hand-written from src/triage/ssvc.py` | `src/triage/ssvc.py` | 1477c9c | — |
 | `tab:thresholds` | M2 | table | `python run.py thresholds` | `src/triage/thresholds.py` | ba3cd7c | — |
 | `tab:dataset` | D1 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
 | `recall-ceiling` | D2 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
@@ -39,12 +38,14 @@ reading list.
 | `component-ablation-historical` | A1 | table | `python scripts/run_evaluation.py --experiment component-ablation` | `experiments/publication/paper-ablation-90d/tables/component_ablation.csv` | b2a1940 | e96981a+dirty |
 | `tab:sweep` | C-sweep-baseline | table | `python scripts/run_evaluation.py --experiment baseline-threshold-sweep` | `experiments/publication/paper-sweep-90d/tables/threshold_sweep.csv` | 2becab7 | — |
 | `fig:sweep` | C-sweep-baseline-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-sweep.pdf` | c9e5cf6 | — |
-| `tab:datasetb` | C1 | table | `python scripts/build_dataset_b.py score` | `experiments/dataset-b/results.json` | 958d534 | — |
+| `tab:datasetb` | C1 | table | `python scripts/build_dataset_b.py score` | `experiments/dataset-b/results.json` | 42a0145 | — |
 | `fig:datasetb` | C1-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-datasetb.pdf` | c9e5cf6 | — |
-| `tab:bound` | C2 | table | `python scripts/build_dataset_b.py score (once per bound)` | `experiments/dataset-b/bound-sweep/results-levels-1.json` | 958d534 | — |
+| `tab:bound` | C2 | table | `python scripts/build_dataset_b.py score (once per bound)` | `experiments/dataset-b/bound-sweep/results-levels-1.json` | 42a0145 | — |
 | `tab:mechcheck` | C3 | table | `python scripts/runtime_mechanism_check.py` | `scripts/runtime_mechanism_check.py` | 8c00ef1 | — |
-| `falco-capture` | RT-inputs | inputs | `python run.py falco-capture --live` | `experiments/evidence/falco_alerts.json` | aae2554 | — |
+| `dataset-b-decisions` | C-inputs | inputs | `python scripts/build_dataset_b.py collect` | `experiments/dataset-b/decisions/` | 42a0145 | — |
+| `falco-capture` | RT-inputs | inputs | `python scripts/assemble_falco_capture.py` | `experiments/evidence/falco_alerts.json` | aae2554 | — |
 | `image-evidence` | E1 | inputs | `python run.py pipeline <image>` | `experiments/evidence/MANIFEST.md` | 71a4e8e | — |
+| `httpd-evidence` | E2 | inputs | `python run.py pipeline httpd:2.4.49` | `experiments/dataset-b/decisions/not-deployed.json` | 42a0145 | — |
 
 Notes:
 
@@ -56,8 +57,10 @@ Notes:
 - **`tab:sweep`** — This sweeps the EPSS-ONLY BASELINE's threshold. The manuscript presents it under the heading "Threshold sensitivity (RQ4)", which reads as K-CAVP's. It is a fairness result about the baseline's operating point and has to be labelled as one.
 - **`tab:bound`** — Four files, one per bound. The conclusion drawn from them is computed rather than asserted, in experiments/publication/paper-controlled-ablation/bound_conclusion.json
 - **`tab:mechcheck`** — Explicitly not a Dataset B result: it varies the alert priority over one finding to show the escalation path is functional. It is not evidence of a live escalation and the manuscript says so in the caption.
-- **`falco-capture`** — 20 alerts. Contains no event that is simultaneously critical-tier, attributable, and landing on a finding at HIGH, which is why no escalation is demonstrated.
+- **`dataset-b-decisions`** — All 15 per-scenario decision reports from the November k3d run, each recording the findings scored, the context observed and the scenario's own Falco alerts. A re-score at the shipped thresholds reproduces every live decision exactly; the bound sweep and the context arm of the threshold sweep are computed from these files.
+- **`falco-capture`** — 8 alerts from this project's own scenario pods, assembled from the committed decision files: 3 under the default ruleset (Dataset B), 5 under the incubating ruleset (runtime-escalation). Replaces the September host-wide capture.
 - **`image-evidence`** — FOUR images are scanned -- nginx:1.21, nginx:latest, redis:6.2, vuln-demo:1.0 -- across FIVE files, because triage_run.json is a byte-identical copy of triage_run_vuln-demo_1.0.json kept under a generic name. Counting files gives five images and is the five-versus-four discrepancy raised in #26. eval.md states four, which is correct.
+- **`httpd-evidence`** — The findings the live not-deployed scenario scored (161 CVEs on httpd:2.4.49, 134 de-escalated, the KEV finding held) are committed in its decision file, so the input is auditable. No separate per-image triage_run file is needed.
 
 ## Generated — artifact present, not yet written into the manuscript
 
@@ -74,7 +77,8 @@ Notes:
 | `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | ba3cd7c | — |
 | `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | ba3cd7c | — |
 | `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | ba3cd7c | — |
-| `determinism` | X4 | numbers | `python scripts/run_evaluation.py --experiment determinism-check` | `experiments/publication/paper-determinism/determinism.json` | - | ba3cd7c+dirty |
+| `escalation-capable-capture` | RT4 | inputs | `python scripts/build_dataset_b.py --scenarios experiments/runtime-escalation/scenarios.yaml --out-dir experiments/runtime-escalation collect` | `experiments/runtime-escalation/results.json` | e26da12 | — |
+| `determinism` | X4 | numbers | `python scripts/run_evaluation.py --experiment determinism-check` | `experiments/publication/paper-determinism/determinism.json` | 407eca0 | ba3cd7c+dirty |
 | `test-coverage` | X3 | numbers | `python -m pytest --cov=src.triage.ssvc --cov=src.triage.thresholds --cov-report=json:experiments/coverage-decision-engine.json` | `experiments/coverage-decision-engine.json` | ba3cd7c | — |
 
 Notes:
@@ -83,23 +87,10 @@ Notes:
 - **`ssvc-sensitivity`** — 3 of 12 settings produce actionable findings, so the 0% actionable rate reported for official SSVC is a consequence of the inputs we assumed and is not a measurement of the framework. The computed interpretation is in interpretation.json beside the table.
 - **`signal-coverage`** — The matrix is written by every run from each class's declared `uses_signals`, so it cannot drift from the implementations. Requested as Figure B1.
 - **`prespecified-comparisons`** — The comparisons issue #23 prespecifies. The manuscript currently reports paired tests against EPSS-only only, which cannot answer how K-CAVP compares with the three methods named.
-- **`runtime-attribution-accuracy`** — Provisional. Every label is asserted from packaging conventions and marked unverified until its recorded `verify` command has been run against the image.
+- **`runtime-attribution-accuracy`** — Eight live-captured alert cases. All seven labels confirmed by scripts/verify_attribution_labels.py (dpkg -S on the recorded executable inside the image); results in experiments/evidence/runtime_attribution_labels.verification.json. Small sample: report counts, not rates.
+- **`escalation-capable-capture`** — "Create files below dev" (Error) provoked by curl, perl and openssl on nginx:1.21. 19 findings escalated live, equal to the prediction committed before collection (0 unpredicted, 0 missed); the no-HIGH control escalated nothing. An earlier run escalated nothing because of an attribution defect fixed in 1477c9c; it is archived under experiments/runtime-escalation/archive/.
 - **`determinism`** — The check ran over the first 20,000 records while the manuscript claimed determinism "across all 933,252". The sample size is now a flag defaulting to the whole corpus, the count actually checked is written into the artifact, and the manuscript quotes that number rather than the corpus size.
 - **`test-coverage`** — 98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report behind it; the figure turned out to be about right, which is not the same as being checkable. It is now both.
-
-## Missing — requested, and not yet produced
-
-| Item | Also known as | Kind | Produced by | Source | Last commit | Run at |
-|---|---|---|---|---|---|---|
-| `dataset-b-decisions` | C-inputs | inputs | `python scripts/build_dataset_b.py collect` | `experiments/dataset-b/decisions/` **(absent)** | — | — |
-| `escalation-capable-capture` | RT4 | inputs | `bash scripts/falco_attributable_capture.sh` | `experiments/evidence/falco_attributable.jsonl` **(absent)** | — | — |
-| `httpd-evidence` | E2 | inputs | `python run.py pipeline httpd:2.4.49` | `experiments/evidence/triage_run_httpd_2.4.49.json` **(absent)** | — | — |
-
-Notes:
-
-- **`dataset-b-decisions`** — results.json is committed; the per-scenario decision reports it was scored from are not, so Dataset B cannot currently be re-scored offline. Committing them would make the bound sweep and the context arm reproducible from the repository alone. Needs a cluster run.
-- **`escalation-capable-capture`** — Needs a cluster. The event required is specified rather than left open: an Error-or-above Falco rule provoked by a binary whose package carries a HIGH-priority finding on the image under test -- for example writing below a binary directory using curl on nginx:1.21, where curl and libcurl4 each carry 11 such findings.
-- **`httpd-evidence`** — httpd:2.4.49 carries the KEV case and is the image behind the not-deployed scenario and its 130 de-escalations, but no scan of it is committed. The result is cited and its input is not auditable. Needs Trivy and Docker; no cluster required.
 
 ## External — measured outside this repository
 
