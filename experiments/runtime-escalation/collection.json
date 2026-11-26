@@ -1,0 +1,11 @@
+{
+  "collected_at": "2026-11-22T07:41:19+00:00",
+  "scenarios_collected": [
+    "baseline-esc",
+    "runtime-error-high",
+    "runtime-error-no-high"
+  ],
+  "scenarios_failed": [],
+  "runtime_enabled": true,
+  "git_commit": "e26da123fccedbe36fa78f31815421f82d36c7c1"
+}
