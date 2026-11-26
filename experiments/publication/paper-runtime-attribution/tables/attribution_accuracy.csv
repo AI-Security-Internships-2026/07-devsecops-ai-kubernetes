@@ -1,5 +1,5 @@
-ambiguity_rate,ambiguous_attributions,attribution_precision,attribution_recall,cases,correct_declines,false_attribution_rate,false_attributions,image,labels_verified,missed_attributions,true_attributions,unattributed_rate,unlabelled_cases
-0.0,0,1.0,1.0,1,0,0.0,0,nginx:1.21,False,0,1,0.0,0
-0.0,0,1.0,1.0,1,0,0.0,0,nginx:latest,False,0,1,0.0,0
-0.0,0,1.0,1.0,1,0,0.0,0,redis:6.2,False,0,1,0.0,0
-0.0,0,1.0,1.0,1,0,0.0,0,vuln-demo:1.0,False,0,1,0.0,0
+ambiguity_rate,ambiguous_attributions,attribution_precision,attribution_recall,case,cases,correct_declines,f1,false_attribution_rate,false_attributions,labels_verified,missed_attributions,true_attributions,unattributed_rate,unlabelled_cases
+0.0,0,1.0,1.0,all,8,1,1.0,0.0,0,True,0,7,0.125,0
+0.0,0,1.0,1.0,binary,6,0,1.0,0.0,0,True,0,6,0.0,0
+0.0,0,1.0,1.0,language-runtime,1,0,1.0,0.0,0,True,0,1,0.0,0
+0.0,0,,,unattributable,1,1,,0.0,0,True,0,0,1.0,0

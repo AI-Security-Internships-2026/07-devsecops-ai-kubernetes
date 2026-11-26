@@ -1,5 +1,9 @@
-alert_image,ambiguous,attributed_package,candidates,critical_tier,exepath,expected_package,image,label_verified,labelled,matched_packages,priority,process,rule
-nginx:1.21,False,coreutils,"['cat', 'coreutils']",False,/bin/cat,coreutils,nginx:1.21,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
-nginx:1.21,False,coreutils,"['cat', 'coreutils']",False,/bin/cat,coreutils,nginx:latest,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
-redis:6.2,False,coreutils,"['cat', 'coreutils']",False,/usr/bin/cat,coreutils,redis:6.2,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
-vuln-demo:1.0,False,coreutils,"['cat', 'coreutils']",False,/usr/bin/cat,coreutils,vuln-demo:1.0,False,True,['coreutils'],Warning,cat,Read sensitive file untrusted
+ambiguous,attributed_package,case,critical_tier,exepath,expected_package,experiment,label_verified,labelled,matched_packages,priority,process,rule,scenario
+False,coreutils,binary,False,/bin/cat,coreutils,dataset-b,True,True,['coreutils'],Warning,cat,Read sensitive file untrusted,runtime-attributable
+False,coreutils,binary,False,/bin/cat,coreutils,dataset-b,True,True,['coreutils'],Warning,cat,Read sensitive file untrusted,context-conflicting-absence
+False,,unattributable,True,/tmp/kcavp-dropped,,dataset-b,True,True,[],Critical,kcavp-dropped,Drop and execute new binary in container,runtime-unattributable-critical
+False,curl,binary,False,/usr/bin/curl,curl,runtime-escalation,True,True,['curl'],Notice,curl,Launch Ingress Remote File Copy Tools in Container,runtime-error-high
+False,curl,binary,True,/usr/bin/curl,curl,runtime-escalation,True,True,['curl'],Error,curl,Create files below dev,runtime-error-high
+False,perl-base,language-runtime,True,/usr/bin/perl,perl-base,runtime-escalation,True,True,['perl-base'],Error,perl,Create files below dev,runtime-error-high
+False,openssl,binary,True,/usr/bin/openssl,openssl,runtime-escalation,True,True,['openssl'],Error,openssl,Create files below dev,runtime-error-high
+False,coreutils,binary,True,/bin/touch,coreutils,runtime-escalation,True,True,['coreutils'],Error,touch,Create files below dev,runtime-error-no-high

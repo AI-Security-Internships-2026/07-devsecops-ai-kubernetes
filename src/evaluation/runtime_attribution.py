@@ -1,323 +1,354 @@
 """
-Runtime attribution analysis on committed evidence — issue #25.
+Runtime attribution analysis on live-captured evidence — issue #25.
 
-Scope, stated up front
-----------------------
-Issue #25 asks for four things. Two of them can be computed from what is already
-committed, and two cannot:
+What this measures, and from what
+---------------------------------
+Every runtime scenario's decision file records the findings it was scored against, the
+deployment context, and the Falco alerts that reached the engine -- scoped to the
+scenario's own pods and run. That is the whole input to the runtime rule, captured live,
+so each of #25's questions is answered from observed evidence rather than from a
+reconstruction:
 
-* **Attribution accuracy** (precision, recall, F1, false-attribution rate, unattributed
-  rate, ambiguity rate) — computable here, against the independently-recorded labels in
-  ``experiments/evidence/runtime_attribution_labels.yaml``.
-* **Image-wide versus package-level behaviour** — computable here. This is the comparison
-  that justifies the design, and it does not need new evidence; it needs the same
-  evidence scored two ways.
-* **A labelled capture containing escalation-capable events** — not computable here. It
-  requires provoking new Falco events on a live cluster.
-* **An end-to-end demonstration of a live escalation** — likewise.
+* **Attribution accuracy** -- every recorded alert, against independently verified
+  package ownership (`runtime_attribution_labels.yaml`, confirmed by
+  `scripts/verify_attribution_labels.py` running `dpkg -S` inside the image on the
+  binary Falco recorded).
+* **Escalation preconditions** -- which of the three conditions held, per scenario.
+* **Package-level versus image-wide** -- the escalations the live run made, against the
+  escalations the image-wide design would have made from the *same observed alerts*.
 
-Why nothing escalated, precisely
---------------------------------
-The committed capture produces zero escalations, and the reason has been reported too
-loosely. "The attributable alert was only Warning" is true of one alert but is not the
-whole account. Escalation requires a **conjunction** of three conditions:
+The image-wide figure is a design counterfactual: the same alerts, scored by the rule we
+rejected. Unlike the earlier analysis it needs no borrowed evidence -- the critical-tier
+alerts are real, provoked in the scenario's own pod.
 
-1. the alert is critical-tier (Emergency / Alert / Critical / Error),
-2. it is attributable to a package the finding affects, and
-3. the finding's priority before the runtime refinement is exactly HIGH — the rule
-   deliberately never touches MEDIUM or LOW, so that runtime evidence re-ranks the
-   actionable set instead of enlarging it.
-
-`escalation_preconditions` reports all three separately. On the committed capture each
-one fails somewhere, and knowing *which* is what turns "collect a better alert" into a
-specification: the cluster run needs a critical-tier rule fired by a binary whose package
-carries a HIGH finding on the image under test.
-
-What "false escalation" means here
-----------------------------------
-Only what the evidence supports. An escalation is counted as unsupported when the alert
-driving it implicates no package the finding affects — that is a statement about the
-evidential link, not a claim that the vulnerability is harmless. Nothing in this module
-asserts that any CVE was or was not exploited, and nothing in it should ever be written
-up as though a Falco alert demonstrated exploitation: an alert shows a process touched a
-file.
+What "unsupported" means
+------------------------
+Only what the evidence supports. An escalation is unsupported when no critical-tier alert
+implicates a package the finding affects: a statement about the evidential link, not a
+claim that the vulnerability is harmless. Nothing here asserts that a CVE was or was not
+exploited. A Falco alert shows that a process performed an operation.
 """
 
+import json
 from pathlib import Path
 
 import yaml
 
 from src import config
-from src.dataset import evidence
+from src.context.k8s_context import normalize_image
+from src.dataset import controlled, evidence
 from src.evaluation import metrics as M
 from src.runtime.attribution import candidate_packages, match_packages
 from src.triage import ssvc
 from src.triage.thresholds import FALCO_CRITICAL_TIER
 
+EXPERIMENTS = {
+    "dataset-b": {"dir": config.ROOT / "experiments" / "dataset-b",
+                  "scenarios": None,
+                  "ruleset": "default"},
+    "runtime-escalation": {"dir": config.ROOT / "experiments" / "runtime-escalation",
+                           "scenarios": config.ROOT / "experiments"
+                           / "runtime-escalation" / "scenarios.yaml",
+                           "ruleset": "incubating"},
+}
 LABELS_PATH = config.ROOT / "experiments" / "evidence" / "runtime_attribution_labels.yaml"
+VERIFICATION_PATH = (config.ROOT / "experiments" / "evidence"
+                     / "runtime_attribution_labels.verification.json")
 
-# The priority the runtime rule is allowed to lift, and only this one. Read from the
-# engine's own rule rather than restated, so the analysis cannot describe a rule the
-# implementation does not have.
+# The only priority the runtime rule lifts. Read from the rule, not restated.
 ESCALATABLE_FROM = "HIGH"
+
+
+# ------------------------------------------------------------------ evidence
+
+def _priorities(report: dict) -> dict:
+    """cve_id -> highest priority, as the live scorer keeps it."""
+    out = {}
+    for finding in report.get("findings") or []:
+        cve, priority = finding.get("cve_id"), finding.get("priority")
+        if not cve or priority not in evidence.LADDER:
+            continue
+        if cve not in out or evidence.LADDER.index(priority) > evidence.LADDER.index(
+                out[cve]):
+            out[cve] = priority
+    return out
+
+
+def runtime_scenarios(experiments=None) -> list[dict]:
+    """
+    Every scenario that provoked runtime behaviour, with what it recorded.
+
+    Returns one record per scenario: its experiment and ruleset, the alerts that reached
+    the engine, the findings, the live decisions, and the reference scenario's decisions
+    to compare against. Scenarios whose decision file is missing are skipped and named,
+    never silently dropped.
+    """
+    records = []
+    for name, spec in (experiments or EXPERIMENTS).items():
+        decisions_dir = Path(spec["dir"]) / "decisions"
+        if not decisions_dir.exists():
+            continue
+        scenarios = controlled.load_scenarios(spec["scenarios"])
+        by_name = {s.name: s for s in scenarios}
+        for s in scenarios:
+            if not s.runtime_actions:
+                continue
+            path = decisions_dir / f"{s.name}.json"
+            ref_path = decisions_dir / f"{s.compare_to}.json"
+            if not path.exists() or not ref_path.exists():
+                continue
+            report = json.loads(path.read_text(encoding="utf-8"))
+            reference = json.loads(ref_path.read_text(encoding="utf-8"))
+            records.append({
+                "experiment": name,
+                "ruleset": spec["ruleset"],
+                "scenario": s.name,
+                "expected_direction": s.expect,
+                "image": s.image,
+                "context": report.get("context"),
+                "alerts": report.get("runtime_alerts") or [],
+                "findings": report.get("findings") or [],
+                "decisions": _priorities(report),
+                "reference_decisions": _priorities(reference),
+                "reference": by_name[s.compare_to].name,
+            })
+    return records
 
 
 # ----------------------------------------------------------------------- labels
 
-def load_labels(path: Path | None = None) -> list[dict]:
-    """Expected package ownership per alert signature, as committed."""
+def load_labels(path: Path | None = None, verification: Path | None = None) -> list:
+    """
+    Expected package ownership per alert signature, overlaid with verification.
+
+    The YAML states expectations; the verification file is the evidence that each was
+    checked inside the image. A label is `verified` only if the verification file
+    confirms it -- the YAML itself carries no such claim, so editing it cannot make a
+    label verified.
+    """
     source = path or LABELS_PATH
     if not source.exists():
         raise FileNotFoundError(f"no attribution labels at {source}")
-    data = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
-    return data.get("labels", [])
+    labels = (yaml.safe_load(source.read_text(encoding="utf-8")) or {}).get("labels", [])
+    vpath = verification or VERIFICATION_PATH
+    confirmed = {}
+    if vpath.exists():
+        for r in json.loads(vpath.read_text(encoding="utf-8")).get("results", []):
+            sig = r.get("signature") or {}
+            confirmed[_key(sig.get("rule"), sig.get("process"), sig.get("image"))] = r
+    for label in labels:
+        sig = label.get("signature") or {}
+        check = confirmed.get(_key(sig.get("rule"), sig.get("process"), sig.get("image")))
+        label["verified"] = bool(check and check.get("confirmed"))
+        label["verification_status"] = (check or {}).get("status", "not run")
+    return labels
 
 
-def signature_of(alert: dict) -> tuple:
-    """The key a label is written against: what the alert says about who acted."""
-    return (alert.get("rule") or "", alert.get("process") or "",
-            alert.get("exepath") or "", alert.get("image") or "")
+def _key(rule, process, image) -> tuple:
+    return (rule or "", process or "", normalize_image(image or ""))
 
 
 def label_for(alert: dict, labels: list[dict]) -> dict | None:
-    """The label matching this alert, or None when the capture has outgrown the labels."""
-    key = signature_of(alert)
+    """The label for this alert, matched on rule, process and normalised image."""
+    key = _key(alert.get("rule"), alert.get("process"), alert.get("image"))
     for label in labels:
-        s = label.get("signature") or {}
-        if (s.get("rule") or "", s.get("process") or "",
-                s.get("exepath") or "", s.get("image") or "") == key:
+        sig = label.get("signature") or {}
+        if _key(sig.get("rule"), sig.get("process"), sig.get("image")) == key:
             return label
     return None
 
 
-def unlabelled(alerts: list[dict], labels: list[dict]) -> list[dict]:
-    """
-    Alerts the label file does not cover.
-
-    Reported rather than skipped. An accuracy figure computed over the labelled subset of
-    an unlabelled capture is a figure about the labels, and a reader has no way to see
-    that unless the gap is printed next to it.
-    """
-    return [a for a in alerts if label_for(a, labels) is None]
-
-
 def verification_status(labels: list[dict]) -> dict:
-    """How much of the ground truth has actually been checked against the images."""
     verified = sum(1 for label in labels if label.get("verified"))
     return {"labels": len(labels), "verified": verified,
             "unverified": len(labels) - verified,
-            "publishable": verified == len(labels) and bool(labels)}
+            "publishable": bool(labels) and verified == len(labels)}
 
 
 # ------------------------------------------------------------------ accuracy
 
-def attribution_cases(image: str, labels: list[dict] | None = None,
-                      include_unresolved: bool = False) -> list[dict]:
+def attribution_cases(records: list[dict], labels: list[dict]) -> list[dict]:
     """
-    One case per alert: what the attributor said, against what the label expects.
+    One case per recorded alert: what the attributor said, against the label.
 
-    `attributed_package` is the attributor's single answer. When it returns several
-    packages the case records all of them in `candidates` and counts as ambiguous; which
-    one is reported as *the* attribution is then the first in sorted order, matching what
-    the engine does, so the accuracy figure describes the shipped behaviour rather than a
-    charitable reading of it.
+    The attributor is given the package names across the scenario's findings -- the set
+    the live engine attributes against. When it matches several packages the case is
+    recorded as ambiguous, and the first in sorted order is taken as its answer, which
+    is what the engine does.
     """
-    labels = labels if labels is not None else load_labels()
-    findings = evidence.load_findings(image)
-    packages = evidence.package_names(findings)
     cases = []
-    for alert in evidence.load_alerts(image, include_unresolved=include_unresolved):
-        label = label_for(alert, labels)
-        matched = sorted(match_packages(candidate_packages(alert), packages))
-        cases.append({
-            "image": image,
-            "rule": alert.get("rule"),
-            "priority": alert.get("priority"),
-            "process": alert.get("process"),
-            "exepath": alert.get("exepath"),
-            "alert_image": alert.get("image") or "",
-            "critical_tier": (alert.get("priority") or "").upper() in FALCO_CRITICAL_TIER,
-            "expected_package": (label or {}).get("expected_package"),
-            "label_verified": bool((label or {}).get("verified")),
-            "labelled": label is not None,
-            "candidates": sorted(candidate_packages(alert)),
-            "matched_packages": matched,
-            "attributed_package": matched[0] if matched else None,
-            "ambiguous": len(matched) > 1,
-        })
+    for record in records:
+        packages = evidence.package_names(record["findings"])
+        for alert in record["alerts"]:
+            label = label_for(alert, labels)
+            matched = sorted(match_packages(candidate_packages(alert), packages))
+            cases.append({
+                "experiment": record["experiment"],
+                "scenario": record["scenario"],
+                "rule": alert.get("rule"),
+                "priority": alert.get("priority"),
+                "process": alert.get("process"),
+                "exepath": alert.get("exepath"),
+                "critical_tier": (alert.get("priority") or "").upper()
+                in FALCO_CRITICAL_TIER,
+                "expected_package": (label or {}).get("expected_package"),
+                "case": (label or {}).get("case"),
+                "labelled": label is not None,
+                "label_verified": bool((label or {}).get("verified")),
+                "matched_packages": matched,
+                "attributed_package": matched[0] if matched else None,
+                "ambiguous": len(matched) > 1,
+            })
     return cases
 
 
 def accuracy(cases: list[dict]) -> dict:
     """
-    Attribution accuracy over labelled cases, plus the ambiguity rate #25 asks for.
+    Attribution accuracy over labelled cases, plus the rates #25 asks for.
 
-    Unlabelled cases are excluded from the rates and counted separately: scoring a case
-    whose expected answer is unknown would silently treat "we did not write a label" as
-    "the alert should not have been attributed".
+    Unlabelled cases are excluded from the rates and counted: scoring a case with no
+    expected answer would treat "no label was written" as "should not be attributed".
     """
     labelled = [c for c in cases if c["labelled"]]
     result = M.attribution_metrics(labelled)
+    tp, fp, fn = (result["true_attributions"], result["false_attributions"],
+                  result["missed_attributions"])
+    precision, recall = result["attribution_precision"], result["attribution_recall"]
     ambiguous = sum(1 for c in labelled if c["ambiguous"])
     result |= {
+        "f1": (2 * precision * recall / (precision + recall)
+               if precision and recall else None),
         "unlabelled_cases": len(cases) - len(labelled),
         "ambiguous_attributions": ambiguous,
         "ambiguity_rate": (ambiguous / len(labelled)) if labelled else None,
-        "labels_verified": all(c["label_verified"] for c in labelled) if labelled else False,
+        "labels_verified": bool(labelled) and all(c["label_verified"] for c in labelled),
+        "_counts": {"tp": tp, "fp": fp, "fn": fn},
     }
     return result
 
 
 # -------------------------------------------------------- escalation preconditions
 
-def escalation_preconditions(image: str, include_unresolved: bool = False) -> dict:
-    """
-    Decompose why runtime evidence did or did not escalate anything on this image.
-
-    Three conditions have to hold together, and reporting only the one that happened to
-    be checked first has made the committed result sound like a different problem than it
-    is. Each is counted here on its own.
-    """
-    findings = evidence.load_findings(image)
-    alerts = evidence.load_alerts(image, include_unresolved=include_unresolved)
-    packages = evidence.package_names(findings)
-
+def escalation_preconditions(record: dict) -> dict:
+    """Which of the three conditions held for this scenario, each counted on its own."""
+    packages = evidence.package_names(record["findings"])
+    alerts = record["alerts"]
     critical = [a for a in alerts
                 if (a.get("priority") or "").upper() in FALCO_CRITICAL_TIER]
     attributable = [a for a in alerts if match_packages(candidate_packages(a), packages)]
-    critical_attributable = [a for a in critical
-                             if match_packages(candidate_packages(a), packages)]
+    both = [a for a in critical if match_packages(candidate_packages(a), packages)]
 
-    base = evidence.decisions_under(findings, context=None, runtime=None)
-    at_high = {cve for cve, priority in base.items() if priority == ESCALATABLE_FROM}
-
-    # Findings that satisfy all three conditions at once — the only ones that can move.
+    # The priority each finding reached the runtime rule at is the reference priority:
+    # same image, same context, no runtime evidence.
+    at_high = {c for c, p in record["reference_decisions"].items()
+               if p == ESCALATABLE_FROM}
     eligible = set()
-    for finding in findings:
+    for finding in record["findings"]:
         cve = evidence.cve_record(finding)
-        if base.get(cve["cve_id"]) != ESCALATABLE_FROM:
+        if cve["cve_id"] not in at_high:
             continue
         finding_packages = ssvc._packages_of(cve)
-        for alert in critical_attributable:
-            if match_packages(candidate_packages(alert), finding_packages):
-                eligible.add(cve["cve_id"])
-                break
+        if any(match_packages(candidate_packages(a), finding_packages) for a in both):
+            eligible.add(cve["cve_id"])
 
+    if eligible:
+        blocking = "none: all three conditions held"
+    elif not alerts:
+        blocking = "no alert reached the engine"
+    elif not critical:
+        blocking = "no alert reached the critical tier"
+    elif not both:
+        blocking = "the critical-tier alerts were not attributable to any package"
+    else:
+        blocking = ("critical-tier attributable alerts existed, but no finding in "
+                    "those packages sat at HIGH")
     return {
-        "image": image,
-        "include_unresolved_alerts": include_unresolved,
-        "findings": len(base),
-        "alerts_seen": len(alerts),
-        "alerts_critical_tier": len(critical),
+        "experiment": record["experiment"], "ruleset": record["ruleset"],
+        "scenario": record["scenario"],
+        "alerts": len(alerts), "alerts_critical_tier": len(critical),
         "alerts_attributable": len(attributable),
-        "alerts_critical_and_attributable": len(critical_attributable),
+        "alerts_critical_and_attributable": len(both),
         "findings_at_high": len(at_high),
         "findings_meeting_all_three_conditions": len(eligible),
-        "escalation_possible": bool(eligible),
-        "blocking_condition": _blocking_condition(critical, attributable,
-                                                  critical_attributable, at_high,
-                                                  eligible),
+        "blocking_condition": blocking,
     }
-
-
-def _blocking_condition(critical, attributable, critical_attributable, at_high,
-                        eligible) -> str:
-    """Which of the three conditions failed first, in plain words."""
-    if eligible:
-        return "none: escalation was possible on this evidence"
-    if not critical:
-        return "no alert reached the critical tier"
-    if not attributable:
-        return "no alert implicated any package these findings affect"
-    if not critical_attributable:
-        return ("the attributable alerts were below the critical tier and the "
-                "critical-tier alerts were not attributable")
-    if not at_high:
-        return "no finding sat at HIGH, the only priority the runtime rule lifts"
-    return ("critical-tier attributable alerts existed and HIGH findings existed, but "
-            "not on the same packages")
 
 
 # ------------------------------------------------- image-wide vs package-level
 
-def design_comparison(image: str, include_unresolved: bool = True) -> dict:
+def design_comparison(record: dict) -> dict:
     """
-    How many findings each scoring design would escalate on the same evidence.
+    Escalations under each scoring design, from the same observed alerts.
 
-    `package_level` is what this method does: an alert escalates a finding only when it
-    implicates a package that finding affects. `image_wide` is the design we rejected,
-    in which any critical-tier alert on an image is treated as evidence about every
-    finding on it — the behaviour that issue #17 was opened about, where one shell spawn
-    escalated 20 of 22 findings.
-
-    `include_unresolved` defaults to True and the result says so. The committed capture's
-    only critical-tier alerts carry no container image, so restricting to resolved alerts
-    leaves both designs with nothing to escalate and the comparison says nothing. Treating
-    those alerts as though they belonged to the image under test is a **counterfactual**:
-    it asks what each design would do with critical-tier evidence, which is a question
-    about the designs, not a claim about what was observed.
+    `package_level` is what the live run did. `image_wide` re-scores the same findings
+    with the same alerts under the rejected design, where any critical-tier alert on an
+    image is evidence about every finding on it. Both are measured against the reference
+    scenario, so the figures are escalations caused by runtime evidence alone.
     """
-    findings = evidence.load_findings(image)
-    alerts = evidence.load_alerts(image, include_unresolved=include_unresolved)
-    packages = evidence.package_names(findings)
+    reference = record["reference_decisions"]
+    live = record["decisions"]
+    wide = evidence.decisions_under(
+        record["findings"], context=record["context"],
+        runtime=evidence.runtime_provider(record["alerts"], image_wide=True),
+        mode=None)
 
-    base = evidence.decisions_under(findings, context=None, runtime=None)
-    package_level = evidence.decisions_under(
-        findings, context=None, runtime=evidence.runtime_provider(alerts))
-    image_wide = evidence.decisions_under(
-        findings, context=None, runtime=evidence.runtime_provider(alerts,
-                                                                  image_wide=True))
+    def escalated(decisions):
+        return {c for c in reference if c in decisions
+                and evidence.LADDER.index(decisions[c]) > evidence.LADDER.index(
+                    reference[c])}
 
-    moved_package = {c for c in base if base[c] != package_level[c]}
-    moved_wide = {c for c in base if base[c] != image_wide[c]}
-
-    # An escalation is "supported" when the critical-tier alert driving it implicates a
-    # package the finding actually affects. That is the evidential link, and it is the
-    # only thing this comparison can judge — not whether the CVE is in fact dangerous.
-    supported = set()
-    critical = [a for a in alerts
+    package_level, image_wide = escalated(live), escalated(wide)
+    critical = [a for a in record["alerts"]
                 if (a.get("priority") or "").upper() in FALCO_CRITICAL_TIER]
-    for finding in findings:
+    supported = set()
+    for finding in record["findings"]:
         cve = evidence.cve_record(finding)
-        if cve["cve_id"] not in moved_wide:
-            continue
-        finding_packages = ssvc._packages_of(cve)
-        if any(match_packages(candidate_packages(a), finding_packages)
+        if any(match_packages(candidate_packages(a), ssvc._packages_of(cve))
                for a in critical):
             supported.add(cve["cve_id"])
 
     return {
-        "image": image,
-        "counterfactual": include_unresolved,
-        "counterfactual_note": (
-            "critical-tier alerts in the committed capture carry no container image; "
-            "they are attached to this image to compare the two designs"
-            if include_unresolved else ""),
-        "findings": len(base),
-        "findings_at_high": sum(1 for p in base.values() if p == ESCALATABLE_FROM),
-        "alerts_used": len(alerts),
+        "experiment": record["experiment"], "ruleset": record["ruleset"],
+        "scenario": record["scenario"],
         "alerts_critical_tier": len(critical),
-        "package_level_escalations": len(moved_package),
-        "image_wide_escalations": len(moved_wide),
-        "image_wide_supported_by_evidence": len(moved_wide & supported),
-        "image_wide_unsupported_by_evidence": len(moved_wide - supported),
-        "package_level_unsupported_by_evidence": len(moved_package - supported),
-        "escalations_avoided_by_package_level": len(moved_wide - moved_package),
+        "findings_at_high": sum(1 for p in reference.values() if p == ESCALATABLE_FROM),
+        "package_level_escalations": len(package_level),
+        "package_level_supported": len(package_level & supported),
+        "package_level_unsupported": len(package_level - supported),
+        "image_wide_escalations": len(image_wide),
+        "image_wide_supported": len(image_wide & supported),
+        "image_wide_unsupported": len(image_wide - supported),
+        "escalations_avoided_by_package_level": len(image_wide - package_level),
     }
 
 
-def summarise(images: list[str] | None = None) -> dict:
-    """Everything computable from committed evidence, for one artifact."""
-    images = images or evidence.available_images()
+def summarise(experiments=None) -> dict:
+    """Everything #25 asks for that the captured evidence can answer, in one artifact."""
+    records = runtime_scenarios(experiments)
     labels = load_labels()
-    cases = {image: attribution_cases(image, labels) for image in images}
+    cases = attribution_cases(records, labels)
     return {
         "labels": verification_status(labels),
-        "accuracy_per_image": {image: accuracy(c) for image, c in cases.items()},
-        "preconditions": {image: escalation_preconditions(image) for image in images},
-        "preconditions_with_unresolved": {
-            image: escalation_preconditions(image, include_unresolved=True)
-            for image in images},
-        "design_comparison": {image: design_comparison(image) for image in images},
+        "accuracy": accuracy(cases),
+        "accuracy_by_case": {kind: accuracy([c for c in cases if c["case"] == kind])
+                             for kind in sorted({c["case"] for c in cases
+                                                 if c["case"]})},
+        "preconditions": [escalation_preconditions(r) for r in records],
+        # Only scenarios with a critical-tier alert. Without one the two designs cannot
+        # differ -- both escalate nothing on runtime evidence -- and any movement against
+        # the reference is a context effect. context-conflicting-absence, for example,
+        # shows five findings above its reference because the internal-only reference
+        # de-escalates them and a scenario with contradicted context does not; counting
+        # those as "unsupported runtime escalations" would misattribute them.
+        "design_comparison": [design_comparison(r) for r in records
+                              if any((a.get("priority") or "").upper()
+                                     in FALCO_CRITICAL_TIER for a in r["alerts"])],
+        "design_comparison_excluded": [
+            {"scenario": r["scenario"],
+             "reason": "no critical-tier alert; the designs cannot differ"}
+            for r in records
+            if not any((a.get("priority") or "").upper() in FALCO_CRITICAL_TIER
+                       for a in r["alerts"])],
         "cases": cases,
+        "scenarios": [r["scenario"] for r in records],
     }

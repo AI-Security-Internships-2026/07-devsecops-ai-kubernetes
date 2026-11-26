@@ -1,11 +1,19 @@
 {
   "experiment": "runtime-attribution",
-  "issue": "#25 (computable parts only)",
-  "evidence": "experiments/evidence/falco_alerts.json",
+  "issue": "#25",
+  "evidence": [
+    "experiments/dataset-b/decisions/ (default ruleset)",
+    "experiments/runtime-escalation/decisions/ (incubating ruleset)"
+  ],
   "labels": "experiments/evidence/runtime_attribution_labels.yaml",
-  "labels_verified": false,
-  "not_covered": [
-    "escalation-capable capture",
-    "live escalation demonstration"
+  "verification": "experiments/evidence/runtime_attribution_labels.verification.json",
+  "labels_verified": true,
+  "scenarios": [
+    "runtime-attributable",
+    "runtime-unattributable",
+    "context-conflicting-absence",
+    "runtime-unattributable-critical",
+    "runtime-error-high",
+    "runtime-error-no-high"
   ]
 }

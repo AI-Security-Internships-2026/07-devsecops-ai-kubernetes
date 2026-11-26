@@ -1,0 +1,205 @@
+{
+  "verified_at": "2026-11-22T07:42:11+00:00",
+  "method": "dpkg -S on the exepath Falco recorded, inside the recorded image",
+  "labels": 7,
+  "confirmed": 7,
+  "contradicted": 0,
+  "not_observed": 0,
+  "results": [
+    {
+      "signature": {
+        "rule": "Read sensitive file untrusted",
+        "process": "cat",
+        "exepath": "/bin/cat",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "coreutils",
+      "case": "binary",
+      "alerts_in_evidence": 2,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/bin/cat",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /bin/cat",
+          "exit_code": 0,
+          "output": "coreutils: /bin/cat\nUnable to find image 'nginx:1.21' locally\n1.21: Pulling from library/nginx\ndc1f00a5d701: Pulling fs layer\ncfeb1af30280: Pulling fs layer\n8b393d1865ed: Pulling fs layer\n0e1c4d45c50e: Pulling fs layer\n3b5fbcc85c0d: Pulling fs layer\n05bbe9de3bca: Pulling fs layer\n0e1c4d45c50e: Waiting\n3b5fbcc85c0d: Waiting\n05bbe9de3bca: Waiting\n8b393d1865ed: Verifying Checksum\n8b393d1865ed: Download complete\n0e1c4d45c50e: Download complete\ncfeb1af30280: Verifying Checksum\ncfeb1af30280: Download complete\ndc1f00a5d701: Download complete\n3b5fbcc85c0d: Verifying Checksum\n3b5fbcc85c0d: Download complete\n05bbe9de3bca: Verifying Checksum\n05bbe9de3bca: Download complete\ndc1f00a5d701: Pull complete\ncfeb1af30280: Pull complete\n8b393d1865ed: Pull complete\n0e1c4d45c50e: Pull complete\n3b5fbcc85c0d: Pull complete\n05bbe9de3bca: Pull complete\nDigest: sha256:2bcabc23b45489fb0885d69a06ba1d648aeda973fae7bb981bafbb884165e514\nStatus: Downloaded newer image for nginx:1.21",
+          "owners": [
+            "coreutils"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/context-conflicting-absence.json",
+        "decisions/runtime-attributable.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Drop and execute new binary in container",
+        "process": "kcavp-dropped",
+        "exepath": "/tmp/kcavp-dropped",
+        "image": "nginx:1.21"
+      },
+      "expected_package": null,
+      "case": "unattributable",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/tmp/kcavp-dropped",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /tmp/kcavp-dropped",
+          "exit_code": 1,
+          "output": "dpkg-query: no path found matching pattern /tmp/kcavp-dropped",
+          "owners": []
+        }
+      ],
+      "sources": [
+        "decisions/runtime-unattributable-critical.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Create files below dev",
+        "process": "curl",
+        "exepath": "/usr/bin/curl",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "curl",
+      "case": "binary",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/usr/bin/curl",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/curl",
+          "exit_code": 0,
+          "output": "curl: /usr/bin/curl",
+          "owners": [
+            "curl"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/runtime-error-high.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Create files below dev",
+        "process": "perl",
+        "exepath": "/usr/bin/perl",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "perl-base",
+      "case": "language-runtime",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/usr/bin/perl",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/perl",
+          "exit_code": 0,
+          "output": "perl-base: /usr/bin/perl",
+          "owners": [
+            "perl-base"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/runtime-error-high.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Create files below dev",
+        "process": "openssl",
+        "exepath": "/usr/bin/openssl",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "openssl",
+      "case": "binary",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/usr/bin/openssl",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/openssl",
+          "exit_code": 0,
+          "output": "openssl: /usr/bin/openssl",
+          "owners": [
+            "openssl"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/runtime-error-high.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Create files below dev",
+        "process": "touch",
+        "exepath": "/bin/touch",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "coreutils",
+      "case": "binary",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/bin/touch",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /bin/touch",
+          "exit_code": 0,
+          "output": "coreutils: /bin/touch",
+          "owners": [
+            "coreutils"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/runtime-error-no-high.json"
+      ]
+    },
+    {
+      "signature": {
+        "rule": "Launch Ingress Remote File Copy Tools in Container",
+        "process": "curl",
+        "exepath": "/usr/bin/curl",
+        "image": "nginx:1.21"
+      },
+      "expected_package": "curl",
+      "case": "binary",
+      "alerts_in_evidence": 1,
+      "status": "confirmed",
+      "confirmed": true,
+      "checks": [
+        {
+          "image": "nginx:1.21",
+          "observed_exepath": "/usr/bin/curl",
+          "command": "docker run --rm --entrypoint dpkg nginx:1.21 -S /usr/bin/curl",
+          "exit_code": 0,
+          "output": "curl: /usr/bin/curl",
+          "owners": [
+            "curl"
+          ]
+        }
+      ],
+      "sources": [
+        "decisions/runtime-error-high.json"
+      ]
+    }
+  ]
+}

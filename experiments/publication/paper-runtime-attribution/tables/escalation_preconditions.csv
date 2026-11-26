@@ -1,9 +1,7 @@
-alerts_attributable,alerts_critical_and_attributable,alerts_critical_tier,alerts_seen,blocking_condition,escalation_possible,findings,findings_at_high,findings_meeting_all_three_conditions,image,include_unresolved_alerts
-1,0,0,1,no alert reached the critical tier,False,493,79,0,nginx:1.21,False
-1,0,0,1,no alert reached the critical tier,False,140,9,0,nginx:latest,False
-1,0,0,1,no alert reached the critical tier,False,85,7,0,redis:6.2,False
-1,0,0,1,no alert reached the critical tier,False,175,17,0,vuln-demo:1.0,False
-16,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,493,79,0,nginx:1.21,True
-12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,140,9,0,nginx:latest,True
-12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,85,7,0,redis:6.2,True
-12,2,2,16,"critical-tier attributable alerts existed and HIGH findings existed, but not on the same packages",False,175,17,0,vuln-demo:1.0,True
+alerts,alerts_attributable,alerts_critical_and_attributable,alerts_critical_tier,blocking_condition,experiment,findings_at_high,findings_meeting_all_three_conditions,ruleset,scenario
+1,1,0,0,no alert reached the critical tier,dataset-b,93,0,default,runtime-attributable
+0,0,0,0,no alert reached the engine,dataset-b,93,0,default,runtime-unattributable
+1,1,0,0,no alert reached the critical tier,dataset-b,93,0,default,context-conflicting-absence
+1,0,0,1,the critical-tier alerts were not attributable to any package,dataset-b,93,0,default,runtime-unattributable-critical
+4,4,3,3,none: all three conditions held,runtime-escalation,93,19,incubating,runtime-error-high
+1,1,1,1,"critical-tier attributable alerts existed, but no finding in those packages sat at HIGH",runtime-escalation,93,0,incubating,runtime-error-no-high

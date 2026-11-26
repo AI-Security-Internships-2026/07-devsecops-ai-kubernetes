@@ -352,92 +352,93 @@ def run_controlled_ablation(args, records, manifest):
 
 def run_runtime_attribution(args, records, manifest):
     """
-    Runtime attribution accuracy and the image-wide comparison — issue #25.
+    Runtime attribution on live-captured evidence — issue #25.
 
-    Two of #25's four asks are computable from committed evidence and are computed here.
-    The other two need a live cluster, and the printout says which is which rather than
-    letting a filled-in table imply the whole issue is answered.
+    Reads every runtime scenario's decision file -- Dataset B under Falco's default
+    ruleset and the escalation experiment under its incubating ruleset -- each of which
+    records the alerts that reached the engine and the findings they were scored
+    against. Accuracy is measured against labels verified inside the image; the
+    image-wide comparison scores the same observed alerts under the rejected design.
+
+    Needs no historical records; the signature keeps the uniform dispatch.
     """
     from src.evaluation import runtime_attribution as RA
 
     summary = RA.summarise()
     labels = summary["labels"]
-    print(f"\nGround-truth labels: {labels['labels']} signatures, "
-          f"{labels['verified']} verified against the images")
+    print(f"\nGround-truth labels: {labels['labels']}, verified inside the image: "
+          f"{labels['verified']}")
     if not labels["publishable"]:
-        print(f"[!] {labels['unverified']} label(s) are asserted from packaging "
-              f"conventions and have NOT been\n    checked inside the image. The "
-              f"accuracy figures below are provisional. Run\n    the `verify` command "
-              f"recorded against each label before publishing them.")
+        print(f"[!] {labels['unverified']} label(s) are not confirmed by "
+              f"runtime_attribution_labels.verification.json. Run "
+              f"scripts/verify_attribution_labels.py before quoting accuracy.")
 
-    print("\nWhy runtime evidence did or did not escalate (shipped alert filter)")
-    print(f"\n{'image':<16}{'alerts':>7}{'crit':>6}{'attr':>6}{'both':>6}{'HIGH':>6}"
-          f"{'eligible':>10}  blocking condition")
-    print("-" * 104)
-    for image, pre in summary["preconditions"].items():
-        print(f"{image:<16}{pre['alerts_seen']:>7}{pre['alerts_critical_tier']:>6}"
-              f"{pre['alerts_attributable']:>6}"
+    acc = summary["accuracy"]
+    pct = lambda v: "n/a" if v is None else f"{v:.0%}"           # noqa: E731
+    print(f"\nAttribution over {acc['cases']} recorded alert(s): "
+          f"{acc['true_attributions']} correct, {acc['correct_declines']} correctly "
+          f"declined, {acc['false_attributions']} false, "
+          f"{acc['missed_attributions']} missed")
+    print(f"  precision {pct(acc['attribution_precision'])}  recall "
+          f"{pct(acc['attribution_recall'])}  F1 {pct(acc['f1'])}  false-attribution "
+          f"rate {pct(acc['false_attribution_rate'])}  unattributed "
+          f"{pct(acc['unattributed_rate'])}  ambiguity {pct(acc['ambiguity_rate'])}")
+    print(f"[*] {acc['cases']} cases is a small sample. Report the counts, not a rate "
+          f"as if it generalised.")
+
+    print("\nThe three escalation conditions, per runtime scenario")
+    print(f"\n{'scenario':<34}{'ruleset':<12}{'alerts':>7}{'crit':>6}{'attr':>6}"
+          f"{'both':>6}{'eligible':>10}  blocking condition")
+    print("-" * 118)
+    for pre in summary["preconditions"]:
+        print(f"{pre['scenario']:<34}{pre['ruleset']:<12}{pre['alerts']:>7}"
+              f"{pre['alerts_critical_tier']:>6}{pre['alerts_attributable']:>6}"
               f"{pre['alerts_critical_and_attributable']:>6}"
-              f"{pre['findings_at_high']:>6}"
               f"{pre['findings_meeting_all_three_conditions']:>10}  "
               f"{pre['blocking_condition']}")
-    print("\n[*] Escalation needs all three at once: a critical-tier alert, attributable "
-          "to a\n    package the finding affects, on a finding sitting at HIGH. Naming "
-          "which one\n    failed is what turns 'collect a better alert' into a "
-          "specification.")
 
-    print("\nImage-wide versus package-level, same evidence scored two ways")
-    print(f"\n{'image':<16}{'HIGH':>6}{'package-level':>15}{'image-wide':>12}"
-          f"{'avoided':>9}{'unsupported':>13}")
-    print("-" * 74)
-    totals = {"wide": 0, "package": 0, "avoided": 0, "unsupported": 0}
-    for image, cmp in summary["design_comparison"].items():
-        print(f"{image:<16}{cmp['findings_at_high']:>6}"
-              f"{cmp['package_level_escalations']:>15}"
+    print("\nPackage-level versus image-wide, same observed alerts")
+    print(f"\n{'scenario':<34}{'package-level':>15}{'image-wide':>12}"
+          f"{'unsupported':>13}{'avoided':>9}")
+    print("-" * 83)
+    total_wide = total_unsupported = total_pkg = 0
+    for cmp in summary["design_comparison"]:
+        print(f"{cmp['scenario']:<34}{cmp['package_level_escalations']:>15}"
               f"{cmp['image_wide_escalations']:>12}"
-              f"{cmp['escalations_avoided_by_package_level']:>9}"
-              f"{cmp['image_wide_unsupported_by_evidence']:>13}")
-        totals["wide"] += cmp["image_wide_escalations"]
-        totals["package"] += cmp["package_level_escalations"]
-        totals["avoided"] += cmp["escalations_avoided_by_package_level"]
-        totals["unsupported"] += cmp["image_wide_unsupported_by_evidence"]
-    print("-" * 74)
-    print(f"{'total':<16}{'':>6}{totals['package']:>15}{totals['wide']:>12}"
-          f"{totals['avoided']:>9}{totals['unsupported']:>13}")
-    counterfactual = any(c["counterfactual"] for c in
-                         summary["design_comparison"].values())
-    if counterfactual:
-        print("\n[!] COUNTERFACTUAL. The committed capture's only critical-tier alerts "
-              "carry no\n    container image, so they are attached to each image to "
-              "give the two designs\n    something to score. This compares the designs; "
-              "it does not report an\n    observation.")
-
-    print("\n[*] Still outstanding on #25, and not answerable from committed evidence:")
-    print("      - a capture containing an escalation-capable attributable event")
-    print("      - an end-to-end demonstration of a priority transition on a live "
-          "cluster")
+              f"{cmp['image_wide_unsupported']:>13}"
+              f"{cmp['escalations_avoided_by_package_level']:>9}")
+        total_wide += cmp["image_wide_escalations"]
+        total_unsupported += cmp["image_wide_unsupported"]
+        total_pkg += cmp["package_level_unsupported"]
+    print("-" * 83)
+    print(f"[*] image-wide: {total_unsupported} unsupported escalation(s) of "
+          f"{total_wide}; package-level: {total_pkg} unsupported.")
+    for ex in summary["design_comparison_excluded"]:
+        print(f"    excluded {ex['scenario']}: {ex['reason']}")
 
     out_dir = (Path("experiments/publication") /
                (args.run_id or
                 datetime.now().strftime("%Y%m%d-%H%M%S") + "-runtime-attribution"))
     (out_dir / "tables").mkdir(parents=True, exist_ok=True)
-    write_table(out_dir / "tables" / "attribution_cases.csv",
-                [case for cases in summary["cases"].values() for case in cases])
+    write_table(out_dir / "tables" / "attribution_cases.csv", summary["cases"])
     write_table(out_dir / "tables" / "attribution_accuracy.csv",
-                [{"image": img, **acc}
-                 for img, acc in summary["accuracy_per_image"].items()])
+                [{"case": "all", **{k: v for k, v in acc.items() if k != "_counts"}}]
+                + [{"case": kind, **{k: v for k, v in a.items() if k != "_counts"}}
+                   for kind, a in summary["accuracy_by_case"].items()])
     write_table(out_dir / "tables" / "escalation_preconditions.csv",
-                list(summary["preconditions"].values())
-                + list(summary["preconditions_with_unresolved"].values()))
+                summary["preconditions"])
     write_table(out_dir / "tables" / "image_wide_vs_package_level.csv",
-                list(summary["design_comparison"].values()))
+                summary["design_comparison"])
     (out_dir / "config.json").write_text(json.dumps({
         "experiment": "runtime-attribution",
-        "issue": "#25 (computable parts only)",
-        "evidence": "experiments/evidence/falco_alerts.json",
+        "issue": "#25",
+        "evidence": ["experiments/dataset-b/decisions/ (default ruleset)",
+                     "experiments/runtime-escalation/decisions/ (incubating ruleset)"],
         "labels": "experiments/evidence/runtime_attribution_labels.yaml",
+        "verification": "experiments/evidence/runtime_attribution_labels"
+                        ".verification.json",
         "labels_verified": labels["publishable"],
-        "not_covered": ["escalation-capable capture", "live escalation demonstration"],
+        "scenarios": summary["scenarios"],
     }, indent=2), encoding="utf-8")
     (out_dir / "environment.json").write_text(
         json.dumps(capture_environment(manifest), indent=2), encoding="utf-8")
