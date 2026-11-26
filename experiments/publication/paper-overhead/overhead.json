@@ -1,0 +1,205 @@
+{
+  "generated_by": "python scripts/measure_overhead.py --runs 6 --decision-repeats 3",
+  "environment": {
+    "timestamp": "2026-11-26T06:36:15+00:00",
+    "git_commit": "cdd4cfc9aaadf86cb3409b49f2bd1abfb4feee0c",
+    "git_branch": "round2",
+    "git_dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-6.14.0-1013-nvidia-aarch64-with-glibc2.39",
+    "machine": "aarch64",
+    "trivy": "Version: 0.72.0",
+    "kubectl": "{"
+  },
+  "host": {
+    "cpus": 20,
+    "machine": "aarch64",
+    "system": "Linux 6.14.0-1013-nvidia"
+  },
+  "end_to_end": {
+    "image": "redis:6.2",
+    "kubernetes_context": true,
+    "runs": [
+      {
+        "wall_s": 3.474,
+        "cpu_s": 2.623,
+        "peak_rss_mb": 147.5,
+        "imports_s": 0.242,
+        "pipeline_s": 3.138,
+        "stages_s": {
+          "scan": 2.0052,
+          "epss_enrichment": 0.8241,
+          "kubernetes_context": 0.1437,
+          "exploit_lookup_setup": 0.0605,
+          "kev_and_decision": 0.1014,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "cold scan cache"
+      },
+      {
+        "wall_s": 2.141,
+        "cpu_s": 0.785,
+        "peak_rss_mb": 141.2,
+        "imports_s": 0.258,
+        "pipeline_s": 1.79,
+        "stages_s": {
+          "scan": 1.1298,
+          "epss_enrichment": 0.3751,
+          "kubernetes_context": 0.1357,
+          "exploit_lookup_setup": 0.0608,
+          "kev_and_decision": 0.0857,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "warm scan cache"
+      },
+      {
+        "wall_s": 2.127,
+        "cpu_s": 0.809,
+        "peak_rss_mb": 141.0,
+        "imports_s": 0.26,
+        "pipeline_s": 1.773,
+        "stages_s": {
+          "scan": 1.0996,
+          "epss_enrichment": 0.3868,
+          "kubernetes_context": 0.1479,
+          "exploit_lookup_setup": 0.0605,
+          "kev_and_decision": 0.076,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "warm scan cache"
+      },
+      {
+        "wall_s": 2.653,
+        "cpu_s": 0.774,
+        "peak_rss_mb": 141.2,
+        "imports_s": 0.245,
+        "pipeline_s": 2.315,
+        "stages_s": {
+          "scan": 1.1885,
+          "epss_enrichment": 0.8364,
+          "kubernetes_context": 0.1446,
+          "exploit_lookup_setup": 0.0649,
+          "kev_and_decision": 0.0781,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "warm scan cache"
+      },
+      {
+        "wall_s": 2.488,
+        "cpu_s": 0.781,
+        "peak_rss_mb": 141.2,
+        "imports_s": 0.26,
+        "pipeline_s": 2.135,
+        "stages_s": {
+          "scan": 1.0482,
+          "epss_enrichment": 0.7934,
+          "kubernetes_context": 0.1431,
+          "exploit_lookup_setup": 0.061,
+          "kev_and_decision": 0.0867,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "warm scan cache"
+      },
+      {
+        "wall_s": 2.273,
+        "cpu_s": 0.763,
+        "peak_rss_mb": 141.0,
+        "imports_s": 0.262,
+        "pipeline_s": 1.912,
+        "stages_s": {
+          "scan": 1.058,
+          "epss_enrichment": 0.5809,
+          "kubernetes_context": 0.1309,
+          "exploit_lookup_setup": 0.0569,
+          "kev_and_decision": 0.0823,
+          "reports": 0.0018
+        },
+        "cves": 108,
+        "cache": "warm scan cache"
+      }
+    ],
+    "cold": {
+      "wall_s": 3.474,
+      "cpu_s": 2.623,
+      "peak_rss_mb": 147.5
+    },
+    "warm_median": {
+      "wall_s": 2.273,
+      "cpu_s": 0.781,
+      "peak_rss_mb": 141.2,
+      "stages_s": {
+        "epss_enrichment": 0.5809,
+        "exploit_lookup_setup": 0.0608,
+        "kev_and_decision": 0.0823,
+        "kubernetes_context": 0.1431,
+        "reports": 0.0018,
+        "scan": 1.0996
+      }
+    }
+  },
+  "decision_layer": {
+    "records": 933252,
+    "repeats": 3,
+    "methods": {
+      "cvss_only": {
+        "seconds_median": 2.514,
+        "seconds_all": [
+          2.514,
+          2.415,
+          2.544
+        ],
+        "decisions_per_second": 371237
+      },
+      "epss_only": {
+        "seconds_median": 2.741,
+        "seconds_all": [
+          2.741,
+          2.64,
+          2.849
+        ],
+        "decisions_per_second": 340525
+      },
+      "kev_epss": {
+        "seconds_median": 2.781,
+        "seconds_all": [
+          2.759,
+          2.914,
+          2.781
+        ],
+        "decisions_per_second": 335561
+      },
+      "official_ssvc": {
+        "seconds_median": 3.091,
+        "seconds_all": [
+          3.018,
+          3.197,
+          3.091
+        ],
+        "decisions_per_second": 301930
+      },
+      "chaining": {
+        "seconds_median": 2.858,
+        "seconds_all": [
+          2.829,
+          2.904,
+          2.858
+        ],
+        "decisions_per_second": 326555
+      },
+      "kcavp": {
+        "seconds_median": 3.902,
+        "seconds_all": [
+          3.876,
+          3.979,
+          3.902
+        ],
+        "decisions_per_second": 239185
+      }
+    }
+  }
+}

@@ -6,15 +6,14 @@
 > so a citation to an artifact that is not there cannot sit here reading
 > plausibly.
 
-Built 2026-11-26 06:29 UTC · repository at `e26da12` on branch `abdul-hadi-week-14`
+Built 2026-11-26 06:44 UTC · repository at `cdd4cfc` on branch `abdul-hadi-week-14`
 
 Manuscript: `Final-Documents/05-paper-draft-v2.tex` — maintained on Overleaf, outside this repository
 
 | Status | Count | Meaning |
 |---|---:|---|
-| `committed` | 21 | committed |
+| `committed` | 23 | committed |
 | `generated` | 14 | generated, not yet in the paper |
-| `external` | 2 | measured outside this repository |
 
 **Read the `missing` and `external` rows first.** They are the ones a reviewer
 cannot check, and listing them is the only thing that distinguishes this from a
@@ -43,9 +42,11 @@ reading list.
 | `tab:bound` | C2 | table | `python scripts/build_dataset_b.py score (once per bound)` | `experiments/dataset-b/bound-sweep/results-levels-1.json` | 42a0145 | — |
 | `tab:mechcheck` | C3 | table | `python scripts/runtime_mechanism_check.py` | `scripts/runtime_mechanism_check.py` | 8c00ef1 | — |
 | `dataset-b-decisions` | C-inputs | inputs | `python scripts/build_dataset_b.py collect` | `experiments/dataset-b/decisions/` | 42a0145 | — |
-| `falco-capture` | RT-inputs | inputs | `python scripts/assemble_falco_capture.py` | `experiments/evidence/falco_alerts.json` | aae2554 | — |
-| `image-evidence` | E1 | inputs | `python run.py pipeline <image>` | `experiments/evidence/MANIFEST.md` | 71a4e8e | — |
+| `falco-capture` | RT-inputs | inputs | `python scripts/assemble_falco_capture.py` | `experiments/evidence/falco_alerts.json` | b82a978 | — |
+| `image-evidence` | E1 | inputs | `python run.py pipeline <image>` | `experiments/evidence/MANIFEST.md` | b82a978 | — |
 | `httpd-evidence` | E2 | inputs | `python run.py pipeline httpd:2.4.49` | `experiments/dataset-b/decisions/not-deployed.json` | 42a0145 | — |
+| `overhead` | X1 | numbers | `python scripts/measure_overhead.py --runs 6 --decision-repeats 3` | `experiments/publication/paper-overhead/overhead.json` | - | — |
+| `falco-ruleset-census` | X2 | numbers | `python scripts/falco_ruleset_census.py` | `experiments/evidence/falco_ruleset_census_default.json` | 3dde284 | — |
 
 Notes:
 
@@ -56,11 +57,13 @@ Notes:
 - **`component-ablation-historical`** — Measures the base and exploit components only. Dataset A has no cluster and no runtime, so the context, runtime and bound rows cannot differ there -- they are not null results and must not be read as any.
 - **`tab:sweep`** — This sweeps the EPSS-ONLY BASELINE's threshold. The manuscript presents it under the heading "Threshold sensitivity (RQ4)", which reads as K-CAVP's. It is a fairness result about the baseline's operating point and has to be labelled as one.
 - **`tab:bound`** — Four files, one per bound. The conclusion drawn from them is computed rather than asserted, in experiments/publication/paper-controlled-ablation/bound_conclusion.json
-- **`tab:mechcheck`** — Explicitly not a Dataset B result: it varies the alert priority over one finding to show the escalation path is functional. It is not evidence of a live escalation and the manuscript says so in the caption.
+- **`tab:mechcheck`** — Explicitly not a Dataset B result, and superseded as evidence by RT4: it passed while the live pipeline could not attribute any alert, because it builds its finding in the offline record shape. The manuscript says so beside the table.
 - **`dataset-b-decisions`** — All 15 per-scenario decision reports from the November k3d run, each recording the findings scored, the context observed and the scenario's own Falco alerts. A re-score at the shipped thresholds reproduces every live decision exactly; the bound sweep and the context arm of the threshold sweep are computed from these files.
 - **`falco-capture`** — 8 alerts from this project's own scenario pods, assembled from the committed decision files: 3 under the default ruleset (Dataset B), 5 under the incubating ruleset (runtime-escalation). Replaces the September host-wide capture.
 - **`image-evidence`** — FOUR images are scanned -- nginx:1.21, nginx:latest, redis:6.2, vuln-demo:1.0 -- across FIVE files, because triage_run.json is a byte-identical copy of triage_run_vuln-demo_1.0.json kept under a generic name. Counting files gives five images and is the five-versus-four discrepancy raised in #26. eval.md states four, which is correct.
 - **`httpd-evidence`** — The findings the live not-deployed scenario scored (161 CVEs on httpd:2.4.49, 134 de-escalated, the KEV finding held) are committed in its decision file, so the input is auditable. No separate per-image triage_run file is needed.
+- **`overhead`** — Measured on the 20-core ARM64 evaluation host. redis:6.2, the image with committed evidence; the earlier hand-measured figures named redis:7.0 and are replaced. Decision layer over the full 933,252-record corpus (median of three) and six end-to-end runs in fresh processes, the first with an empty scan cache.
+- **`falco-ruleset-census`** — Default ruleset: 25 rules, 14 Warning, 7 Notice, 1 Informational, 3 Critical, no Error. Corrects the manuscript's earlier "eleven Warning". The incubating census is committed beside it (falco_ruleset_census_incubating.json).
 
 ## Generated — artifact present, not yet written into the manuscript
 
@@ -74,10 +77,10 @@ Notes:
 | `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | ba3cd7c | — |
 | `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | ba3cd7c | 71a4e8e+dirty |
 | `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | ba3cd7c | 71a4e8e+dirty |
-| `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | ba3cd7c | — |
-| `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | ba3cd7c | — |
-| `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | ba3cd7c | — |
-| `escalation-capable-capture` | RT4 | inputs | `python scripts/build_dataset_b.py --scenarios experiments/runtime-escalation/scenarios.yaml --out-dir experiments/runtime-escalation collect` | `experiments/runtime-escalation/results.json` | e26da12 | — |
+| `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | 181828d | — |
+| `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | 181828d | — |
+| `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | 181828d | — |
+| `escalation-capable-capture` | RT4 | inputs | `python scripts/build_dataset_b.py --scenarios experiments/runtime-escalation/scenarios.yaml --out-dir experiments/runtime-escalation collect` | `experiments/runtime-escalation/results.json` | 7232799 | — |
 | `determinism` | X4 | numbers | `python scripts/run_evaluation.py --experiment determinism-check` | `experiments/publication/paper-determinism/determinism.json` | 407eca0 | ba3cd7c+dirty |
 | `test-coverage` | X3 | numbers | `python -m pytest --cov=src.triage.ssvc --cov=src.triage.thresholds --cov-report=json:experiments/coverage-decision-engine.json` | `experiments/coverage-decision-engine.json` | ba3cd7c | — |
 
@@ -91,18 +94,6 @@ Notes:
 - **`escalation-capable-capture`** — "Create files below dev" (Error) provoked by curl, perl and openssl on nginx:1.21. 19 findings escalated live, equal to the prediction committed before collection (0 unpredicted, 0 missed); the no-HIGH control escalated nothing. An earlier run escalated nothing because of an attribution defect fixed in 1477c9c; it is archived under experiments/runtime-escalation/archive/.
 - **`determinism`** — The check ran over the first 20,000 records while the manuscript claimed determinism "across all 933,252". The sample size is now a flag defaulting to the whole corpus, the count actually checked is written into the artifact, and the manuscript quotes that number rather than the corpus size.
 - **`test-coverage`** — 98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report behind it; the figure turned out to be about right, which is not the same as being checkable. It is now both.
-
-## External — measured outside this repository
-
-| Item | Also known as | What it is | How it was obtained |
-|---|---|---|---|
-| `overhead` | X1 | End-to-end and per-stage timing, memory | measured by hand on the evaluation host |
-| `falco-ruleset-census` | X2 | Falco 0.45 default ruleset severity census | read from the Falco default ruleset |
-
-Notes:
-
-- **`overhead`** — 3.4 s wall-clock single-image, 1.9 s CPU, 174 MB peak RSS, 2.6 s warm, 5.1 GB for the clustered bootstrap. Measured on the 20-core ARM64 evaluation host and NOT written to any committed artifact, so none of it is reproducible from this repository. The manuscript also names redis:7.0 for this measurement while the committed evidence is redis:6.2; the image actually timed must be confirmed before the number is published.
-- **`falco-ruleset-census`** — "eleven Warning rules, seven Notice, one Info and three Critical" is quoted in the manuscript with no committed artifact behind it. It should be regenerated from the ruleset shipped on the evaluation host and committed, or cited to a Falco release.
 
 ## Verification
 

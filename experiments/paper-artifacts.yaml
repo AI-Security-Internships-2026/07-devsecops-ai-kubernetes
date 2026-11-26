@@ -297,9 +297,9 @@ items:
     source: scripts/runtime_mechanism_check.py
     status: committed
     note: >-
-      Explicitly not a Dataset B result: it varies the alert priority over one finding to
-      show the escalation path is functional. It is not evidence of a live escalation and
-      the manuscript says so in the caption.
+      Explicitly not a Dataset B result, and superseded as evidence by RT4: it passed while
+      the live pipeline could not attribute any alert, because it builds its finding in
+      the offline record shape. The manuscript says so beside the table.
 
   - id: dataset-b-decisions
     alias: C-inputs
@@ -404,28 +404,26 @@ items:
     alias: X1
     kind: numbers
     title: End-to-end and per-stage timing, memory
-    produced_by: measured by hand on the evaluation host
-    source: external
-    status: external
+    produced_by: python scripts/measure_overhead.py --runs 6 --decision-repeats 3
+    source: experiments/publication/paper-overhead/overhead.json
+    status: committed
     note: >-
-      3.4 s wall-clock single-image, 1.9 s CPU, 174 MB peak RSS, 2.6 s warm, 5.1 GB for
-      the clustered bootstrap. Measured on the 20-core ARM64 evaluation host and NOT
-      written to any committed artifact, so none of it is reproducible from this
-      repository. The manuscript also names redis:7.0 for this measurement while the
-      committed evidence is redis:6.2; the image actually timed must be confirmed before
-      the number is published.
+      Measured on the 20-core ARM64 evaluation host. redis:6.2, the image with committed
+      evidence; the earlier hand-measured figures named redis:7.0 and are replaced.
+      Decision layer over the full 933,252-record corpus (median of three) and six
+      end-to-end runs in fresh processes, the first with an empty scan cache.
 
   - id: falco-ruleset-census
     alias: X2
     kind: numbers
-    title: Falco 0.45 default ruleset severity census
-    produced_by: read from the Falco default ruleset
-    source: external
-    status: external
+    title: Falco 0.45.2 ruleset severity census, default and incubating
+    produced_by: python scripts/falco_ruleset_census.py
+    source: experiments/evidence/falco_ruleset_census_default.json
+    status: committed
     note: >-
-      "eleven Warning rules, seven Notice, one Info and three Critical" is quoted in the
-      manuscript with no committed artifact behind it. It should be regenerated from the
-      ruleset shipped on the evaluation host and committed, or cited to a Falco release.
+      Default ruleset: 25 rules, 14 Warning, 7 Notice, 1 Informational, 3 Critical, no
+      Error. Corrects the manuscript's earlier "eleven Warning". The incubating census
+      is committed beside it (falco_ruleset_census_incubating.json).
 
   - id: determinism
     alias: X4
