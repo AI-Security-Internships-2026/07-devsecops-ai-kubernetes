@@ -448,6 +448,6 @@ items:
     source: experiments/coverage-decision-engine.json
     status: generated
     note: >-
-      98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report
+      99.5%, 189 of 190 statements (98.9% before the #25 attribution fix). An earlier draft quoted 98% with no committed report
       behind it; the figure turned out to be about right, which is not the same as being
       checkable. It is now both.

@@ -6,7 +6,7 @@
 > so a citation to an artifact that is not there cannot sit here reading
 > plausibly.
 
-Built 2026-11-26 06:50 UTC · repository at `fc7d10c` on branch `abdul-hadi-week-14`
+Built 2026-12-01 18:58 UTC · repository at `021e369` on branch `abdul-hadi-week-14`
 
 Manuscript: `Final-Documents/05-paper-draft-v2.tex` — maintained on Overleaf, outside this repository
 
@@ -30,15 +30,15 @@ reading list.
 | `recall-ceiling` | D2 | table | `python scripts/build_dataset.py --historical` | `datasets/historical/manifest.json` | 9a02cd1 | — |
 | `decision-specification` | M3 | inputs | `python scripts/export_spec.py --write` | `experiments/decision-table.json` | 2b54239 | — |
 | `tab:main` | R1 | table | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/summary_metrics.csv` | ba3cd7c | c9e5cf6+dirty |
-| `fig:tradeoff` | R2 | figure | `python scripts/make_figures.py` | `experiments/figures/fig-tradeoff.pdf` | c9e5cf6 | — |
+| `fig:tradeoff` | R2 | figure | `python scripts/make_figures.py` | `experiments/figures/fig-tradeoff.pdf` | e9fbe39 | — |
 | `paired-significance` | R1b | numbers | `python scripts/run_evaluation.py --experiment historical-main` | `experiments/publication/paper-main-90d/statistical_tests.csv` | ba3cd7c | — |
 | `tab:ladder` | R4 | table | `python scripts/run_evaluation.py --experiment noise-ladder` | `experiments/publication/paper-ladder-90d/tables/noise_ladder.csv` | e96981a | 1697161+dirty |
-| `fig:ladder` | R4-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-ladder.pdf` | c9e5cf6 | — |
+| `fig:ladder` | R4-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-ladder.pdf` | e9fbe39 | — |
 | `component-ablation-historical` | A1 | table | `python scripts/run_evaluation.py --experiment component-ablation` | `experiments/publication/paper-ablation-90d/tables/component_ablation.csv` | b2a1940 | e96981a+dirty |
 | `tab:sweep` | C-sweep-baseline | table | `python scripts/run_evaluation.py --experiment baseline-threshold-sweep` | `experiments/publication/paper-sweep-90d/tables/threshold_sweep.csv` | 2becab7 | — |
-| `fig:sweep` | C-sweep-baseline-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-sweep.pdf` | c9e5cf6 | — |
+| `fig:sweep` | C-sweep-baseline-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-sweep.pdf` | e9fbe39 | — |
 | `tab:datasetb` | C1 | table | `python scripts/build_dataset_b.py score` | `experiments/dataset-b/results.json` | 42a0145 | — |
-| `fig:datasetb` | C1-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-datasetb.pdf` | c9e5cf6 | — |
+| `fig:datasetb` | C1-fig | figure | `python scripts/make_figures.py` | `experiments/figures/fig-datasetb.pdf` | e9fbe39 | — |
 | `tab:bound` | C2 | table | `python scripts/build_dataset_b.py score (once per bound)` | `experiments/dataset-b/bound-sweep/results-levels-1.json` | 42a0145 | — |
 | `tab:mechcheck` | C3 | table | `python scripts/runtime_mechanism_check.py` | `scripts/runtime_mechanism_check.py` | 8c00ef1 | — |
 | `dataset-b-decisions` | C-inputs | inputs | `python scripts/build_dataset_b.py collect` | `experiments/dataset-b/decisions/` | 42a0145 | — |
@@ -76,7 +76,7 @@ Notes:
 | `per-snapshot` | R3 | table | `python scripts/run_evaluation.py --experiment historical-per-snapshot` | `experiments/publication/paper-per-snapshot-90d/tables/per_snapshot.csv` | ba3cd7c | c9e5cf6+dirty |
 | `component-ablation-controlled` | A2 | table | `python scripts/run_evaluation.py --experiment controlled-ablation` | `experiments/publication/paper-controlled-ablation/tables/controlled_ablation_observed.csv` | fc7d10c | — |
 | `kcavp-sweep-historical` | C4a | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_historical.csv` | ba3cd7c | fc7d10c+dirty |
-| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | ba3cd7c | fc7d10c+dirty |
+| `kcavp-sweep-context` | C4b | table | `python scripts/run_evaluation.py --experiment kcavp-threshold-sweep` | `experiments/publication/paper-kcavp-sweep-90d/tables/kcavp_sweep_context.csv` | e9fbe39 | fc7d10c+dirty |
 | `runtime-attribution-accuracy` | RT1 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/attribution_accuracy.csv` | 181828d | — |
 | `runtime-design-comparison` | RT2 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/image_wide_vs_package_level.csv` | 181828d | — |
 | `runtime-preconditions` | RT3 | table | `python scripts/run_evaluation.py --experiment runtime-attribution` | `experiments/publication/paper-runtime-attribution/tables/escalation_preconditions.csv` | 181828d | — |
@@ -93,7 +93,7 @@ Notes:
 - **`runtime-attribution-accuracy`** — Eight live-captured alert cases. All seven labels confirmed by scripts/verify_attribution_labels.py (dpkg -S on the recorded executable inside the image); results in experiments/evidence/runtime_attribution_labels.verification.json. Small sample: report counts, not rates.
 - **`escalation-capable-capture`** — "Create files below dev" (Error) provoked by curl, perl and openssl on nginx:1.21. 19 findings escalated live, equal to the prediction committed before collection (0 unpredicted, 0 missed); the no-HIGH control escalated nothing. An earlier run escalated nothing because of an attribution defect fixed in 1477c9c; it is archived under experiments/runtime-escalation/archive/.
 - **`determinism`** — The check ran over the first 20,000 records while the manuscript claimed determinism "across all 933,252". The sample size is now a flag defaulting to the whole corpus, the count actually checked is written into the artifact, and the manuscript quotes that number rather than the corpus size.
-- **`test-coverage`** — 98.9%, 188 of 190 statements. An earlier draft quoted 98% with no committed report behind it; the figure turned out to be about right, which is not the same as being checkable. It is now both.
+- **`test-coverage`** — 99.5%, 189 of 190 statements (98.9% before the #25 attribution fix). An earlier draft quoted 98% with no committed report behind it; the figure turned out to be about right, which is not the same as being checkable. It is now both.
 
 ## Verification
 
